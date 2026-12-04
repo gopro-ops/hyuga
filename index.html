@@ -260,10 +260,11 @@ async function full(nm) {
   try { j = await post('api/setup', { 이름: nm, 생일: BIRTH, pin: NEWPIN }); }
   catch (err) { return fail(/생년월일/.test(err.message) ? 'birth' : 'login', err.message); }
   saveLogin(j, nm);
-  $('#p-done').classList.remove('hidden');          // 저장되었습니다 → 2초 뒤 내 휴가
+  $('#p-done').classList.remove('hidden');          // 저장되었습니다 → 2초 뒤 내 휴가 (내 휴가 자료는 그동안 미리 받아 둠)
+  const me = post('api/me', { 표: TOKEN }).catch(() => null);
   await wait(2100);
-  $('#p-done').classList.add('hidden'); setMode('login');
-  return loadMe();
+  await loadMe(await me || undefined);              // 내 휴가 화면을 먼저 띄운 뒤에
+  $('#p-done').classList.add('hidden'); setMode('login');   // 뒤에서 조용히 정리 (로그인 화면이 잠깐 보이지 않게)
 }
 $('#p-keys').addEventListener('click', async e => {
   const k = e.target.closest('button')?.dataset.k;

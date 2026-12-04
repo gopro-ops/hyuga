@@ -45,15 +45,47 @@
   .st { margin-left: auto; font-size: 12px; font-weight: 800; border-radius: 99px; padding: 3px 10px; }
   .st.대기 { background: #fff4d6; color: #8a5a00; } .st.승인 { background: #e3f4ec; color: #1f6e4a; } .st.반려 { background: #fbe6e6; color: #b55454; } .st.취소 { background: #eef0f3; color: #8b93a1; }
   /* PIN */
-  .pin { min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: calc(48px + env(safe-area-inset-top)) 24px 30px; background: #fff; }
-  .pin .logo { width: 64px; height: 64px; border-radius: 18px; }
-  .pin h2 { font-size: 20px; margin: 14px 0 4px; color: #13294a; } .pin p { margin: 0; font-size: 13.5px; color: #6b7280; }
-  .pin select, .pin .nmin { margin-top: 22px; width: 100%; max-width: 320px; border: 1px solid #d5dbe4; border-radius: 12px; padding: 13px 14px; font-size: 16px; background: #fff; }
-  .dots { display: flex; gap: 14px; margin: 22px 0 8px; } .dots i { width: 15px; height: 15px; border-radius: 50%; border: 2px solid #1E3A5F; } .dots i.f { background: #1E3A5F; }
-  .perr { min-height: 20px; font-size: 13px; color: #c62828; margin-bottom: 8px; text-align: center; }
-  .keys { display: grid; grid-template-columns: repeat(3, 72px); gap: 12px 22px; }
-  .keys button { height: 58px; font-size: 23px; font-weight: 600; border-radius: 50%; background: #f3f5f9; }
-  .keys button:active { background: #dfe5ee; } .keys .nk { background: none; }
+  /* B 배치(남색 머리 + 하얀 시트 + 숫자 칸 6개) · C 효과(빛 번짐·민트 글로우·눌림) */
+  .pin { min-height: 100%; display: flex; flex-direction: column; background: #0f2444; position: relative; }
+  .ptop { color: #fff; text-align: center; padding: calc(34px + env(safe-area-inset-top)) 20px 50px; position: relative; overflow: hidden;
+    background: radial-gradient(110% 90% at 90% 0%, #2f5d9a 0%, transparent 60%), radial-gradient(80% 80% at 0% 100%, rgba(31,111,90,.75) 0%, transparent 65%), linear-gradient(160deg, #1a3a66, #0f2444); }
+  .ptop .logo { width: 60px; height: 60px; border-radius: 17px; display: block; margin: 0 auto; box-shadow: 0 0 0 5px rgba(255,255,255,.08), 0 0 34px rgba(110,224,184,.4); }
+  .ptop h2 { font-size: 21px; font-weight: 800; margin: 12px 0 5px; letter-spacing: -.01em; }
+  .ptop p { margin: 0; font-size: 13.5px; color: #b9c7dc; min-height: 20px; }
+  .pbar { display: flex; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pbar i { width: 30px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.18); transition: .3s; }
+  .pbar i.on { background: #6ee0b8; box-shadow: 0 0 10px rgba(110,224,184,.8); }
+  .psheet { flex: 1; background: #fff; border-radius: 26px 26px 0 0; margin-top: -26px; position: relative; padding: 22px 20px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; }
+  .psheet > * { width: 100%; max-width: 360px; }
+  .pin select, .pin .nmin { border: 1.5px solid #e3e8f0; border-radius: 14px; padding: 13px 14px; font-size: 16px; background: #fff; outline: none; transition: border-color .2s, box-shadow .2s; }
+  .pin .nmin:focus { border-color: #6ee0b8; box-shadow: 0 0 0 4px rgba(110,224,184,.18); }
+  .pin .nmin[readonly] { background: #f6f8fb; color: #13294a; font-weight: 700; }
+  .dots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 16px 0 6px; }
+  .dots i { height: 48px; border-radius: 13px; background: #f1f4f8; display: grid; place-items: center; transition: background .2s, box-shadow .25s, transform .2s; }
+  .dots i.f { background: #fff; box-shadow: inset 0 0 0 2px #1e3a5f; transform: scale(1.03); }
+  .dots i.f:after { content: ""; width: 11px; height: 11px; border-radius: 50%; background: #1e3a5f; animation: dotin .25s cubic-bezier(.2,1.6,.4,1); }
+  .dots i.cur { box-shadow: inset 0 0 0 2px #6ee0b8, 0 0 14px rgba(110,224,184,.45); animation: curglow 1.6s ease-in-out infinite; }
+  .dots.ok i { background: #fff; box-shadow: inset 0 0 0 2px #2fbf8f, 0 0 12px rgba(47,191,143,.35); }
+  .dots.ok i:after { background: #2fbf8f; }
+  .dots.wave i:after { animation: wave 1s ease-in-out infinite; }
+  .dots.wave i:nth-child(2):after { animation-delay: .1s } .dots.wave i:nth-child(3):after { animation-delay: .2s } .dots.wave i:nth-child(4):after { animation-delay: .3s } .dots.wave i:nth-child(5):after { animation-delay: .4s } .dots.wave i:nth-child(6):after { animation-delay: .5s }
+  .dots.shake { animation: shake .45s; } .dots.shake i.f { box-shadow: inset 0 0 0 2px #e05252; } .dots.shake i.f:after { background: #e05252; }
+  @keyframes dotin { from { transform: scale(0); } }
+  @keyframes curglow { 50% { box-shadow: inset 0 0 0 2px #6ee0b8, 0 0 4px rgba(110,224,184,.2); } }
+  @keyframes wave { 50% { transform: translateY(-6px); } }
+  @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+  .perr { min-height: 20px; font-size: 13px; color: #d14343; margin-bottom: 4px; text-align: center; }
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; }
+  .keys button { height: 60px; font-size: 24px; font-weight: 600; color: #13294a; border-radius: 16px; transition: background .12s, transform .08s, box-shadow .12s; }
+  .keys button:active { background: #eaf8f2; transform: scale(.94); box-shadow: 0 0 0 2px rgba(110,224,184,.5), 0 0 16px rgba(110,224,184,.35); }
+  .keys .nk { pointer-events: none; } .keys .dk { color: #6b7280; } .keys .dk svg { width: 26px; height: 26px; }
+  /* 저장 완료 */
+  .pdone { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; background: radial-gradient(70% 45% at 50% 40%, rgba(110,224,184,.18), transparent 70%), #fff; animation: fadein .3s; }
+  .pdone .ring { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #2fbf8f, #1f9fb5); box-shadow: 0 0 0 10px rgba(47,191,143,.12), 0 0 44px rgba(47,191,143,.5); animation: pop .55s cubic-bezier(.2,1.5,.4,1) both; }
+  .pdone .ring svg { width: 48px; height: 48px; } .pdone .ring path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .45s .3s ease-out forwards; }
+  .pdone h3 { font-size: 22px; font-weight: 800; color: #13294a; margin: 22px 0 0; } .pdone p { margin: 8px 0 0; font-size: 14px; color: #6b7280; line-height: 1.6; }
+  .pdone .prog { width: 130px; height: 4px; border-radius: 4px; background: #eef1f6; margin-top: 22px; overflow: hidden; } .pdone .prog i { display: block; height: 100%; background: #1e3a5f; transform-origin: left; animation: fill 2s linear forwards; }
+  @keyframes pop { from { transform: scale(.4); opacity: 0; } } @keyframes draw { to { stroke-dashoffset: 0; } } @keyframes fill { from { transform: scaleX(0); } } @keyframes fadein { from { opacity: 0; } }
   /* 신청 */
   .fl { font-size: 13px; color: #6b7280; font-weight: 700; margin: 0 0 7px; }
   .types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
@@ -81,14 +113,24 @@
 <div id="inst" class="inst hidden"><img src="icon-192.png" alt=""><div id="inst-t"></div><button class="go hidden" id="inst-go">설치</button><button class="x" id="inst-x">×</button></div>
 
 <div id="v-pin" class="pin hidden">
-  <img class="logo" src="icon-192.png" alt="">
-  <h2>휴가 신청</h2><span class="pstep hidden" id="p-step"></span><p id="p-say">이름을 고르고 PIN 6자리를 넣어 주세요</p>
-  <select id="p-name"><option value="">이름 고르기</option></select>
-  <input id="p-nm" class="nmin hidden" placeholder="이름 (예: 홍길동)" autocomplete="name" maxlength="20">
-  <div class="dots" id="p-dots"></div>
-  <div class="perr" id="p-err"></div>
-  <div class="keys" id="p-keys"></div>
-  <p class="note" style="margin-top:22px" id="p-note"><button class="plink" id="p-first">처음이에요 · PIN 정하기</button></p>
+  <div class="ptop">
+    <img class="logo" src="icon-192.png" alt="">
+    <h2 id="p-title">휴가 신청</h2><p id="p-say">이름을 쓰고 PIN 6자리를 넣어 주세요</p>
+    <div class="pbar hidden" id="p-bar"><i></i><i></i><i></i></div>
+  </div>
+  <div class="psheet">
+    <select id="p-name" class="hidden"><option value="">이름 고르기</option></select>
+    <input id="p-nm" class="nmin" placeholder="이름 (예: 홍길동)" autocomplete="name" maxlength="20">
+    <div class="dots" id="p-dots"></div>
+    <div class="perr" id="p-err"></div>
+    <div class="keys" id="p-keys"></div>
+    <p class="note" style="margin-top:10px" id="p-note"><button class="plink" id="p-first">처음이에요 · PIN 정하기</button></p>
+  </div>
+  <div class="pdone hidden" id="p-done">
+    <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3>저장되었습니다</h3><p>다음부터는 이름과<br>이 PIN 으로 들어와요</p>
+    <div class="prog"><i></i></div>
+  </div>
 </div>
 
 <div id="v-home" class="hidden">
@@ -159,59 +201,69 @@ function logout() { TOKEN = ''; localStorage.removeItem('huga_token'); startPin(
 
 // ---------- PIN ----------
 async function startPin() {
-  show('v-pin'); setMode('login');
-  try {
-    const j = { 직원: [], 바깥: true };
-    OUT = true;
-    $('#p-name').classList.toggle('hidden', OUT); $('#p-nm').classList.toggle('hidden', !OUT);
-    $('#p-say').textContent = OUT ? '이름을 쓰고 PIN 6자리를 넣어 주세요' : '이름을 고르고 PIN 6자리를 넣어 주세요';
-    if (OUT) { $('#p-nm').value = localStorage.getItem('huga_nm') || ''; return; }
-    const last = localStorage.getItem('huga_id') || '';
-    $('#p-name').innerHTML = '<option value="">이름 고르기</option>' + j.직원.map(s => `<option value="${esc(s.id)}" ${s.id === last ? 'selected' : ''}>${esc(s.이름)}</option>`).join('');
-    if (!j.직원.length) $('#p-err').textContent = '아직 PIN 이 정해진 직원이 없어요';
-  } catch (e) { $('#p-err').textContent = '서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요'; }
+  show('v-pin'); $('#p-done').classList.add('hidden'); setMode('login');
+  OUT = true;
+  $('#p-nm').value = localStorage.getItem('huga_nm') || '';
 }
-function drawDots() { $('#p-dots').innerHTML = [...Array(PLEN).keys()].map(i => `<i class="${i < PIN.length ? 'f' : ''}"></i>`).join(''); }
-$('#p-keys').innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map(k => `<button class="${k ? '' : 'nk'}" data-k="${k}" ${k ? '' : 'disabled'}>${k}</button>`).join('');
-// 처음 PIN 정하기: 생년월일 → 새 PIN → 한 번 더
+function drawDots(cls) {
+  $('#p-dots').className = 'dots' + (cls ? ' ' + cls : '');
+  $('#p-dots').innerHTML = [...Array(PLEN).keys()].map(i => `<i class="${i < PIN.length ? 'f' : ''}${i === PIN.length && !cls ? ' cur' : ''}"></i>`).join('');
+}
+const DEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11v14H9l-6-7z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg>';
+$('#p-keys').innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map(k => `<button class="${k ? (k === '⌫' ? 'dk' : '') : 'nk'}" data-k="${k}" ${k ? '' : 'disabled'} aria-label="${k === '⌫' ? '지우기' : k}">${k === '⌫' ? DEL : k}</button>`).join('');
+// 처음 PIN 정하기: 생년월일 → 새 PIN → 한 번 더 (확인 버튼 없이 6자리면 다음으로)
 let MODE = 'login', BIRTH = '', NEWPIN = '', BUSY = false;
 const SAY = {
-  login: ['', '이름을 쓰고 PIN 6자리를 넣어 주세요'],
-  birth: ['1 / 3 · 본인 확인', '생년월일 6자리를 넣어 주세요 (예: 900315)'],
-  new: ['2 / 3 · PIN 정하기', '앞으로 쓸 PIN 6자리를 정해 주세요'],
-  again: ['3 / 3 · 확인', '같은 PIN 을 한 번 더 넣어 주세요'],
+  login: ['휴가 신청', '이름을 쓰고 PIN 6자리를 넣어 주세요', 0],
+  birth: ['본인 확인', '생년월일 6자리를 넣어 주세요 (예: 900315)', 1],
+  new: ['PIN 정하기', '앞으로 쓸 PIN 6자리를 정해 주세요', 2],
+  again: ['PIN 확인', '같은 PIN 을 한 번 더 넣어 주세요', 3],
 };
+const wait = ms => new Promise(r => setTimeout(r, ms));
 function setMode(m, err) {
   MODE = m; PIN = ''; drawDots();
-  const [step, say] = SAY[m];
-  $('#p-step').textContent = step; $('#p-step').classList.toggle('hidden', !step);
-  $('#p-say').textContent = say;
+  const [title, say, step] = SAY[m];
+  $('#p-title').textContent = title; $('#p-say').textContent = say;
+  $('#p-bar').classList.toggle('hidden', !step);
+  [...$('#p-bar').children].forEach((x, i) => x.classList.toggle('on', i < step));
   $('#p-err').textContent = err || '';
+  $('#p-nm').readOnly = m === 'new' || m === 'again';
   $('#p-first').textContent = m === 'login' ? '처음이에요 · PIN 정하기' : '← 로그인으로 돌아가기';
 }
-$('#p-first').onclick = () => { if (MODE === 'login') { BIRTH = NEWPIN = ''; setMode('birth'); $('#p-nm').focus(); } else setMode('login'); };
+async function fail(m, msg) {          // 틀림: 칸이 빨갛게 흔들리고 이유 표시
+  drawDots('shake'); $('#p-err').textContent = msg;
+  if (navigator.vibrate) navigator.vibrate(120);
+  await wait(480); setMode(m, msg);
+}
+async function next(m) { drawDots('ok'); await wait(260); setMode(m); }
+$('#p-first').onclick = () => { if (BUSY) return; if (MODE === 'login') { BIRTH = NEWPIN = ''; setMode('birth'); if (!$('#p-nm').value) $('#p-nm').focus(); } else setMode('login'); };
 const weak = p => /^(\d)\1{5}$/.test(p) || '0123456789'.includes(p) || '9876543210'.includes(p) || p.slice(0, 3) === p.slice(3);
 const saveLogin = (j, nm) => { TOKEN = j.표; localStorage.setItem('huga_token', TOKEN); localStorage.setItem('huga_id', j.id || ''); localStorage.setItem('huga_nm', nm); };
 async function full(nm) {
   const v = PIN;
   if (MODE === 'login') {
-    const j = await post('api/login', { 이름: nm, pin: v });
-    if (j.설정필요) { BIRTH = NEWPIN = ''; return setMode('birth', '아직 PIN 을 정하지 않았어요. 본인 확인부터 할게요'); }
-    saveLogin(j, nm); return loadMe();
+    drawDots('wave'); $('#p-say').textContent = '확인 중…';
+    let j;
+    try { j = await post('api/login', { 이름: nm, pin: v }); }
+    catch (err) { return fail('login', err.message); }
+    if (j.설정필요) { BIRTH = NEWPIN = ''; await next('birth'); $('#p-err').textContent = '아직 PIN 을 정하지 않았어요. 본인 확인부터 할게요'; return; }
+    drawDots('ok'); saveLogin(j, nm); await wait(200); return loadMe();
   }
-  if (MODE === 'birth') { BIRTH = v; return setMode('new'); }
+  if (MODE === 'birth') { BIRTH = v; return next('new'); }
   if (MODE === 'new') {
-    if (weak(v)) return setMode('new', '너무 쉬운 PIN 이에요 (같은 숫자·연속 숫자·반복은 안 돼요)');
-    NEWPIN = v; return setMode('again');
+    if (weak(v)) return fail('new', '너무 쉬운 PIN 이에요 (같은 숫자·연속 숫자·반복은 안 돼요)');
+    NEWPIN = v; return next('again');
   }
-  if (v !== NEWPIN) return setMode('new', '두 번 넣은 PIN 이 달라요. 다시 정해 주세요');
-  try {
-    const j = await post('api/setup', { 이름: nm, 생일: BIRTH, pin: NEWPIN });
-    saveLogin(j, nm); setMode('login'); toast('PIN 을 정했어요. 다음부터는 이 PIN 으로 들어와요'); return loadMe();
-  } catch (err) {
-    if (/생년월일/.test(err.message)) return setMode('birth', err.message);
-    throw err;
-  }
+  if (v !== NEWPIN) return fail('new', '두 번 넣은 PIN 이 달라요. 다시 정해 주세요');
+  drawDots('wave'); $('#p-say').textContent = '저장 중…';
+  let j;
+  try { j = await post('api/setup', { 이름: nm, 생일: BIRTH, pin: NEWPIN }); }
+  catch (err) { return fail(/생년월일/.test(err.message) ? 'birth' : 'login', err.message); }
+  saveLogin(j, nm);
+  $('#p-done').classList.remove('hidden');          // 저장되었습니다 → 2초 뒤 내 휴가
+  await wait(2100);
+  $('#p-done').classList.add('hidden'); setMode('login');
+  return loadMe();
 }
 $('#p-keys').addEventListener('click', async e => {
   const k = e.target.closest('button')?.dataset.k;
@@ -219,13 +271,13 @@ $('#p-keys').addEventListener('click', async e => {
   $('#p-err').textContent = '';
   if (k === '⌫') { PIN = PIN.slice(0, -1); drawDots(); return; }
   const nm = $('#p-nm').value.trim();
-  if (!nm) { $('#p-err').textContent = '이름을 먼저 써 주세요'; return; }
+  if (!nm) { $('#p-err').textContent = '이름을 먼저 써 주세요'; $('#p-nm').focus(); return; }
   if (PIN.length >= PLEN) return;
   PIN += k; drawDots();
   if (PIN.length === PLEN) {
     BUSY = true;
     try { await full(nm); }
-    catch (err) { $('#p-err').textContent = err.message; PIN = ''; setTimeout(drawDots, 150); }
+    catch (err) { await fail(MODE, err.message); }
     finally { BUSY = false; }
   }
 });

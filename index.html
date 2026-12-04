@@ -41,8 +41,60 @@
   .it .memo { flex-basis: 100%; font-size: 12.5px; color: #6b7280; padding-left: 2px; }
   .it .cx { font-size: 12px; color: #8b93a1; border: 1px solid #d5dbe4; border-radius: 8px; padding: 3px 8px; }
   .empty { color: #9aa3b2; font-size: 13px; text-align: center; padding: 14px 0 6px; }
-  .lk { border-radius: 6px; padding: 3px 9px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
-  .st { margin-left: auto; font-size: 12px; font-weight: 800; border-radius: 99px; padding: 3px 10px; }
+  /* 뱃지: 모두 같은 높이·글자·둥글기 (글자 길이만큼만 길어짐) */
+  .lk, .st, .tots span { display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 10px; font-size: 12px; font-weight: 700; line-height: 1; border-radius: 99px; white-space: nowrap; vertical-align: middle; }
+  .st { margin-left: auto; }
+  /* ===== 내 휴가 (A안: 남색 머리 + 원형 게이지) ===== */
+  #v-home { min-height: 100%; background: #f4f6fa; }
+  #v-home.enter { animation: homeIn .6s ease both; }
+  @keyframes homeIn { from { opacity: 0; transform: scale(1.04); } }
+  .hero { color: #fff; padding: calc(30px + env(safe-area-inset-top)) 20px 64px; position: relative; overflow: hidden;
+    background: radial-gradient(110% 80% at 90% 0%, #2f5d9a 0%, transparent 60%), radial-gradient(80% 70% at 0% 100%, rgba(31,111,90,.8) 0%, transparent 65%), linear-gradient(160deg, #1a3a66, #0f2444); }
+  .hero .hrow { display: flex; align-items: center; max-width: 520px; margin: 0 auto; }
+  .hero .nm { font-size: 24px; font-weight: 800; } .hero .nm span { font-weight: 500; opacity: .8; font-size: 18px; margin-left: 6px; }
+  .hero .out { margin-left: auto; font-size: 12px; color: #cfe0f5; border: 1px solid rgba(255,255,255,.25); border-radius: 99px; padding: 5px 11px; background: rgba(255,255,255,.06); }
+  .gwrap { display: flex; align-items: center; gap: 16px; margin: 22px auto 0; max-width: 520px; }
+  .gauge { width: 128px; height: 128px; position: relative; flex: none; }
+  .gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .gauge .gbg { stroke: rgba(255,255,255,.14); }
+  .gauge .gfg { stroke: url(#gA); stroke-linecap: round; stroke-dasharray: 302; stroke-dashoffset: 302; transition: stroke-dashoffset 1.4s .35s cubic-bezier(.3,.9,.3,1); filter: drop-shadow(0 0 6px rgba(110,224,184,.7)); }
+  .gauge.zero .gfg { opacity: 0; }
+  .gauge.zero .gbg { animation: zglow 3.2s ease-in-out infinite; }   /* 잔여 0일: 빈 고리가 천천히 반짝 */
+  .gauge.zero:before { content: ""; position: absolute; inset: 5px; border-radius: 50%; animation: zring 3.2s ease-in-out infinite; }
+  @keyframes zglow { 0%, 100% { stroke: rgba(255,255,255,.18); } 50% { stroke: rgba(127,240,198,.75); } }
+  @keyframes zring { 0%, 100% { box-shadow: 0 0 0 0 rgba(127,240,198,0), inset 0 0 0 0 rgba(127,240,198,0); } 50% { box-shadow: 0 0 18px 1px rgba(127,240,198,.45), inset 0 0 14px rgba(127,240,198,.35); } }
+  .gauge.neg .gbg { stroke: rgba(255,120,120,.5); }
+  .gauge .gc { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .gauge .gc b { font-size: 30px; font-weight: 800; line-height: 1; } .gauge .gc b small { font-size: 14px; margin-left: 1px; }
+  .gauge .gc i { display: block; font-style: normal; font-size: 11px; color: #a9c2e0; margin-top: 5px; }
+  .hst { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .hst div { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 9px 12px; font-size: 12.5px; color: #b9c7dc; }
+  .hst b { color: #fff; font-size: 16px; }
+  .hpend { max-width: 520px; margin: 12px auto 0; font-size: 12px; color: #ffe3a3; text-align: center; }
+  .hsc { padding: 0 16px calc(24px + env(safe-area-inset-bottom)); max-width: 520px; margin: 0 auto; }
+  .cta2 { position: relative; display: block; width: 100%; margin: -28px 0 14px; z-index: 2; height: 56px; border-radius: 16px; color: #fff; font-size: 18px; font-weight: 800; letter-spacing: .02em;
+    background: linear-gradient(135deg, #2fbf8f, #1f9fb5); box-shadow: 0 10px 24px rgba(31,159,181,.4), inset 0 1px 0 rgba(255,255,255,.25); overflow: hidden; transition: transform .12s; }
+  .cta2:active { transform: scale(.97); }
+  .cta2:after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); animation: shine 3.2s ease-in-out infinite; }
+  @keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+  #v-home .card { border-radius: 18px; box-shadow: 0 1px 2px rgba(19,41,74,.04), 0 8px 20px -12px rgba(19,41,74,.18); }
+  .ttl .cnt { font-weight: 500; color: #9aa3b2; font-size: 11.5px; margin-left: 6px; }
+  .tbl { width: 100%; border-collapse: collapse; text-align: center; font-size: 13.5px; }
+  .tbl th { font-size: 11px; font-weight: 700; color: #8b93a1; padding: 6px 0 8px; border-bottom: 1px solid #edf0f5; }
+  .tbl td { padding: 10px 2px; border-bottom: 1px solid #f2f4f8; font-weight: 600; color: #1f2937; }
+  .tbl tr:last-child td { border-bottom: 0; }
+  .tbl .cx { margin-left: 4px; font-size: 11px; color: #8b93a1; border: 1px solid #d5dbe4; border-radius: 8px; padding: 2px 7px; vertical-align: middle; }
+  .rule { font-size: 11px; color: #9aa3b2; text-align: center; margin-top: 10px; }
+  .acc { display: flex; align-items: center; width: 100%; text-align: left; font-size: 14px; font-weight: 800; color: #13294a; }
+  .acc small { margin-left: auto; font-weight: 500; color: #8b93a1; font-size: 11.5px; }
+  .acc .chev { width: 24px; height: 24px; border-radius: 50%; background: #eef2f8; color: #1e3a5f; display: grid; place-items: center; margin-left: 8px; transition: transform .35s cubic-bezier(.3,1.4,.5,1), background .2s, color .2s; }
+  .acc .chev svg { width: 14px; height: 14px; }
+  .acard.open .acc .chev { transform: rotate(180deg); background: #1e3a5f; color: #fff; }
+  .abd { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; } .acard.open .abd { grid-template-rows: 1fr; } .abd > div { overflow: hidden; }
+  .abd .tbl { margin-top: 10px; } .abd .tbl tr { opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; } .acard.open .abd .tbl tr { opacity: 1; transform: none; }
+  .tots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 12px; }
+  .tots .t0 { background: linear-gradient(135deg, #1e3a5f, #2f6db3); color: #fff; box-shadow: 0 3px 8px rgba(47,109,179,.28); } .tots b { margin-left: 4px; font-weight: 800; }
+  .tots .t1 { background: linear-gradient(135deg, #2fbf8f, #1f9fb5); color: #fff; box-shadow: 0 3px 8px rgba(31,159,181,.28); }
   .st.대기 { background: #fff4d6; color: #8a5a00; } .st.승인 { background: #e3f4ec; color: #1f6e4a; } .st.반려 { background: #fbe6e6; color: #b55454; } .st.취소 { background: #eef0f3; color: #8b93a1; }
   /* PIN */
   /* B 배치(남색 머리 + 하얀 시트 + 숫자 칸 6개) · C 효과(빛 번짐·민트 글로우·눌림) */
@@ -134,13 +186,21 @@
 </div>
 
 <div id="v-home" class="hidden">
-  <div class="top"><div><div class="hi" id="h-year"></div><div class="nm" id="h-name"></div></div><button class="out" id="h-out">로그아웃</button></div>
-  <div class="sc">
-    <div class="card"><div class="big3"><div>부여<b id="h-g">-</b></div><div>사용<b id="h-u">-</b></div><div class="l" id="h-lw">남음<b id="h-l">-</b></div></div>
-      <div class="bar2"><i id="h-bar" style="width:0"></i></div><div class="sub" id="h-sub"></div></div>
-    <button class="cta" id="h-new">+ 휴가 신청하기</button>
-    <div class="card"><div class="ttl">신청 내역</div><div id="h-req"></div></div>
-    <div class="card"><div class="ttl">올해 사용 내역<small id="h-upd"></small></div><div id="h-used"></div></div>
+  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ff0c6"/><stop offset="1" stop-color="#6aa8ff"/></linearGradient></defs></svg>
+  <div class="hero">
+    <div class="hrow"><div class="nm" id="h-name"></div><button class="out" id="h-out">로그아웃</button></div>
+    <div class="gwrap">
+      <div class="gauge" id="h-gauge"><svg viewBox="0 0 110 110"><circle class="gbg" cx="55" cy="55" r="48" fill="none" stroke-width="9"/><circle class="gfg" id="h-fg" cx="55" cy="55" r="48" fill="none" stroke-width="9"/></svg>
+        <div class="gc"><div><b id="h-l">-</b><i>잔여일수</i></div></div></div>
+      <div class="hst"><div>부여일수<b id="h-g">-</b></div><div>사용일수<b id="h-u">-</b></div></div>
+    </div>
+    <div class="hpend hidden" id="h-sub"></div>
+  </div>
+  <div class="hsc">
+    <button class="cta2" id="h-new">+ 신청</button>
+    <div class="card"><div class="ttl">신청 내역<span class="cnt">최근 3건</span></div><div id="h-req"></div></div>
+    <div class="card acard" id="h-acc"><button class="acc" id="h-acc-h"><span id="h-ytl">사용내역</span><small id="h-ucnt"></small><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+      <div class="abd"><div><div id="h-used"></div></div></div></div>
   </div>
 </div>
 
@@ -286,37 +346,54 @@ $('#p-keys').addEventListener('click', async e => {
 // ---------- 내 휴가 ----------
 async function loadMe(j) {
   try { j = j || await post('api/me', { 표: TOKEN }); } catch (e) { if (TOKEN) toast(e.message, true); return; }
+  const first = $('#v-home').classList.contains('hidden');
   ME = j; drawHome(); show('v-home');
+  if (first) {            // 부드럽게 겹치기: 내 휴가가 살짝 다가오며 나타남 + 게이지 차오름
+    const h = $('#v-home'); h.classList.remove('enter'); void h.offsetWidth; h.classList.add('enter');
+  }
+  requestAnimationFrame(() => requestAnimationFrame(() => $('#h-fg').style.strokeDashoffset = $('#h-fg').dataset.off));
 }
 function pendingDays() { return (ME.신청 || []).filter(r => r.상태 === '대기').reduce((a, r) => a + (+r.일수 || 0), 0); }
 function drawHome() {
   const p = ME.나 || {};
-  $('#h-year').textContent = `${ME.연도 || new Date().getFullYear()}년 연차`;
-  $('#h-name').textContent = `${p.이름 || ''} 님`;
+  const y = ME.연도 || new Date().getFullYear();
+  $('#h-name').innerHTML = `${esc(p.이름 || '')}<span>님</span>`;
   const g = p.부여, u = p.사용 || 0, l = p.남음;
-  $('#h-g').textContent = g == null ? '-' : dh(g);
-  $('#h-u').textContent = dh(u);
-  $('#h-l').textContent = l == null ? '-' : dh(l);
-  $('#h-lw').classList.toggle('neg', l < 0);
-  $('#h-bar').style.width = g ? Math.min(100, u / g * 100) + '%' : '0';
+  const dd = v => `${Math.round((+v || 0) * 100) / 100}일`;
+  $('#h-g').textContent = g == null ? '-' : dd(g);
+  $('#h-u').textContent = dd(u);
+  $('#h-l').innerHTML = l == null ? '-' : `${Math.round(l * 100) / 100}<small>일</small>`;   // 게이지 안은 3.5일처럼 소수로
+  const ratio = g ? Math.max(0, Math.min(1, l / g)) : 0;
+  const gg = $('#h-gauge'); gg.classList.toggle('zero', l != null && l <= 0); gg.classList.toggle('neg', l < 0);
+  const fg = $('#h-fg'); fg.style.transition = 'none'; fg.style.strokeDashoffset = 302; void fg.getBoundingClientRect(); fg.style.transition = '';
+  fg.dataset.off = 302 * (1 - ratio);
   const pd = pendingDays();
-  $('#h-sub').textContent = pd ? `승인 기다리는 신청 ${dh(pd)} — 승인되면 남음에서 빠져요` : '';
-  const rq = ME.신청 || [];
-  $('#h-req').innerHTML = rq.length ? rq.map(r => {
+  $('#h-sub').textContent = pd ? `승인 기다리는 신청 ${dh(pd)} — 승인되면 잔여일수에서 빠져요` : '';
+  $('#h-sub').classList.toggle('hidden', !pd);
+  // 신청 내역: 대기는 처리될 때까지, 승인·반려·취소는 1개월 지나면 숨김 → 최근 3건
+  const cut = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+  const rq = (ME.신청 || []).filter(r => r.상태 === '대기' || (r.처리시각 || r.신청시각 || '').slice(0, 10) >= cut).slice(0, 3);
+  const sd = s => md(s).replace(/ \(.\)/, '');
+  $('#h-req').innerHTML = rq.length ? `<table class="tbl"><tr><th>일자</th><th>구분</th><th>상태</th></tr>${rq.map(r => {
     const label = r.구분 === '시간차감' ? `${r.시간}시간` : r.구분;
-    const date = r.끝 && r.끝 !== r.시작 ? `${md(r.시작).replace(/ \(.\)/, '')} ~ ${md(r.끝).replace(/ \(.\)/, '')}` : md(r.시작);
-    return `<div class="it"><span class="d">${date}<small>${(r.신청시각 || '').slice(5, 10).replace('-', '.')} 신청</small></span>${badge(r.구분, label)}
-      ${r.상태 === '대기' ? `<button class="cx" data-cx="${esc(r.id)}">취소</button>` : ''}<span class="st ${esc(r.상태)}">${esc(r.상태)}</span>
-      ${r.메모 ? `<div class="memo">${esc(r.메모)}</div>` : ''}${r.상태 === '반려' && r.반려사유 ? `<div class="why">반려 사유: ${esc(r.반려사유)}</div>` : ''}</div>`;
-  }).join('') : '<div class="empty">아직 신청한 휴가가 없어요</div>';
+    const date = r.끝 && r.끝 !== r.시작 ? `${sd(r.시작)} ~ ${sd(r.끝)}` : md(r.시작);
+    return `<tr><td>${date}</td><td>${badge(r.구분, label)}</td><td><span class="st ${esc(r.상태)}" style="margin:0">${esc(r.상태)}</span>${r.상태 === '대기' ? `<button class="cx" data-cx="${esc(r.id)}">취소</button>` : ''}</td></tr>`;
+  }).join('')}</table><div class="rule">신청한 내역은 1개월 뒤 자동으로 사라져요</div>` : '<div class="empty">최근 신청한 휴가가 없어요</div>';
+  // 사용내역 (접힘·펼침) + 합계 뱃지
   const used = (p.내역 || []).slice().sort((a, b) => (b.일자 || '').localeCompare(a.일자 || ''));
-  $('#h-used').innerHTML = used.length ? used.map(x => `<div class="it"><span class="d">${x.일자 ? md(x.일자) : '날짜 없음'}</span>${badge(x.구분, x.구분 === '시간차감' ? dh(x.일수) : x.구분)}<span class="st" style="color:#4b5563">${+x.일수 ? dh(x.일수) : '-'}</span></div>`).join('') : '<div class="empty">올해 사용한 휴가가 없어요</div>';
-  $('#h-upd').textContent = ME.고친시각 ? `${ME.고친시각.slice(5, 16).replace('-', '.').replace('T', ' ')} 기준` : '';
+  $('#h-ytl').textContent = `${y}년 사용내역`;
+  $('#h-ucnt').textContent = used.length ? `${used.length}건` : '';
+  $('#h-used').innerHTML = used.length ? `<table class="tbl"><tr><th>일자</th><th>구분</th><th>일수</th></tr>${used.map((x, i) =>
+    `<tr style="transition-delay:${Math.min(i, 15) * 30}ms"><td>${x.일자 ? md(x.일자) : '-'}</td><td>${badge(x.구분, x.구분 === '시간차감' ? '시간차감' : x.구분)}</td><td>${+x.일수 ? dh(x.일수) : '-'}</td></tr>`).join('')}</table>
+    <div class="tots"><span class="t0">사용일수<b>${dd(u)}</b></span>${l == null ? '' : `<span class="t1">잔여일수<b>${dd(l)}</b></span>`}</div>`
+    : '<div class="empty">올해 사용한 휴가가 없어요</div>';
+  $('#h-acc').classList.toggle('open', localStorage.getItem('huga_open') === '1');
   document.querySelectorAll('[data-cx]').forEach(b => b.onclick = async () => {
     if (!confirm('이 신청을 취소할까요?')) return;
     try { await loadMe(await post('api/cancel', { 표: TOKEN, id: b.dataset.cx })); toast('신청을 취소했어요'); } catch (e) { toast(e.message, true); }
   });
 }
+$('#h-acc-h').onclick = () => { const o = $('#h-acc').classList.toggle('open'); localStorage.setItem('huga_open', o ? '1' : '0'); };
 $('#h-out').onclick = () => { if (confirm('로그아웃할까요?')) logout(); };
 $('#h-new').onclick = () => openForm();
 

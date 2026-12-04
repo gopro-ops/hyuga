@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>휴가 신청</title>
+<meta name="theme-color" content="#1E3A5F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="휴가 신청">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="holiday.js"></script>
+<link rel="preload" href="PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: 'Pretendard'; font-weight: 45 920; font-display: swap; src: url('PretendardVariable.woff2') format('woff2-variations'), url('PretendardVariable.woff2') format('woff2'); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body { background: #f5f7fa; font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #1f2937; font-size: 15px; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; background: none; }
+  .hidden { display: none !important; }
+  .top { background: #1E3A5F; color: #fff; padding: calc(16px + env(safe-area-inset-top)) 20px 18px; display: flex; align-items: flex-end; gap: 10px; }
+  .top .hi { font-size: 13px; opacity: .8; } .top .nm { font-size: 20px; font-weight: 800; margin-top: 2px; }
+  .top .back { color: #fff; font-size: 13px; opacity: .85; padding: 0; margin-bottom: 4px; display: block; }
+  .top .out { margin-left: auto; color: #fff; opacity: .7; font-size: 12.5px; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; padding: 4px 10px; }
+  .sc { padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); max-width: 520px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(15,36,64,.06); margin-bottom: 14px; }
+  .big3 { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+  .big3 div { font-size: 12.5px; color: #6b7280; } .big3 b { display: block; font-size: 22px; color: #13294a; margin-top: 3px; }
+  .big3 .l b { color: #3f8a69; } .big3 .l.neg b { color: #c62828; }
+  .bar2 { height: 8px; background: #edf0f4; border-radius: 99px; margin-top: 14px; overflow: hidden; } .bar2 i { display: block; height: 100%; background: #4a6fb5; border-radius: 99px; }
+  .sub { font-size: 12px; color: #8b93a1; text-align: center; margin-top: 8px; }
+  .cta { display: block; width: 100%; text-align: center; background: #1E3A5F; color: #fff; border-radius: 14px; padding: 15px; font-weight: 800; font-size: 16px; margin-bottom: 14px; }
+  .cta:disabled { opacity: .5; }
+  .ttl { font-size: 14px; font-weight: 800; color: #13294a; margin: 0 2px 8px; display: flex; align-items: center; }
+  .ttl small { margin-left: auto; font-weight: 500; color: #8b93a1; font-size: 12px; }
+  .it { display: flex; align-items: center; gap: 8px; padding: 11px 0; border-bottom: 1px solid #f0f2f5; font-size: 14px; flex-wrap: wrap; }
+  .it:last-child { border: 0; } .it .d { font-weight: 700; min-width: 96px; } .it .d small { display: block; font-weight: 500; color: #8b93a1; font-size: 11.5px; }
+  .it .why { flex-basis: 100%; font-size: 12.5px; color: #b55454; background: #fdf3f3; border-radius: 8px; padding: 6px 9px; }
+  .it .memo { flex-basis: 100%; font-size: 12.5px; color: #6b7280; padding-left: 2px; }
+  .it .cx { font-size: 12px; color: #8b93a1; border: 1px solid #d5dbe4; border-radius: 8px; padding: 3px 8px; }
+  .empty { color: #9aa3b2; font-size: 13px; text-align: center; padding: 14px 0 6px; }
+  .lk { border-radius: 6px; padding: 3px 9px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .st { margin-left: auto; font-size: 12px; font-weight: 800; border-radius: 99px; padding: 3px 10px; }
+  .st.대기 { background: #fff4d6; color: #8a5a00; } .st.승인 { background: #e3f4ec; color: #1f6e4a; } .st.반려 { background: #fbe6e6; color: #b55454; } .st.취소 { background: #eef0f3; color: #8b93a1; }
+  /* PIN */
+  .pin { min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: calc(48px + env(safe-area-inset-top)) 24px 30px; background: #fff; }
+  .pin .logo { width: 64px; height: 64px; border-radius: 18px; }
+  .pin h2 { font-size: 20px; margin: 14px 0 4px; color: #13294a; } .pin p { margin: 0; font-size: 13.5px; color: #6b7280; }
+  .pin select, .pin .nmin { margin-top: 22px; width: 100%; max-width: 320px; border: 1px solid #d5dbe4; border-radius: 12px; padding: 13px 14px; font-size: 16px; background: #fff; }
+  .dots { display: flex; gap: 14px; margin: 22px 0 8px; } .dots i { width: 15px; height: 15px; border-radius: 50%; border: 2px solid #1E3A5F; } .dots i.f { background: #1E3A5F; }
+  .perr { min-height: 20px; font-size: 13px; color: #c62828; margin-bottom: 8px; text-align: center; }
+  .keys { display: grid; grid-template-columns: repeat(3, 72px); gap: 12px 22px; }
+  .keys button { height: 58px; font-size: 23px; font-weight: 600; border-radius: 50%; background: #f3f5f9; }
+  .keys button:active { background: #dfe5ee; } .keys .nk { background: none; }
+  /* 신청 */
+  .fl { font-size: 13px; color: #6b7280; font-weight: 700; margin: 0 0 7px; }
+  .types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+  .types button { border-radius: 12px; padding: 11px 0; font-size: 14px; font-weight: 700; opacity: .5; background: var(--b); color: var(--c); }
+  .types button.on { opacity: 1; box-shadow: inset 0 0 0 2px var(--c); }
+  .inp { display: block; width: 100%; background: #fff; border: 1px solid #d5dbe4; border-radius: 12px; padding: 12px; font-size: 16px; margin-bottom: 14px; }
+  textarea.inp { resize: none; height: 72px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .two .inp { min-width: 0; }
+  .hint { font-size: 13px; color: #3f8a69; background: #eaf6ef; border-radius: 10px; padding: 9px 11px; margin: -4px 0 14px; }
+  .hint.warn { color: #b55454; background: #fdf0f0; }
+  .file { display: flex; align-items: center; gap: 8px; color: #6b7280; }
+  .file b { color: #1f2937; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: #13294a; color: #fff; padding: 11px 18px; border-radius: 12px; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.2); z-index: 9; max-width: 90vw; text-align: center; }
+  .toast.bad { background: #b03030; }
+  .inst { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: 496px; margin: 0 auto; background: #13294a; color: #fff; border-radius: 16px; padding: 12px 12px 12px 16px; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(15,36,64,.3); z-index: 8; font-size: 13.5px; line-height: 1.45; }
+  .inst img { width: 38px; height: 38px; border-radius: 10px; flex: none; }
+  .inst div { flex: 1; } .inst small { display: block; opacity: .75; font-size: 12px; }
+  .inst .go { background: #fff; color: #13294a; font-weight: 800; border-radius: 10px; padding: 9px 14px; flex: none; font-size: 14px; }
+  .inst .x { color: #fff; opacity: .6; font-size: 20px; padding: 0 4px; flex: none; }
+  .note { font-size: 12px; color: #8b93a1; text-align: center; margin-top: 6px; line-height: 1.6; }
+</style></head><body>
+
+<div id="inst" class="inst hidden"><img src="icon-192.png" alt=""><div id="inst-t"></div><button class="go hidden" id="inst-go">설치</button><button class="x" id="inst-x">×</button></div>
+
+<div id="v-pin" class="pin hidden">
+  <img class="logo" src="icon-192.png" alt="">
+  <h2>휴가 신청</h2><p id="p-say">이름을 고르고 PIN 6자리를 넣어 주세요</p>
+  <select id="p-name"><option value="">이름 고르기</option></select>
+  <input id="p-nm" class="nmin hidden" placeholder="이름 (예: 홍길동)" autocomplete="name" maxlength="20">
+  <div class="dots" id="p-dots"></div>
+  <div class="perr" id="p-err"></div>
+  <div class="keys" id="p-keys"></div>
+  <p class="note" style="margin-top:22px">PIN 은 관리자에게 받으세요</p>
+</div>
+
+<div id="v-home" class="hidden">
+  <div class="top"><div><div class="hi" id="h-year"></div><div class="nm" id="h-name"></div></div><button class="out" id="h-out">로그아웃</button></div>
+  <div class="sc">
+    <div class="card"><div class="big3"><div>부여<b id="h-g">-</b></div><div>사용<b id="h-u">-</b></div><div class="l" id="h-lw">남음<b id="h-l">-</b></div></div>
+      <div class="bar2"><i id="h-bar" style="width:0"></i></div><div class="sub" id="h-sub"></div></div>
+    <button class="cta" id="h-new">+ 휴가 신청하기</button>
+    <div class="card"><div class="ttl">신청 내역</div><div id="h-req"></div></div>
+    <div class="card"><div class="ttl">올해 사용 내역<small id="h-upd"></small></div><div id="h-used"></div></div>
+  </div>
+</div>
+
+<div id="v-form" class="hidden">
+  <div class="top"><div><button class="back" id="f-back">← 내 휴가</button><div class="nm">휴가 신청</div></div></div>
+  <div class="sc">
+    <p class="fl">구분</p>
+    <div class="types" id="f-types"></div>
+    <p class="fl" id="f-dlab">날짜</p>
+    <div class="two" id="f-dates"><input type="date" class="inp" id="f-s"><input type="date" class="inp" id="f-e"></div>
+    <div id="f-hwrap" class="hidden"><p class="fl">시간</p><select class="inp" id="f-h"></select></div>
+    <div class="hint" id="f-hint"></div>
+    <p class="fl">메모</p>
+    <textarea class="inp" id="f-memo" maxlength="200" placeholder="예: 가족 행사"></textarea>
+    <div id="f-pwrap"><p class="fl">증빙 (예비군·민방위 통지서)</p>
+      <label class="inp file"><span>📷</span><b id="f-pname">사진 올리기</b><input type="file" id="f-file" accept="image/*,.pdf" hidden></label></div>
+    <button class="cta" id="f-go">신청하기</button>
+    <p class="note">신청하면 관리자가 확인한 뒤 승인돼요</p>
+  </div>
+</div>
+
+<script>
+const LCOL = { 연차: ['#e6eefc', '#4a6fb5'], 오전반차: ['#e3f4ec', '#3f8a69'], 오후반차: ['#e1f2f6', '#3d8798'], 시간차감: ['#f0e8fb', '#8058b5'],
+  예비군: ['#eef0dc', '#6c7535'], 민방위: ['#e8e9fa', '#5c5fb0'], 경조휴가: ['#fbe7ef', '#b0547a'], 출장: ['#f2ebe4', '#8a6a4f'], 퇴사: ['#fbe6e6', '#b55454'],
+  시간정산: ['#fdf3d9', '#9a7426'] };
+const TYPES = ['연차', '오전반차', '오후반차', '시간차감', '예비군', '민방위', '경조휴가'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const p2 = n => String(n).padStart(2, '0');
+const W = '일월화수목금토';
+const dh = d => {   // 1.5 → 1일 4시간
+  d = Math.round((+d || 0) * 10000) / 10000;
+  const neg = d < 0; d = Math.abs(d);
+  const day = Math.floor(d + 1e-9), h = Math.round((d - day) * 8 * 10) / 10;
+  const s = [day ? `${day}일` : '', h ? `${h}시간` : ''].filter(Boolean).join(' ') || '0일';
+  return (neg ? '-' : '') + s;
+};
+const md = s => { const d = new Date(s + 'T00:00'); return `${d.getMonth() + 1}.${p2(d.getDate())} (${W[d.getDay()]})`; };
+const badge = (t, label) => { const [b, c] = LCOL[t] || ['#f1f2f4', '#4b5563']; return `<span class="lk" style="background:${b};color:${c}">${esc(label || t)}</span>`; };
+let ME = null, TOKEN = localStorage.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
+const PLEN = 6;
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+function toast(msg, bad) {
+  const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), bad ? 4000 : 2200);
+}
+const API = 'https://script.google.com/macros/s/AKfycbzUIdqzDDzqoi1IbNqIldUjDLojKdH__Pp2aBvZqbxtvLKGvf6j_dNPaxy0v0QNdmbV/exec';
+async function post(path, body) {
+  const r = await fetch(API, { method: 'POST', body: JSON.stringify({ act: path.replace('api/', ''), ...body }) });
+  const j = await r.json().catch(() => ({ error: '서버 응답을 읽지 못했어요' }));
+  if (j.로그인) { logout(); throw new Error(j.error); }
+  if (!r.ok || j.error) throw new Error(j.error || '오류가 났어요');
+  return j;
+}
+function show(id) { ['v-pin', 'v-home', 'v-form'].forEach(v => $('#' + v).classList.toggle('hidden', v !== id)); window.scrollTo(0, 0); }
+function logout() { TOKEN = ''; localStorage.removeItem('huga_token'); startPin(); }
+
+// ---------- PIN ----------
+async function startPin() {
+  show('v-pin'); PIN = ''; drawDots();
+  try {
+    const j = { 직원: [], 바깥: true };
+    OUT = true;
+    $('#p-name').classList.toggle('hidden', OUT); $('#p-nm').classList.toggle('hidden', !OUT);
+    $('#p-say').textContent = OUT ? '이름을 쓰고 PIN 6자리를 넣어 주세요' : '이름을 고르고 PIN 6자리를 넣어 주세요';
+    if (OUT) { $('#p-nm').value = localStorage.getItem('huga_nm') || ''; return; }
+    const last = localStorage.getItem('huga_id') || '';
+    $('#p-name').innerHTML = '<option value="">이름 고르기</option>' + j.직원.map(s => `<option value="${esc(s.id)}" ${s.id === last ? 'selected' : ''}>${esc(s.이름)}</option>`).join('');
+    if (!j.직원.length) $('#p-err').textContent = '아직 PIN 이 정해진 직원이 없어요';
+  } catch (e) { $('#p-err').textContent = '서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요'; }
+}
+function drawDots() { $('#p-dots').innerHTML = [...Array(PLEN).keys()].map(i => `<i class="${i < PIN.length ? 'f' : ''}"></i>`).join(''); }
+$('#p-keys').innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map(k => `<button class="${k ? '' : 'nk'}" data-k="${k}" ${k ? '' : 'disabled'}>${k}</button>`).join('');
+$('#p-keys').addEventListener('click', async e => {
+  const k = e.target.closest('button')?.dataset.k;
+  if (!k) return;
+  $('#p-err').textContent = '';
+  if (k === '⌫') { PIN = PIN.slice(0, -1); drawDots(); return; }
+  const nm = $('#p-nm').value.trim();
+  if (OUT ? !nm : !$('#p-name').value) { $('#p-err').textContent = OUT ? '이름을 먼저 써 주세요' : '이름을 먼저 골라 주세요'; return; }
+  if (PIN.length >= PLEN) return;
+  PIN += k; drawDots();
+  if (PIN.length === PLEN) {
+    try {
+      const j = await post('api/login', OUT ? { 이름: nm, pin: PIN } : { id: $('#p-name').value, pin: PIN });
+      TOKEN = j.표; localStorage.setItem('huga_token', TOKEN); localStorage.setItem('huga_id', j.id || $('#p-name').value);
+      if (OUT) localStorage.setItem('huga_nm', nm);
+      await loadMe();
+    } catch (err) { $('#p-err').textContent = err.message; PIN = ''; setTimeout(drawDots, 150); }
+  }
+});
+
+// ---------- 내 휴가 ----------
+async function loadMe(j) {
+  try { j = j || await post('api/me', { 표: TOKEN }); } catch (e) { if (TOKEN) toast(e.message, true); return; }
+  ME = j; drawHome(); show('v-home');
+}
+function pendingDays() { return (ME.신청 || []).filter(r => r.상태 === '대기').reduce((a, r) => a + (+r.일수 || 0), 0); }
+function drawHome() {
+  const p = ME.나 || {};
+  $('#h-year').textContent = `${ME.연도 || new Date().getFullYear()}년 연차`;
+  $('#h-name').textContent = `${p.이름 || ''} 님`;
+  const g = p.부여, u = p.사용 || 0, l = p.남음;
+  $('#h-g').textContent = g == null ? '-' : dh(g);
+  $('#h-u').textContent = dh(u);
+  $('#h-l').textContent = l == null ? '-' : dh(l);
+  $('#h-lw').classList.toggle('neg', l < 0);
+  $('#h-bar').style.width = g ? Math.min(100, u / g * 100) + '%' : '0';
+  const pd = pendingDays();
+  $('#h-sub').textContent = pd ? `승인 기다리는 신청 ${dh(pd)} — 승인되면 남음에서 빠져요` : '';
+  const rq = ME.신청 || [];
+  $('#h-req').innerHTML = rq.length ? rq.map(r => {
+    const label = r.구분 === '시간차감' ? `${r.시간}시간` : r.구분;
+    const date = r.끝 && r.끝 !== r.시작 ? `${md(r.시작).replace(/ \(.\)/, '')} ~ ${md(r.끝).replace(/ \(.\)/, '')}` : md(r.시작);
+    return `<div class="it"><span class="d">${date}<small>${(r.신청시각 || '').slice(5, 10).replace('-', '.')} 신청</small></span>${badge(r.구분, label)}
+      ${r.상태 === '대기' ? `<button class="cx" data-cx="${esc(r.id)}">취소</button>` : ''}<span class="st ${esc(r.상태)}">${esc(r.상태)}</span>
+      ${r.메모 ? `<div class="memo">${esc(r.메모)}</div>` : ''}${r.상태 === '반려' && r.반려사유 ? `<div class="why">반려 사유: ${esc(r.반려사유)}</div>` : ''}</div>`;
+  }).join('') : '<div class="empty">아직 신청한 휴가가 없어요</div>';
+  const used = (p.내역 || []).slice().sort((a, b) => (b.일자 || '').localeCompare(a.일자 || ''));
+  $('#h-used').innerHTML = used.length ? used.map(x => `<div class="it"><span class="d">${x.일자 ? md(x.일자) : '날짜 없음'}</span>${badge(x.구분, x.구분 === '시간차감' ? dh(x.일수) : x.구분)}<span class="st" style="color:#4b5563">${+x.일수 ? dh(x.일수) : '-'}</span></div>`).join('') : '<div class="empty">올해 사용한 휴가가 없어요</div>';
+  $('#h-upd').textContent = ME.고친시각 ? `${ME.고친시각.slice(5, 16).replace('-', '.').replace('T', ' ')} 기준` : '';
+  document.querySelectorAll('[data-cx]').forEach(b => b.onclick = async () => {
+    if (!confirm('이 신청을 취소할까요?')) return;
+    try { await loadMe(await post('api/cancel', { 표: TOKEN, id: b.dataset.cx })); toast('신청을 취소했어요'); } catch (e) { toast(e.message, true); }
+  });
+}
+$('#h-out').onclick = () => { if (confirm('로그아웃할까요?')) logout(); };
+$('#h-new').onclick = () => openForm();
+
+// ---------- 신청 ----------
+const iso = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+function workDays(s, e) {   // 주말·공휴일 빼고 셈
+  let n = 0; const d = new Date(s + 'T00:00'), end = new Date(e + 'T00:00');
+  while (d <= end) { if (d.getDay() % 6 && !holidays(d.getFullYear()).has(iso(d))) n++; d.setDate(d.getDate() + 1); }
+  return n;
+}
+function calcDays() {
+  const s = $('#f-s').value, e = $('#f-e').value || s;
+  if (!s) return null;
+  if (F.t === '연차') return e < s ? null : workDays(s, e);
+  if (F.t === '오전반차' || F.t === '오후반차') return 0.5;
+  if (F.t === '시간차감') return +$('#f-h').value / 8;
+  return 0;
+}
+function openForm() {
+  F = { t: '연차', file: null };
+  const t = new Date(); t.setDate(t.getDate() + 1);
+  $('#f-s').value = $('#f-e').value = iso(t);
+  $('#f-memo').value = ''; $('#f-file').value = ''; $('#f-pname').textContent = '사진 올리기';
+  $('#f-h').innerHTML = Array.from({ length: 15 }, (_, i) => (i + 1) / 2).map(h => `<option value="${h}" ${h === 1 ? 'selected' : ''}>${Math.floor(h) ? Math.floor(h) + '시간' : ''}${h % 1 ? ' 30분' : ''}</option>`).join('');
+  drawForm(); show('v-form');
+}
+function drawForm() {
+  $('#f-types').innerHTML = TYPES.map(t => { const [b, c] = LCOL[t]; return `<button style="--b:${b};--c:${c}" class="${t === F.t ? 'on' : ''}" data-t="${t}">${t}</button>`; }).join('');
+  const one = ['오전반차', '오후반차', '시간차감'].includes(F.t);
+  $('#f-e').classList.toggle('hidden', one);
+  $('#f-dates').style.gridTemplateColumns = one ? '1fr' : '';
+  $('#f-dlab').textContent = one ? '날짜' : '날짜 (시작 ~ 끝)';
+  $('#f-hwrap').classList.toggle('hidden', F.t !== '시간차감');
+  $('#f-pwrap').classList.toggle('hidden', !['예비군', '민방위', '경조휴가'].includes(F.t));
+  if (!one && $('#f-e').value < $('#f-s').value) $('#f-e').value = $('#f-s').value;
+  const n = calcDays(), h = $('#f-hint');
+  h.classList.remove('warn');
+  if (n === null) { h.textContent = '날짜를 골라 주세요'; h.classList.add('warn'); return; }
+  if (!n) { h.textContent = F.t === '연차' ? '고른 날이 모두 주말·공휴일이에요' : '연차에서 빠지지 않아요'; if (F.t === '연차') h.classList.add('warn'); return; }
+  const left = ME?.나?.남음;
+  const after = left == null ? null : left - pendingDays() - n;
+  h.textContent = `${dh(n)} 사용` + (after == null ? '' : ` → 신청 후 남는 연차 ${dh(after)}`) + (after < 0 ? ' (초과)' : '');
+  if (after < 0) h.classList.add('warn');
+}
+$('#f-types').addEventListener('click', e => { const t = e.target.closest('[data-t]')?.dataset.t; if (t) { F.t = t; drawForm(); } });
+['#f-s', '#f-e', '#f-h'].forEach(s => $(s).addEventListener('change', drawForm));
+$('#f-back').onclick = () => show('v-home');
+$('#f-file').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  if (f.size > 15 * 1024 * 1024) { toast('15MB 넘는 파일은 올릴 수 없어요', true); return; }
+  const isImg = f.type.startsWith('image/');
+  const rd = new FileReader();
+  rd.onload = () => {
+    if (!isImg) { F.file = { 이름: f.name, 데이터: rd.result }; $('#f-pname').textContent = f.name; return; }
+    const img = new Image();   // 사진은 크기를 줄여서 보냄
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      F.file = { 이름: f.name.replace(/\.[^.]+$/, '') + '.jpg', 데이터: c.toDataURL('image/jpeg', .85) };
+      $('#f-pname').textContent = f.name;
+    };
+    img.onerror = () => { F.file = { 이름: f.name, 데이터: rd.result }; $('#f-pname').textContent = f.name; };
+    img.src = rd.result;
+  };
+  rd.readAsDataURL(f);
+});
+$('#f-go').onclick = async () => {
+  const n = calcDays();
+  if (n === null) return toast('날짜를 골라 주세요', true);
+  if (F.t === '연차' && !n) return toast('고른 날이 모두 쉬는 날이에요', true);
+  const one = ['오전반차', '오후반차', '시간차감'].includes(F.t);
+  const it = { 구분: F.t, 시작: $('#f-s').value, 끝: one ? $('#f-s').value : $('#f-e').value, 시간: F.t === '시간차감' ? +$('#f-h').value : 0, 일수: n, 메모: $('#f-memo').value.trim(), 증빙: F.file };
+  const b = $('#f-go'); b.disabled = true; b.textContent = '보내는 중…';
+  try { await loadMe(await post('api/request', { 표: TOKEN, 신청: it })); toast('신청했어요 — 승인되면 여기서 보여요'); }
+  catch (e) { toast(e.message, true); }
+  finally { b.disabled = false; b.textContent = '신청하기'; }
+};
+
+if (TOKEN) loadMe().then(() => { if (!ME) startPin(); }); else startPin();
+
+// ---------- 앱 설치 안내 (QR 로 처음 들어왔을 때) ----------
+(() => {
+  const ua = navigator.userAgent, box = $('#inst'), say = s => { $('#inst-t').innerHTML = s; box.classList.remove('hidden'); };
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (standalone || sessionStorage.getItem('inst_x')) return;
+  $('#inst-x').onclick = () => { box.classList.add('hidden'); sessionStorage.setItem('inst_x', '1'); };
+  const ios = /iPhone|iPad|iPod/.test(ua), android = /Android/.test(ua);
+  const inApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  const notChrome = inApp || /SamsungBrowser|Whale|EdgA|Firefox|OPR|DuckDuckGo/i.test(ua) || !/Chrome\//.test(ua);
+  if (notChrome && android) {         // 삼성 인터넷·카톡·네이버 앱 등은 크롬으로 열어야 설치가 잘 됨
+    say('<b>크롬에서 열면 앱으로 설치돼요</b><small>버튼을 누르면 크롬으로 열려요 → 크롬에서 \'설치\'</small>');
+    $('#inst-go').textContent = '크롬으로'; $('#inst-go').classList.remove('hidden');
+    const back = encodeURIComponent(`https://${location.host}/?stay=1`);   // 크롬이 없으면 여기로 돌아옴
+    const toChrome = () => { location.href = `intent://${location.host}/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${back};end`; };
+    $('#inst-go').onclick = toChrome;
+    if (!/[?&]stay=1/.test(location.search) && !sessionStorage.getItem('to_chrome')) {   // 처음 열었을 때 한 번은 저절로 크롬으로
+      sessionStorage.setItem('to_chrome', '1');
+      setTimeout(toChrome, 300);
+    }
+    return;
+  }
+  if (ios) {
+    say(inApp ? '<b>사파리에서 열어 주세요</b><small>오른쪽 아래 ⋯ → 사파리로 열기</small>'
+              : '<b>홈 화면에 앱으로 추가하기</b><small>아래 공유 버튼 □↑ → \'홈 화면에 추가\'</small>');
+    return;
+  }
+  let ev = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); ev = e;
+    say('<b>휴대폰에 앱으로 설치하기</b><small>설치하면 주소창 없이 바로 열려요</small>');
+    $('#inst-go').textContent = '설치'; $('#inst-go').classList.remove('hidden');
+  });
+  $('#inst-go').onclick = async () => {
+    if (!ev) return;
+    ev.prompt(); const r = await ev.userChoice; ev = null;
+    box.classList.add('hidden'); if (r.outcome === 'accepted') toast('설치했어요. 홈 화면의 휴가 신청 아이콘으로 열어 주세요');
+  };
+  window.addEventListener('appinstalled', () => box.classList.add('hidden'));
+})();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ME && !$('#v-home').classList.contains('hidden')) loadMe(); });
+</script>
+</body></html>

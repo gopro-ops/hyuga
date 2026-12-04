@@ -74,19 +74,21 @@
   .inst .go { background: #fff; color: #13294a; font-weight: 800; border-radius: 10px; padding: 9px 14px; flex: none; font-size: 14px; }
   .inst .x { color: #fff; opacity: .6; font-size: 20px; padding: 0 4px; flex: none; }
   .note { font-size: 12px; color: #8b93a1; text-align: center; margin-top: 6px; line-height: 1.6; }
+  .plink { background: none; color: #2f6db3; font-size: 14px; font-weight: 700; padding: 8px 12px; text-decoration: underline; text-underline-offset: 3px; }
+  .pstep { margin-top: 14px; font-size: 12px; font-weight: 800; color: #2f8a63; background: #e7f6ef; border-radius: 99px; padding: 4px 12px; }
 </style></head><body>
 
 <div id="inst" class="inst hidden"><img src="icon-192.png" alt=""><div id="inst-t"></div><button class="go hidden" id="inst-go">설치</button><button class="x" id="inst-x">×</button></div>
 
 <div id="v-pin" class="pin hidden">
   <img class="logo" src="icon-192.png" alt="">
-  <h2>휴가 신청</h2><p id="p-say">이름을 고르고 PIN 6자리를 넣어 주세요</p>
+  <h2>휴가 신청</h2><span class="pstep hidden" id="p-step"></span><p id="p-say">이름을 고르고 PIN 6자리를 넣어 주세요</p>
   <select id="p-name"><option value="">이름 고르기</option></select>
   <input id="p-nm" class="nmin hidden" placeholder="이름 (예: 홍길동)" autocomplete="name" maxlength="20">
   <div class="dots" id="p-dots"></div>
   <div class="perr" id="p-err"></div>
   <div class="keys" id="p-keys"></div>
-  <p class="note" style="margin-top:22px">PIN 은 관리자에게 받으세요</p>
+  <p class="note" style="margin-top:22px" id="p-note"><button class="plink" id="p-first">처음이에요 · PIN 정하기</button></p>
 </div>
 
 <div id="v-home" class="hidden">
@@ -157,7 +159,7 @@ function logout() { TOKEN = ''; localStorage.removeItem('huga_token'); startPin(
 
 // ---------- PIN ----------
 async function startPin() {
-  show('v-pin'); PIN = ''; drawDots();
+  show('v-pin'); setMode('login');
   try {
     const j = { 직원: [], 바깥: true };
     OUT = true;
@@ -171,22 +173,60 @@ async function startPin() {
 }
 function drawDots() { $('#p-dots').innerHTML = [...Array(PLEN).keys()].map(i => `<i class="${i < PIN.length ? 'f' : ''}"></i>`).join(''); }
 $('#p-keys').innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map(k => `<button class="${k ? '' : 'nk'}" data-k="${k}" ${k ? '' : 'disabled'}>${k}</button>`).join('');
+// 처음 PIN 정하기: 생년월일 → 새 PIN → 한 번 더
+let MODE = 'login', BIRTH = '', NEWPIN = '', BUSY = false;
+const SAY = {
+  login: ['', '이름을 쓰고 PIN 6자리를 넣어 주세요'],
+  birth: ['1 / 3 · 본인 확인', '생년월일 6자리를 넣어 주세요 (예: 900315)'],
+  new: ['2 / 3 · PIN 정하기', '앞으로 쓸 PIN 6자리를 정해 주세요'],
+  again: ['3 / 3 · 확인', '같은 PIN 을 한 번 더 넣어 주세요'],
+};
+function setMode(m, err) {
+  MODE = m; PIN = ''; drawDots();
+  const [step, say] = SAY[m];
+  $('#p-step').textContent = step; $('#p-step').classList.toggle('hidden', !step);
+  $('#p-say').textContent = say;
+  $('#p-err').textContent = err || '';
+  $('#p-first').textContent = m === 'login' ? '처음이에요 · PIN 정하기' : '← 로그인으로 돌아가기';
+}
+$('#p-first').onclick = () => { if (MODE === 'login') { BIRTH = NEWPIN = ''; setMode('birth'); $('#p-nm').focus(); } else setMode('login'); };
+const weak = p => /^(\d)\1{5}$/.test(p) || '0123456789'.includes(p) || '9876543210'.includes(p) || p.slice(0, 3) === p.slice(3);
+const saveLogin = (j, nm) => { TOKEN = j.표; localStorage.setItem('huga_token', TOKEN); localStorage.setItem('huga_id', j.id || ''); localStorage.setItem('huga_nm', nm); };
+async function full(nm) {
+  const v = PIN;
+  if (MODE === 'login') {
+    const j = await post('api/login', { 이름: nm, pin: v });
+    if (j.설정필요) { BIRTH = NEWPIN = ''; return setMode('birth', '아직 PIN 을 정하지 않았어요. 본인 확인부터 할게요'); }
+    saveLogin(j, nm); return loadMe();
+  }
+  if (MODE === 'birth') { BIRTH = v; return setMode('new'); }
+  if (MODE === 'new') {
+    if (weak(v)) return setMode('new', '너무 쉬운 PIN 이에요 (같은 숫자·연속 숫자·반복은 안 돼요)');
+    NEWPIN = v; return setMode('again');
+  }
+  if (v !== NEWPIN) return setMode('new', '두 번 넣은 PIN 이 달라요. 다시 정해 주세요');
+  try {
+    const j = await post('api/setup', { 이름: nm, 생일: BIRTH, pin: NEWPIN });
+    saveLogin(j, nm); setMode('login'); toast('PIN 을 정했어요. 다음부터는 이 PIN 으로 들어와요'); return loadMe();
+  } catch (err) {
+    if (/생년월일/.test(err.message)) return setMode('birth', err.message);
+    throw err;
+  }
+}
 $('#p-keys').addEventListener('click', async e => {
   const k = e.target.closest('button')?.dataset.k;
-  if (!k) return;
+  if (!k || BUSY) return;
   $('#p-err').textContent = '';
   if (k === '⌫') { PIN = PIN.slice(0, -1); drawDots(); return; }
   const nm = $('#p-nm').value.trim();
-  if (OUT ? !nm : !$('#p-name').value) { $('#p-err').textContent = OUT ? '이름을 먼저 써 주세요' : '이름을 먼저 골라 주세요'; return; }
+  if (!nm) { $('#p-err').textContent = '이름을 먼저 써 주세요'; return; }
   if (PIN.length >= PLEN) return;
   PIN += k; drawDots();
   if (PIN.length === PLEN) {
-    try {
-      const j = await post('api/login', OUT ? { 이름: nm, pin: PIN } : { id: $('#p-name').value, pin: PIN });
-      TOKEN = j.표; localStorage.setItem('huga_token', TOKEN); localStorage.setItem('huga_id', j.id || $('#p-name').value);
-      if (OUT) localStorage.setItem('huga_nm', nm);
-      await loadMe();
-    } catch (err) { $('#p-err').textContent = err.message; PIN = ''; setTimeout(drawDots, 150); }
+    BUSY = true;
+    try { await full(nm); }
+    catch (err) { $('#p-err').textContent = err.message; PIN = ''; setTimeout(drawDots, 150); }
+    finally { BUSY = false; }
   }
 });
 

@@ -110,6 +110,7 @@
   .psheet { flex: 1; background: #fff; border-radius: 26px 26px 0 0; margin-top: -26px; position: relative; padding: 22px 20px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; }
   .psheet > * { width: 100%; max-width: 360px; }
   .pin select, .pin .nmin { border: 1.5px solid #e3e8f0; border-radius: 14px; padding: 13px 14px; font-size: 16px; background: #fff; outline: none; transition: border-color .2s, box-shadow .2s; }
+  .pin .nmin { text-align: center; font-weight: 600; }
   .pin .nmin:focus { border-color: #6ee0b8; box-shadow: 0 0 0 4px rgba(110,224,184,.18); }
   .pin .nmin[readonly] { background: #f6f8fb; color: #13294a; font-weight: 700; }
   .dots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 16px 0 6px; }
@@ -240,7 +241,9 @@ const dh = d => {   // 1.5 → 1일 4시간
 };
 const md = s => { const d = new Date(s + 'T00:00'); return `${d.getMonth() + 1}.${p2(d.getDate())} (${W[d.getDay()]})`; };
 const badge = (t, label) => { const [b, c] = LCOL[t] || ['#f1f2f4', '#4b5563']; return `<span class="lk" style="background:${b};color:${c}">${esc(label || t)}</span>`; };
-let ME = null, TOKEN = localStorage.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
+localStorage.removeItem('huga_token'); localStorage.removeItem('huga_open');   // 예전 방식(계속 로그인) 정리
+const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전히 닫으면 자동 로그아웃
+let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
@@ -256,8 +259,9 @@ async function post(path, body) {
   if (!r.ok || j.error) throw new Error(j.error || '오류가 났어요');
   return j;
 }
-function show(id) { ['v-pin', 'v-home', 'v-form'].forEach(v => $('#' + v).classList.toggle('hidden', v !== id)); window.scrollTo(0, 0); }
-function logout() { TOKEN = ''; localStorage.removeItem('huga_token'); startPin(); }
+function show(id) { if (id === 'v-home' && $('#v-home').classList.contains('hidden')) $('#h-acc').classList.remove('open');   // 내 휴가로 돌아올 때마다 사용내역은 접힌 채로
+  ['v-pin', 'v-home', 'v-form'].forEach(v => $('#' + v).classList.toggle('hidden', v !== id)); window.scrollTo(0, 0); }
+function logout() { TOKEN = ''; ME = null; SS.removeItem('huga_token'); SS.removeItem('huga_me'); startPin(); }
 
 // ---------- PIN ----------
 async function startPin() {
@@ -298,7 +302,7 @@ async function fail(m, msg) {          // 틀림: 칸이 빨갛게 흔들리고 
 async function next(m) { drawDots('ok'); await wait(260); setMode(m); }
 $('#p-first').onclick = () => { if (BUSY) return; if (MODE === 'login') { BIRTH = NEWPIN = ''; setMode('birth'); if (!$('#p-nm').value) $('#p-nm').focus(); } else setMode('login'); };
 const weak = p => /^(\d)\1{5}$/.test(p) || '0123456789'.includes(p) || '9876543210'.includes(p) || p.slice(0, 3) === p.slice(3);
-const saveLogin = (j, nm) => { TOKEN = j.표; localStorage.setItem('huga_token', TOKEN); localStorage.setItem('huga_id', j.id || ''); localStorage.setItem('huga_nm', nm); };
+const saveLogin = (j, nm) => { TOKEN = j.표; SS.setItem('huga_token', TOKEN); localStorage.setItem('huga_id', j.id || ''); localStorage.setItem('huga_nm', nm); };
 async function full(nm) {
   const v = PIN;
   if (MODE === 'login') {
@@ -307,7 +311,7 @@ async function full(nm) {
     try { j = await post('api/login', { 이름: nm, pin: v }); }
     catch (err) { return fail('login', err.message); }
     if (j.설정필요) { BIRTH = NEWPIN = ''; await next('birth'); $('#p-err').textContent = '아직 PIN 을 정하지 않았어요. 본인 확인부터 할게요'; return; }
-    drawDots('ok'); saveLogin(j, nm); await wait(200); return loadMe();
+    drawDots('ok'); saveLogin(j, nm); return loadMe(j.나 ? j : undefined);
   }
   if (MODE === 'birth') { BIRTH = v; return next('new'); }
   if (MODE === 'new') {
@@ -321,7 +325,7 @@ async function full(nm) {
   catch (err) { return fail(/생년월일/.test(err.message) ? 'birth' : 'login', err.message); }
   saveLogin(j, nm);
   $('#p-done').classList.remove('hidden');          // 저장되었습니다 → 2초 뒤 내 휴가 (내 휴가 자료는 그동안 미리 받아 둠)
-  const me = post('api/me', { 표: TOKEN }).catch(() => null);
+  const me = j.나 ? Promise.resolve(j) : post('api/me', { 표: TOKEN }).catch(() => null);
   await wait(2100);
   await loadMe(await me || undefined);              // 내 휴가 화면을 먼저 띄운 뒤에
   $('#p-done').classList.add('hidden'); setMode('login');   // 뒤에서 조용히 정리 (로그인 화면이 잠깐 보이지 않게)
@@ -347,6 +351,9 @@ $('#p-keys').addEventListener('click', async e => {
 async function loadMe(j) {
   try { j = j || await post('api/me', { 표: TOKEN }); } catch (e) { if (TOKEN) toast(e.message, true); return; }
   const first = $('#v-home').classList.contains('hidden');
+  const key = JSON.stringify(j);
+  if (!first && key === SS.getItem('huga_me')) return;   // 바뀐 게 없으면 다시 그리지 않음 (깜빡임 없음)
+  try { SS.setItem('huga_me', key); } catch (e) { }
   ME = j; drawHome(); show('v-home');
   if (first) {            // 부드럽게 겹치기: 내 휴가가 살짝 다가오며 나타남 + 게이지 차오름
     const h = $('#v-home'); h.classList.remove('enter'); void h.offsetWidth; h.classList.add('enter');
@@ -387,13 +394,12 @@ function drawHome() {
     `<tr style="transition-delay:${Math.min(i, 15) * 30}ms"><td>${x.일자 ? md(x.일자) : '-'}</td><td>${badge(x.구분, x.구분 === '시간차감' ? '시간차감' : x.구분)}</td><td>${+x.일수 ? dh(x.일수) : '-'}</td></tr>`).join('')}</table>
     <div class="tots"><span class="t0">사용일수<b>${dd(u)}</b></span>${l == null ? '' : `<span class="t1">잔여일수<b>${dd(l)}</b></span>`}</div>`
     : '<div class="empty">올해 사용한 휴가가 없어요</div>';
-  $('#h-acc').classList.toggle('open', localStorage.getItem('huga_open') === '1');
   document.querySelectorAll('[data-cx]').forEach(b => b.onclick = async () => {
     if (!confirm('이 신청을 취소할까요?')) return;
     try { await loadMe(await post('api/cancel', { 표: TOKEN, id: b.dataset.cx })); toast('신청을 취소했어요'); } catch (e) { toast(e.message, true); }
   });
 }
-$('#h-acc-h').onclick = () => { const o = $('#h-acc').classList.toggle('open'); localStorage.setItem('huga_open', o ? '1' : '0'); };
+$('#h-acc-h').onclick = () => $('#h-acc').classList.toggle('open');
 $('#h-out').onclick = () => { if (confirm('로그아웃할까요?')) logout(); };
 $('#h-new').onclick = () => openForm();
 
@@ -474,7 +480,11 @@ $('#f-go').onclick = async () => {
   finally { b.disabled = false; b.textContent = '신청하기'; }
 };
 
-if (TOKEN) loadMe().then(() => { if (!ME) startPin(); }); else startPin();
+if (TOKEN) {
+  const c = SS.getItem('huga_me');
+  if (c) { try { loadMe(JSON.parse(c)).then(() => loadMe()); } catch (e) { loadMe(); } }
+  else loadMe().then(() => { if (!ME) startPin(); });
+} else startPin();
 
 // ---------- 앱 설치 안내 (QR 로 처음 들어왔을 때) ----------
 (() => {
@@ -515,6 +525,6 @@ if (TOKEN) loadMe().then(() => { if (!ME) startPin(); }); else startPin();
   };
   window.addEventListener('appinstalled', () => box.classList.add('hidden'));
 })();
-document.addEventListener('visibilitychange', () => { if (!document.hidden && ME && !$('#v-home').classList.contains('hidden')) loadMe(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) $('#h-acc').classList.remove('open'); if (!document.hidden && ME && !$('#v-home').classList.contains('hidden')) loadMe(); });
 </script>
 </body></html>

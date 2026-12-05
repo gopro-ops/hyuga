@@ -173,6 +173,7 @@
   .fprog { height: 5px; border-radius: 5px; background: rgba(255,255,255,.15); margin-top: 12px; overflow: hidden; }
   .fprog i { display: block; height: 100%; width: 33%; border-radius: 5px; background: linear-gradient(90deg, #2fbf8f, #7ff0c6); box-shadow: 0 0 10px rgba(127,240,198,.8); transition: width .5s cubic-bezier(.3,.9,.3,1); }
   .fsheet { margin-top: -24px; position: relative; background: #f4f6fa; border-radius: 24px 24px 0 0; padding: 4px 16px calc(140px + env(safe-area-inset-bottom)); }
+  .fsheet { touch-action: pan-y; }
   .fsheet > * { max-width: 520px; margin-left: auto; margin-right: auto; }
   #v-form:not(.hidden) .fsheet { animation: fUp .45s cubic-bezier(.2,.9,.3,1) both; }
   @keyframes fUp { from { opacity: 0; transform: translateY(24px); } }
@@ -334,7 +335,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-const APP_VER = '2026-12-05g';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-05h';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -617,16 +618,34 @@ function drawSum() {
 $('#f-types').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; F.t = b.dataset.t; $('#f-types').querySelectorAll('.ty').forEach(x => x.classList.toggle('on', x === b)); drawForm(); });
 function stepBack() { if (FS > 0) { FS--; drawStep(-1); return true; } return false; }
 $('#f-back').onclick = () => { if (!stepBack()) history.back(); };
-(() => {   // 손으로 화면 넘기기: 왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전
-  let x0 = null, y0 = 0;
+(() => {   // 손으로 화면 넘기기: 손가락을 따라 움직이고, 충분히 밀면 다음/이전 단계로
+  let x0 = null, y0 = 0, dx = 0, lock = '', pane = null;
   const el = $('#v-form .fsheet');
-  el.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
-  el.addEventListener('touchend', e => {
-    if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
-    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    if (dx < 0) { if (FS < 2) $('#f-go').click(); }
-    else $('#f-back').click();
+  const reset = smooth => { if (!pane) return; pane.style.transition = smooth ? 'transform .28s cubic-bezier(.2,.9,.3,1), opacity .28s' : ''; pane.style.transform = ''; pane.style.opacity = ''; const p = pane; setTimeout(() => { p.style.transition = ''; }, 300); };
+  el.addEventListener('touchstart', e => {
+    if (e.touches.length > 1 || e.target.closest('textarea, input')) { x0 = null; return; }
+    const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dx = 0; lock = ''; pane = $('#f-p' + FS);
   }, { passive: true });
+  el.addEventListener('touchmove', e => {
+    if (x0 === null) return;
+    const t = e.touches[0], mx = t.clientX - x0, my = t.clientY - y0;
+    if (!lock) { if (Math.abs(mx) < 8 && Math.abs(my) < 8) return; lock = Math.abs(mx) > Math.abs(my) ? 'x' : 'y'; }
+    if (lock !== 'x') return;
+    e.preventDefault();
+    const edge = (mx < 0 && FS === 2);   // 3단계에서 왼쪽으로는 못 감 → 고무줄처럼 조금만
+    dx = mx; const shown = edge ? mx * 0.25 : mx * 0.85;
+    pane.classList.remove('in', 'bk'); pane.style.transition = 'none';
+    pane.style.transform = `translateX(${shown}px)`; pane.style.opacity = String(Math.max(0.35, 1 - Math.abs(shown) / 420));
+  }, { passive: false });
+  el.addEventListener('touchend', () => {
+    if (x0 === null) return; x0 = null;
+    if (lock !== 'x') return;
+    const far = Math.abs(dx) > 70;
+    if (far && dx < 0 && FS < 2) { const before = FS; $('#f-go').click(); if (FS === before) reset(true); else { pane.style.transform = ''; pane.style.opacity = ''; pane.style.transition = ''; } }
+    else if (far && dx > 0) { pane.style.transform = ''; pane.style.opacity = ''; pane.style.transition = ''; $('#f-back').click(); }
+    else reset(true);
+  }, { passive: true });
+  el.addEventListener('touchcancel', () => { x0 = null; reset(true); }, { passive: true });
 })();
 window.addEventListener('popstate', () => {
   if ($('#v-form').classList.contains('hidden')) return;

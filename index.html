@@ -141,9 +141,6 @@
   @keyframes pop { from { transform: scale(.4); opacity: 0; } } @keyframes draw { to { stroke-dashoffset: 0; } } @keyframes fill { from { transform: scaleX(0); } } @keyframes fadein { from { opacity: 0; } }
   /* 신청 */
   .fl { font-size: 13px; color: #6b7280; font-weight: 700; margin: 0 0 7px; }
-  .types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-  .types button { border-radius: 12px; padding: 11px 0; font-size: 14px; font-weight: 700; opacity: .5; background: var(--b); color: var(--c); }
-  .types button.on { opacity: 1; box-shadow: inset 0 0 0 2px var(--c); }
   .inp { display: block; width: 100%; background: #fff; border: 1px solid #d5dbe4; border-radius: 12px; padding: 12px; font-size: 16px; margin-bottom: 14px; }
   textarea.inp { resize: none; height: 72px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .two .inp { min-width: 0; }
@@ -161,6 +158,91 @@
   .note { font-size: 12px; color: #8b93a1; text-align: center; margin-top: 6px; line-height: 1.6; }
   .plink { background: none; color: #2f6db3; font-size: 14px; font-weight: 700; padding: 8px 12px; text-decoration: underline; text-underline-offset: 3px; }
   .pstep { margin-top: 14px; font-size: 12px; font-weight: 800; color: #2f8a63; background: #e7f6ef; border-radius: 99px; padding: 4px 12px; }
+
+  /* ===== 휴가 신청 (남색 머리 + 3단계) ===== */
+  #v-form { min-height: 100%; background: #f4f6fa; }
+  .fhero { color: #fff; position: relative; overflow: hidden; padding: calc(22px + env(safe-area-inset-top)) 16px 44px;
+    background: radial-gradient(110% 80% at 90% 0%, #2f5d9a 0%, transparent 60%), radial-gradient(80% 70% at 0% 100%, rgba(31,111,90,.8) 0%, transparent 65%), linear-gradient(160deg, #1a3a66, #0f2444); }
+  .fhero > * { max-width: 520px; margin-left: auto; margin-right: auto; }
+  .fbar { display: flex; align-items: center; gap: 8px; }
+  .fback { display: flex; align-items: center; gap: 3px; height: 38px; padding: 0 14px 0 8px; border-radius: 12px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); font-size: 14px; font-weight: 700; color: #fff !important; transition: background .15s, transform .1s; }
+  .fback:active { background: rgba(255,255,255,.26); transform: scale(.94); } .fback svg { width: 18px; height: 18px; }
+  .fstep { font-size: 12.5px; font-weight: 800; color: #7ff0c6; margin-left: 4px; }
+  .fleft { margin-left: auto; text-align: right; font-size: 11px; color: #a9c2e0; } .fleft b { display: block; font-size: 18px; color: #7ff0c6; }
+  .fhero h2 { font-size: 23px; font-weight: 800; margin-top: 16px; margin-bottom: 0; }
+  .fprog { height: 5px; border-radius: 5px; background: rgba(255,255,255,.15); margin-top: 12px; overflow: hidden; }
+  .fprog i { display: block; height: 100%; width: 33%; border-radius: 5px; background: linear-gradient(90deg, #2fbf8f, #7ff0c6); box-shadow: 0 0 10px rgba(127,240,198,.8); transition: width .5s cubic-bezier(.3,.9,.3,1); }
+  .fsheet { margin-top: -24px; position: relative; background: #f4f6fa; border-radius: 24px 24px 0 0; padding: 4px 16px calc(140px + env(safe-area-inset-bottom)); }
+  .fsheet > * { max-width: 520px; margin-left: auto; margin-right: auto; }
+  #v-form:not(.hidden) .fsheet { animation: fUp .45s cubic-bezier(.2,.9,.3,1) both; }
+  @keyframes fUp { from { opacity: 0; transform: translateY(24px); } }
+  .fpane.in { animation: fIn .4s cubic-bezier(.2,.9,.3,1) both; } .fpane.bk { animation: fBk .4s cubic-bezier(.2,.9,.3,1) both; }
+  @keyframes fIn { from { opacity: 0; transform: translateX(30px); } } @keyframes fBk { from { opacity: 0; transform: translateX(-30px); } }
+  .fh2 { animation: fadeUp .4s both; } @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } }
+  #v-form .fl { font-size: 12.5px; font-weight: 800; color: #6b7280; margin: 18px 0 8px; }
+  .types { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .ty { position: relative; height: 60px; border-radius: 15px; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(19,41,74,.05), 0 4px 10px -6px rgba(19,41,74,.18); transition: transform .1s, box-shadow .2s, background .2s; }
+  .ty:active { transform: scale(.95); }
+  .bd { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 99px; font-size: 14px; font-weight: 700; background: var(--b); color: var(--c); transition: background .2s, color .2s; }
+  .ty.on { background: var(--b); box-shadow: inset 0 0 0 2px var(--c), 0 8px 18px -8px var(--c); }
+  .ty.on .bd { background: var(--c); color: #fff; }
+  .ty .ck { position: absolute; top: 7px; right: 8px; width: 17px; height: 17px; border-radius: 50%; background: var(--c); color: #fff; font-size: 10px; font-style: normal; display: grid; place-items: center; opacity: 0; transform: scale(.4); transition: .25s cubic-bezier(.3,1.6,.5,1); }
+  .ty.on .ck { opacity: 1; transform: none; }
+  .fdates { background: #fff; border-radius: 16px; display: grid; grid-template-columns: 1fr 26px 1fr; align-items: center; padding: 6px; box-shadow: 0 1px 2px rgba(19,41,74,.05), 0 6px 14px -8px rgba(19,41,74,.18); }
+  .fdates.one { grid-template-columns: 1fr; }
+  .fdates .dt { position: relative; border-radius: 12px; padding: 11px 6px; text-align: center; transition: background .2s, box-shadow .2s; }
+  .fdates .dt.pk { background: #eef5ff; box-shadow: inset 0 0 0 1.5px #6aa8ff; }
+  .fdates .dt { width: 100%; }
+  .fcal { background: #fff; border-radius: 16px; margin-top: 10px; padding: 10px 10px 8px; box-shadow: 0 1px 2px rgba(19,41,74,.05), 0 6px 14px -8px rgba(19,41,74,.18); }
+  .fcal-h { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 6px; }
+  .fcal-h b { font-size: 15px; color: #13294a; } .fcal-h button { width: 34px; height: 34px; border-radius: 10px; background: #f1f4f9; font-size: 20px; font-weight: 700; color: #1e3a5f; line-height: 1; }
+  .fcal-h button:active { transform: scale(.92); }
+  .fcal-w, .fcal-g { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+  .fcal-w i { font-style: normal; font-size: 11px; font-weight: 700; color: #9aa3b2; padding: 4px 0; } .fcal-w i:first-child { color: #d05a5a; } .fcal-w i:last-child { color: #4a6fb5; }
+  .fcal-g button { position: relative; height: 40px; font-size: 14px; font-weight: 600; color: #1f2937; }
+  .fcal-g button span { position: relative; z-index: 1; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; transition: background .15s, color .15s, transform .15s; }
+  .fcal-g button:active span { transform: scale(.88); }
+  .fcal-g .sun, .fcal-g .hol { color: #d05a5a; } .fcal-g .sat { color: #4a6fb5; } .fcal-g .past { opacity: .35; }
+  .fcal-g .tdy span { box-shadow: inset 0 0 0 1.5px #2fbf8f; }
+  .fcal-g .inr:before, .fcal-g .rs:before, .fcal-g .re:before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 0; right: 0; background: #e3f2fd; }
+  .fcal-g .rs:before { left: 50%; } .fcal-g .re:before { right: 50%; } .fcal-g .rs.re:before { display: none; }
+  .fcal-g .rs span, .fcal-g .re span { background: linear-gradient(135deg, #2fbf8f, #1f9fb5); color: #fff; box-shadow: 0 4px 10px -3px rgba(31,159,181,.6); }
+  .fcal-g .hol:after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #d05a5a; }
+  .fcal-tip { font-size: 11.5px; color: #8b93a1; text-align: center; margin: 6px 0 2px; }
+  .fhrs { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 8px; box-shadow: 0 1px 2px rgba(19,41,74,.05), 0 6px 14px -8px rgba(19,41,74,.18); }
+  .fhrs button { width: 50px; height: 50px; border-radius: 13px; background: #f0e8fb; color: #8058b5; font-size: 26px; font-weight: 700; line-height: 1; transition: transform .1s; }
+  .fhrs button:active { transform: scale(.9); } .fhrs button:disabled { opacity: .3; }
+  .fhrs div { flex: 1; text-align: center; } .fhrs b { display: block; font-size: 20px; color: #13294a; } .fhrs small { font-size: 11.5px; color: #8b93a1; }
+  .fhq { display: flex; gap: 6px; margin-top: 8px; } .fhq button { flex: 1; height: 36px; border-radius: 10px; background: #fff; font-size: 12.5px; font-weight: 700; color: #4b5563; box-shadow: 0 1px 2px rgba(19,41,74,.06); }
+  .fhq button.on { background: #8058b5; color: #fff; }
+  .fdates .dt small { display: block; font-size: 11px; color: #8b93a1; font-weight: 700; } .fdates .dt b { display: block; font-size: 16.5px; margin-top: 3px; color: #13294a; }
+  .fdates .dt b span { font-size: 12px; color: #6b7280; font-weight: 600; }
+  .fdates .arrow { text-align: center; color: #b0b8c6; }
+  #v-form select.inp.x { border: 0; border-radius: 14px; height: 50px; padding: 0 14px; margin: 0; font-weight: 700; color: #8058b5; background: #f0e8fb; box-shadow: inset 0 0 0 2px #8058b5; }
+  .fsum { display: flex; align-items: center; gap: 8px; margin-top: 12px; background: linear-gradient(135deg, #e7f8f1, #e6f3fb); border-radius: 12px; padding: 12px; font-size: 13px; color: #1f6e4a; animation: fadeUp .4s .1s both; }
+  .fsum b { font-size: 16.5px; color: #13294a; }
+  .fsum .pill { margin-left: auto; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 99px; font-size: 12px; font-weight: 700; background: #fff; color: #2f8a63; white-space: nowrap; }
+  .fsum.warn { background: #fdf0f0; color: #b55454; } .fsum.warn .pill { color: #b55454; }
+  .ffile { display: flex; align-items: center; justify-content: center; gap: 6px; height: 50px; border-radius: 14px; border: 1.5px dashed #b9c4d6; background: #fff; font-size: 13.5px; color: #4b5563; cursor: pointer; padding: 0 12px; }
+  .ffile b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ffile.ok { border-style: solid; border-color: #2fbf8f; background: #eefaf5; color: #1f6e4a; }
+  .fcard { background: #fff; border-radius: 16px; padding: 4px 16px; box-shadow: 0 1px 2px rgba(19,41,74,.05), 0 6px 14px -8px rgba(19,41,74,.18); }
+  .fcard div { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; font-size: 14px; color: #4b5563; } .fcard div + div { border-top: 1px solid #f0f2f6; }
+  .fcard b { color: #13294a; text-align: right; }
+  #v-form textarea.inp { border: 0; border-radius: 14px; margin: 0; box-shadow: 0 1px 2px rgba(19,41,74,.05), 0 6px 14px -8px rgba(19,41,74,.18); }
+  .fbottom { position: fixed; left: 0; right: 0; bottom: 0; padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(244,246,250,0), #f4f6fa 28%); z-index: 5; }
+  .fbottom > * { max-width: 520px; margin-left: auto; margin-right: auto; }
+  .fdots { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; } .fdots i { width: 6px; height: 6px; border-radius: 50%; background: #d6dde8; transition: .3s; margin: 0; } .fdots i.on { width: 20px; border-radius: 6px; background: #2fbf8f; }
+  .fgo { position: relative; display: block; width: 100%; height: 56px; border-radius: 16px; color: #fff !important; font-size: 17px; font-weight: 800; background: linear-gradient(135deg, #2fbf8f, #1f9fb5); box-shadow: 0 10px 22px rgba(31,159,181,.38); overflow: hidden; transition: transform .12s, opacity .2s; }
+  .fgo:active { transform: scale(.97); } .fgo:disabled { opacity: .6; }
+  .fgo:after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); animation: fshine 3.2s ease-in-out infinite; }
+  @keyframes fshine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+  .fdone { position: fixed; inset: 0; z-index: 50; background: rgba(15,36,68,.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .fdone.show { opacity: 1; pointer-events: auto; }
+  .fdone .c { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #2fbf8f, #1f9fb5); display: grid; place-items: center; transform: scale(.3); transition: transform .5s cubic-bezier(.3,1.6,.5,1); box-shadow: 0 0 0 10px rgba(47,191,143,.18); }
+  .fdone.show .c { transform: none; }
+  .fdone svg { width: 40px; height: 40px; } .fdone path { stroke-dasharray: 40; stroke-dashoffset: 40; transition: stroke-dashoffset .5s .3s; }
+  .fdone.show path { stroke-dashoffset: 0; }
+  .fdone b { font-size: 21px; } .fdone small { color: #a9c2e0; font-size: 13px; }
 </style></head><body>
 
 <div id="inst" class="inst hidden"><img src="icon-192.png" alt=""><div id="inst-t"></div><button class="go hidden" id="inst-go">설치</button><button class="x" id="inst-x">×</button></div>
@@ -206,21 +288,27 @@
 </div>
 
 <div id="v-form" class="hidden">
-  <div class="top"><div><button class="back" id="f-back">← 내 휴가</button><div class="nm">휴가 신청</div></div></div>
-  <div class="sc">
-    <p class="fl">구분</p>
-    <div class="types" id="f-types"></div>
-    <p class="fl" id="f-dlab">날짜</p>
-    <div class="two" id="f-dates"><input type="date" class="inp" id="f-s"><input type="date" class="inp" id="f-e"></div>
-    <div id="f-hwrap" class="hidden"><p class="fl">시간</p><select class="inp" id="f-h"></select></div>
-    <div class="hint" id="f-hint"></div>
-    <p class="fl">메모</p>
-    <textarea class="inp" id="f-memo" maxlength="200" placeholder="예: 가족 행사"></textarea>
-    <div id="f-pwrap"><p class="fl">증빙 (예비군·민방위 통지서)</p>
-      <label class="inp file"><span>📷</span><b id="f-pname">사진 올리기</b><input type="file" id="f-file" accept="image/*,.pdf" hidden></label></div>
-    <button class="cta" id="f-go">신청하기</button>
-    <p class="note">신청하면 관리자가 확인한 뒤 승인돼요</p>
+  <div class="fhero"><div class="fbar"><button class="fback" id="f-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>이전</button><span class="fstep" id="f-step">1 / 3</span><div class="fleft">잔여일수<b id="f-left">-</b></div></div>
+    <h2 id="f-ttl">어떤 휴가인가요?</h2><div class="fprog"><i id="f-prog"></i></div></div>
+  <div class="fsheet">
+    <div class="fpane" id="f-p0"><p class="fl">구분</p><div class="types" id="f-types"></div></div>
+    <div class="fpane hidden" id="f-p1"><p class="fl">날짜</p>
+      <div class="fdates" id="f-dates"><button class="dt" data-pk="s"><small id="f-slab">시작</small><b id="f-sv"></b></button><span class="arrow" id="f-arr">→</span><button class="dt" id="f-ew" data-pk="e"><small>끝</small><b id="f-ev"></b></button></div>
+      <input type="hidden" id="f-s"><input type="hidden" id="f-e">
+      <div class="fcal"><div class="fcal-h"><button data-mv="-1" aria-label="이전 달">‹</button><b id="f-cym"></b><button data-mv="1" aria-label="다음 달">›</button></div>
+        <div class="fcal-w"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i></div><div class="fcal-g" id="f-cal"></div>
+        <p class="fcal-tip" id="f-ctip"></p></div>
+      <div id="f-hwrap" class="hidden"><p class="fl">시간 <span style="font-weight:600;color:#9aa3b2">· 30분 단위</span></p><input type="hidden" id="f-h" value="1">
+        <div class="fhrs"><button data-hs="-0.5" aria-label="30분 줄이기">−</button><div><b id="f-hv"></b><small id="f-hd"></small></div><button data-hs="0.5" aria-label="30분 늘리기">+</button></div>
+        <div class="fhq" id="f-hq"></div></div>
+      <div class="fsum" id="f-hint"></div>
+      <div id="f-pwrap"><p class="fl">증빙 (통지서·청첩장 등)</p>
+        <label class="ffile" id="f-pbox"><span>📎</span><b id="f-pname">사진 첨부하기</b><input type="file" id="f-file" accept="image/*,.pdf" hidden></label></div></div>
+    <div class="fpane hidden" id="f-p2"><p class="fl">신청 내용</p><div class="fcard" id="f-sum"></div>
+      <p class="fl">메모</p><textarea class="inp" id="f-memo" maxlength="200" placeholder="예: 가족 행사"></textarea></div>
   </div>
+  <div class="fbottom"><div class="fdots" id="f-dots"><i class="on"></i><i></i><i></i></div><button class="fgo" id="f-go">다음</button></div>
+  <div class="fdone" id="f-done"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>신청했어요</b><small>관리자가 확인한 뒤 승인돼요</small></div>
 </div>
 
 <script>
@@ -418,35 +506,105 @@ function calcDays() {
   if (F.t === '시간차감') return +$('#f-h').value / 8;
   return 0;
 }
+const ONE = () => ['오전반차', '오후반차', '시간차감'].includes(F.t);
+const FT = ['어떤 휴가인가요?', '언제 쉬나요?', '이대로 신청할까요?'];
+let FS = 0, PK = 's', CAL = { y: 2026, m: 0 };
+const fd = n => {   // 신청 화면 일수: 3.5 → 3.5일, 3.3125 → 3일 2시간 30분
+  n = Math.round((+n || 0) * 10000) / 10000; if (Math.abs(n * 2 - Math.round(n * 2)) < 1e-6) return `${n}일`;
+  const neg = n < 0, a = Math.abs(n), day = Math.floor(a + 1e-9), h = Math.round((a - day) * 16) / 2;
+  return (neg ? '-' : '') + [day ? `${day}일` : '', hl(h)].filter(Boolean).join(' ');
+};
+const hl = h => `${Math.floor(h) ? Math.floor(h) + '시간' : ''}${h % 1 ? (Math.floor(h) ? ' ' : '') + '30분' : ''}`;
+function drawCal() {
+  const { y, m } = CAL, first = new Date(y, m, 1), last = new Date(y, m + 1, 0).getDate(), hs = holidays(y), today = iso(new Date());
+  const s = $('#f-s').value, e = ONE() ? s : $('#f-e').value;
+  $('#f-cym').textContent = `${y}년 ${m + 1}월`;
+  let h = '<i></i>'.repeat(first.getDay());
+  for (let d = 1; d <= last; d++) {
+    const v = `${y}-${p2(m + 1)}-${p2(d)}`, w = (first.getDay() + d - 1) % 7, c = [];
+    if (w === 0) c.push('sun'); if (w === 6) c.push('sat'); if (hs.has(v)) c.push('hol');
+    if (v < today) c.push('past'); if (v === today) c.push('tdy');
+    if (v === s) c.push('rs'); if (v === e) c.push('re'); if (s && e && v > s && v < e) c.push('inr');
+    h += `<button class="${c.join(' ')}" data-d="${v}"><span>${d}</span></button>`;
+  }
+  $('#f-cal').innerHTML = h;
+  $('#f-ctip').textContent = ONE() ? '쉬는 날을 눌러 주세요' : PK === 's' ? '시작일을 눌러 주세요' : '끝나는 날을 눌러 주세요 (하루면 같은 날 한 번 더)';
+  $('#f-dates').querySelectorAll('.dt').forEach(x => x.classList.toggle('pk', !ONE() && x.dataset.pk === PK));
+}
+function drawHrs() {
+  const h = +$('#f-h').value;
+  $('#f-hv').textContent = hl(h); $('#f-hd').textContent = '8시간 = 연차 1일';
+  const [mn, pl] = $('#f-hwrap').querySelectorAll('.fhrs button'); mn.disabled = h <= 0.5; pl.disabled = h >= 7.5;
+  $('#f-hq').innerHTML = [0.5, 1, 2, 3, 4].map(q => `<button data-hq="${q}" class="${q === h ? 'on' : ''}">${hl(q)}</button>`).join('');
+}
+$('#f-cal').addEventListener('click', e => {
+  const d = e.target.closest('[data-d]')?.dataset.d; if (!d) return;
+  if (ONE()) { $('#f-s').value = $('#f-e').value = d; }
+  else if (PK === 's' || d < $('#f-s').value) { $('#f-s').value = $('#f-e').value = d; PK = 'e'; }
+  else { $('#f-e').value = d; PK = 's'; }
+  drawForm();
+});
+$('#v-form').addEventListener('click', e => {
+  const mv = e.target.closest('[data-mv]'); if (mv) { CAL.m += +mv.dataset.mv; if (CAL.m < 0) { CAL.m = 11; CAL.y--; } if (CAL.m > 11) { CAL.m = 0; CAL.y++; } drawCal(); return; }
+  const pk = e.target.closest('[data-pk]'); if (pk && !ONE()) { PK = pk.dataset.pk; const v = $('#f-' + PK).value; if (v) CAL = { y: +v.slice(0, 4), m: +v.slice(5, 7) - 1 }; drawCal(); return; }
+  const hs = e.target.closest('[data-hs]'); if (hs) { $('#f-h').value = Math.min(7.5, Math.max(0.5, +$('#f-h').value + +hs.dataset.hs)); drawForm(); return; }
+  const hq = e.target.closest('[data-hq]'); if (hq) { $('#f-h').value = hq.dataset.hq; drawForm(); }
+});
 function openForm() {
-  F = { t: '연차', file: null };
+  F = { t: '연차', file: null }; FS = 0;
   const t = new Date(); t.setDate(t.getDate() + 1);
   $('#f-s').value = $('#f-e').value = iso(t);
-  $('#f-memo').value = ''; $('#f-file').value = ''; $('#f-pname').textContent = '사진 올리기';
-  $('#f-h').innerHTML = Array.from({ length: 15 }, (_, i) => (i + 1) / 2).map(h => `<option value="${h}" ${h === 1 ? 'selected' : ''}>${Math.floor(h) ? Math.floor(h) + '시간' : ''}${h % 1 ? ' 30분' : ''}</option>`).join('');
-  drawForm(); show('v-form');
+  $('#f-memo').value = ''; $('#f-file').value = ''; $('#f-pname').textContent = '사진 첨부하기'; $('#f-pbox').classList.remove('ok');
+  $('#f-h').value = 1; PK = 's'; CAL = { y: t.getFullYear(), m: t.getMonth() };
+  $('#f-types').innerHTML = TYPES.map(t => { const [b, c] = LCOL[t]; return `<button class="ty${t === F.t ? ' on' : ''}" style="--b:${b};--c:${c}" data-t="${t}"><span class="bd">${t}</span><i class="ck">✓</i></button>`; }).join('');
+  const left = ME?.나?.남음; $('#f-left').textContent = left == null ? '-' : fd(+left);
+  drawForm(); drawStep(0); show('v-form');
+  history.pushState({ f: 1 }, '');   // 휴대폰 뒤로 가기(◁)로 내 휴가로 돌아오게
 }
+function drawStep(dir) {
+  [0, 1, 2].forEach(i => { const p = $('#f-p' + i); p.classList.toggle('hidden', i !== FS); p.classList.remove('in', 'bk'); });
+  const p = $('#f-p' + FS); void p.offsetWidth; if (dir) p.classList.add(dir > 0 ? 'in' : 'bk');
+  const h = $('#f-ttl'); h.textContent = FT[FS]; h.classList.remove('fh2'); void h.offsetWidth; h.classList.add('fh2');
+  $('#f-step').textContent = `${FS + 1} / 3`; $('#f-prog').style.width = `${(FS + 1) * 33.4}%`;
+  [...$('#f-dots').children].forEach((x, i) => x.classList.toggle('on', i === FS));
+  $('#f-go').textContent = FS === 2 ? '신청하기' : '다음';
+  if (FS === 2) drawSum();
+  window.scrollTo(0, 0);
+}
+function afterLeft(n) { const left = ME?.나?.남음; return left == null ? null : left - pendingDays() - n; }
 function drawForm() {
-  $('#f-types').innerHTML = TYPES.map(t => { const [b, c] = LCOL[t]; return `<button style="--b:${b};--c:${c}" class="${t === F.t ? 'on' : ''}" data-t="${t}">${t}</button>`; }).join('');
-  const one = ['오전반차', '오후반차', '시간차감'].includes(F.t);
-  $('#f-e').classList.toggle('hidden', one);
-  $('#f-dates').style.gridTemplateColumns = one ? '1fr' : '';
-  $('#f-dlab').textContent = one ? '날짜' : '날짜 (시작 ~ 끝)';
+  const one = ONE();
+  $('#f-ew').classList.toggle('hidden', one); $('#f-arr').classList.toggle('hidden', one);
+  $('#f-dates').classList.toggle('one', one); $('#f-slab').textContent = one ? '날짜' : '시작';
   $('#f-hwrap').classList.toggle('hidden', F.t !== '시간차감');
   $('#f-pwrap').classList.toggle('hidden', !['예비군', '민방위', '경조휴가'].includes(F.t));
   if (!one && $('#f-e').value < $('#f-s').value) $('#f-e').value = $('#f-s').value;
+  drawCal(); if (F.t === '시간차감') drawHrs();
+  const fmt = v => { if (!v) return '고르기'; const m = md(v); return m.replace(/ \((.)\)$/, ' <span>($1)</span>'); };
+  $('#f-sv').innerHTML = fmt($('#f-s').value); $('#f-ev').innerHTML = fmt($('#f-e').value);
   const n = calcDays(), h = $('#f-hint');
   h.classList.remove('warn');
   if (n === null) { h.textContent = '날짜를 골라 주세요'; h.classList.add('warn'); return; }
   if (!n) { h.textContent = F.t === '연차' ? '고른 날이 모두 주말·공휴일이에요' : '연차에서 빠지지 않아요'; if (F.t === '연차') h.classList.add('warn'); return; }
-  const left = ME?.나?.남음;
-  const after = left == null ? null : left - pendingDays() - n;
-  h.textContent = `${dh(n)} 사용` + (after == null ? '' : ` → 신청 후 남는 연차 ${dh(after)}`) + (after < 0 ? ' (초과)' : '');
+  const after = afterLeft(n);
+  h.innerHTML = `📅 <b>${F.t === '시간차감' ? hl(n * 8) : fd(n)}</b> 사용` + (after == null ? '' : `<span class="pill">신청 후 잔여 ${fd(after)}${after < 0 ? ' (초과)' : ''}</span>`);
   if (after < 0) h.classList.add('warn');
 }
-$('#f-types').addEventListener('click', e => { const t = e.target.closest('[data-t]')?.dataset.t; if (t) { F.t = t; drawForm(); } });
-['#f-s', '#f-e', '#f-h'].forEach(s => $(s).addEventListener('change', drawForm));
-$('#f-back').onclick = () => show('v-home');
+function drawSum() {
+  const n = calcDays() || 0, one = ONE(), [b, c] = LCOL[F.t], after = afterLeft(n);
+  const lab = F.t === '시간차감' ? `시간차감 ${hl(+$('#f-h').value)}` : F.t;
+  $('#f-sum').innerHTML = `<div>구분 <span class="lk" style="background:${b};color:${c}">${lab}</span></div>
+    <div>날짜 <b>${one || $('#f-e').value === $('#f-s').value ? md($('#f-s').value) : md($('#f-s').value) + ' ~ ' + md($('#f-e').value)}</b></div>
+    <div>사용 <b>${n ? (F.t === '시간차감' ? hl(n * 8) : fd(n)) : '-'}</b></div>` + (after == null ? '' : `<div>신청 후 잔여 <b style="color:${after < 0 ? '#c62828' : '#2f8a63'}">${fd(after)}</b></div>`) +
+    (F.file ? `<div>증빙 <b>📎 첨부함</b></div>` : '');
+}
+$('#f-types').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; F.t = b.dataset.t; $('#f-types').querySelectorAll('.ty').forEach(x => x.classList.toggle('on', x === b)); drawForm(); });
+function stepBack() { if (FS > 0) { FS--; drawStep(-1); return true; } return false; }
+$('#f-back').onclick = () => { if (!stepBack()) history.back(); };
+window.addEventListener('popstate', () => {
+  if ($('#v-form').classList.contains('hidden')) return;
+  if (stepBack()) history.pushState({ f: 1 }, ''); else show('v-home');
+});
 $('#f-file').addEventListener('change', e => {
   const f = e.target.files[0];
   if (!f) return;
@@ -454,28 +612,36 @@ $('#f-file').addEventListener('change', e => {
   const isImg = f.type.startsWith('image/');
   const rd = new FileReader();
   rd.onload = () => {
-    if (!isImg) { F.file = { 이름: f.name, 데이터: rd.result }; $('#f-pname').textContent = f.name; return; }
+    if (!isImg) { F.file = { 이름: f.name, 데이터: rd.result }; $('#f-pname').textContent = f.name; $('#f-pbox').classList.add('ok'); return; }
     const img = new Image();   // 사진은 크기를 줄여서 보냄
     img.onload = () => {
       const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
       c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       F.file = { 이름: f.name.replace(/\.[^.]+$/, '') + '.jpg', 데이터: c.toDataURL('image/jpeg', .85) };
-      $('#f-pname').textContent = f.name;
+      $('#f-pname').textContent = f.name; $('#f-pbox').classList.add('ok');
     };
-    img.onerror = () => { F.file = { 이름: f.name, 데이터: rd.result }; $('#f-pname').textContent = f.name; };
+    img.onerror = () => { F.file = { 이름: f.name, 데이터: rd.result }; $('#f-pname').textContent = f.name; $('#f-pbox').classList.add('ok'); };
     img.src = rd.result;
   };
   rd.readAsDataURL(f);
 });
 $('#f-go').onclick = async () => {
   const n = calcDays();
+  if (FS === 0) { FS = 1; drawStep(1); return; }
   if (n === null) return toast('날짜를 골라 주세요', true);
   if (F.t === '연차' && !n) return toast('고른 날이 모두 쉬는 날이에요', true);
-  const one = ['오전반차', '오후반차', '시간차감'].includes(F.t);
+  if (FS === 1) { FS = 2; drawStep(1); return; }
+  const one = ONE();
   const it = { 구분: F.t, 시작: $('#f-s').value, 끝: one ? $('#f-s').value : $('#f-e').value, 시간: F.t === '시간차감' ? +$('#f-h').value : 0, 일수: n, 메모: $('#f-memo').value.trim(), 증빙: F.file };
   const b = $('#f-go'); b.disabled = true; b.textContent = '보내는 중…';
-  try { await loadMe(await post('api/request', { 표: TOKEN, 신청: it })); toast('신청했어요 — 승인되면 여기서 보여요'); }
+  try {
+    const j = await post('api/request', { 표: TOKEN, 신청: it });
+    $('#f-done').classList.add('show');
+    await new Promise(r => setTimeout(r, 1900));
+    await loadMe(j); history.back();
+    setTimeout(() => $('#f-done').classList.remove('show'), 150);
+  }
   catch (e) { toast(e.message, true); }
   finally { b.disabled = false; b.textContent = '신청하기'; }
 };

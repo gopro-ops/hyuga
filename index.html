@@ -329,6 +329,12 @@
   /* 공지 */
   .hnote { display: flex; align-items: center; gap: 9px; width: 100%; background: #fff8ec; border: 1px solid #ffe2b8; border-radius: 14px; padding: 11px 13px; margin-bottom: 14px; font-size: 13.5px; font-weight: 700; color: #9a5b12; text-align: left; animation: fadeUp .4s both; }
   .hnote span { flex: 1; } .hnote em { font-style: normal; font-size: 17px; color: #d9a35f; }
+  .tbl .cxx { width: 22px; height: 22px; border-radius: 50%; background: #fdecec; color: #d64545; font-size: 10px; font-weight: 900; line-height: 22px; text-align: center; padding: 0; vertical-align: middle; }
+  .tbl .cxx:active { transform: scale(.88); background: #f9d4d4; }
+  .cxin { margin-top: 16px; text-align: left; } .cxin small { display: block; font-size: 11.5px; color: #9aa3b2; font-weight: 700; margin-bottom: 5px; }
+  .cxin input { width: 100%; border: 1.5px solid #e3e8f0; border-radius: 12px; padding: 12px; font-size: 15px; outline: none; } .cxin input:focus { border-color: #ffb27a; box-shadow: 0 0 0 4px rgba(255,138,69,.15); }
+  .cxsay { font-size: 12.5px; color: #6b7280; margin-top: 10px; line-height: 1.55; background: #f6f7fa; border-radius: 12px; padding: 10px; } .cxsay b { color: #13294a; }
+  .rjs .bt2 button.cxgo { background: linear-gradient(135deg, #ff9a4c, #ff7a45); }
   .tbl tr.rjrow { cursor: pointer; } .tbl tr.rjrow td:last-child .st:after { content: " ›"; }
   /* 달력: 회사 일정 · 부서 · 겹침 */
   .kev { display: block; margin: 2px 2px 0; border-radius: 5px; font-size: 9.5px; font-weight: 800; line-height: 15px; height: 15px; overflow: hidden; white-space: nowrap; background: #dfeafd; color: #2f6db3; } .kev.off { background: #ffe9d6; color: #c2621a; }
@@ -442,7 +448,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});   // 열 때마다 새 알림 설정 받기
-const APP_VER = '2026-12-05o';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-05p';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -618,16 +624,20 @@ function drawHome() {
   const fg = $('#h-fg'); fg.style.transition = 'none'; fg.style.strokeDashoffset = 302; void fg.getBoundingClientRect(); fg.style.transition = '';
   fg.dataset.off = 302 * (1 - ratio);
   const pd = pendingDays();
-  $('#h-sub').textContent = pd ? `승인 기다리는 신청 ${dh(pd)} — 승인되면 잔여일수에서 빠져요` : '';
-  $('#h-sub').classList.toggle('hidden', !pd);
+  const cd = (ME.신청 || []).filter(r => r.상태 === '취소대기').reduce((a, r) => a + (+(r.승인일수 ?? r.일수) || 0), 0);
+  $('#h-sub').textContent = pd ? `승인 기다리는 신청 ${dh(pd)} — 승인되면 잔여일수에서 빠져요` : cd ? `취소 요청한 휴가 ${dh(cd)} — 확인되면 잔여일수가 돌아와요` : '';
+  $('#h-sub').classList.toggle('hidden', !pd && !cd);
   // 신청 내역: 대기는 처리될 때까지, 승인·반려·취소는 1개월 지나면 숨김 → 최근 3건
   const cut = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
   const rq = (ME.신청 || []).filter(r => r.상태 === '대기' || (r.처리시각 || r.신청시각 || '').slice(0, 10) >= cut).slice(0, 3);
   const sd = s => md(s).replace(/ \(.\)/, '');
-  $('#h-req').innerHTML = rq.length ? `<table class="tbl"><tr><th>일자</th><th>구분</th><th>상태</th></tr>${rq.map(r => {
+  const today = iso(new Date());
+  const canCx = r => r.상태 === '승인' && r.기록 && (r.끝 || r.시작) >= today;   // 승인됐고 아직 안 지난 휴가 → 취소 요청
+  const STL = { 취소대기: ['취소 대기', '대기'], 승인취소: ['취소완료', '취소'] };
+  $('#h-req').innerHTML = rq.length ? `<table class="tbl"><colgroup><col style="width:33%"><col style="width:31%"><col style="width:26%"><col style="width:10%"></colgroup><tr><th>일자</th><th>구분</th><th>상태</th><th></th></tr>${rq.map(r => {
     const label = r.구분 === '시간차감' ? `${r.시간}시간` : r.구분;
     const date = r.끝 && r.끝 !== r.시작 ? `${sd(r.시작)} ~ ${sd(r.끝)}` : md(r.시작);
-    return `<tr${r.상태 === '반려' ? ` class="rjrow" data-rjv="${esc(r.id)}"` : ''}><td>${date}</td><td>${badge(r.구분, label)}</td><td><span class="st ${esc(r.상태)}" style="margin:0">${esc(r.상태)}</span>${r.상태 === '대기' ? `<button class="cx" data-cx="${esc(r.id)}">취소</button>` : ''}</td></tr>`;
+    return `<tr${r.상태 === '반려' ? ` class="rjrow" data-rjv="${esc(r.id)}"` : ''}><td>${date}</td><td>${badge(r.구분, label)}</td><td><span class="st ${esc((STL[r.상태] || [])[1] || r.상태)}" style="margin:0">${esc((STL[r.상태] || [])[0] || r.상태)}</span></td><td>${r.상태 === '대기' ? `<button class="cxx" data-cx="${esc(r.id)}" aria-label="신청 취소">✕</button>` : canCx(r) ? `<button class="cxx" data-cxr="${esc(r.id)}" aria-label="취소 요청">✕</button>` : ''}</td></tr>`;
   }).join('')}</table><div class="rule">신청한 내역은 1개월 뒤 자동으로 사라져요</div>` : '<div class="empty">최근 신청한 휴가가 없어요</div>';
   // 사용내역 (접힘·펼침) + 합계 뱃지
   const used = (p.내역 || []).slice().sort((a, b) => (b.일자 || '').localeCompare(a.일자 || ''));
@@ -638,6 +648,7 @@ function drawHome() {
     <div class="tots"><span class="t0">사용일수<b>${dd(u)}</b></span>${l == null ? '' : `<span class="t1">잔여일수<b>${dd(l)}</b></span>`}</div>`
     : '<div class="empty">올해 사용한 휴가가 없어요</div>';
   document.querySelectorAll('[data-rjv]').forEach(tr => tr.onclick = () => rjSheet((ME.신청 || []).find(r => r.id === tr.dataset.rjv)));
+  document.querySelectorAll('[data-cxr]').forEach(b => b.onclick = e => { e.stopPropagation(); cxSheet((ME.신청 || []).find(r => r.id === b.dataset.cxr)); });
   drawNote();
   document.querySelectorAll('[data-cx]').forEach(b => b.onclick = async () => {
     if (!confirm('이 신청을 취소할까요?')) return;
@@ -675,11 +686,37 @@ function rjSheet(r) {   // 반려 사유 창 (알림을 누르고 들어와도, 
   $('#rj-x').onclick = closeSheet;
   $('#rj-go').onclick = () => { document.body.classList.remove('ksh'); openForm(TYPES.includes(r.구분) ? r.구분 : '연차', true); };
 }
+function cxSheet(r) {   // 승인된 휴가 취소 요청
+  if (!r) return;
+  const n = +(r.승인일수 ?? r.일수) || 0, label = r.구분 === '시간차감' ? `${r.시간}시간` : r.구분;
+  const date = r.끝 && r.끝 !== r.시작 ? `${md(r.시작)} ~ ${md(r.끝)}` : md(r.시작);
+  openSheet(`<div class="rjs"><div class="ic" style="background:#fff1dc">🗓️</div><h4>승인된 휴가를 취소할까요?</h4><div class="wh">${date} ${badge(r.구분, label)}</div>
+    <div class="cxin"><small>취소 사유 (선택)</small><input id="cx-why" maxlength="100" placeholder="예: 일정이 바뀌었어요"></div>
+    <div class="cxsay">관리자가 확인하면 사용내역에서 빠지고${n ? `<br>잔여일수가 <b>${fd(n)}</b> 돌아와요` : '요'}</div>
+    <div class="bt2"><button id="cx-x">닫기</button><button class="y cxgo" id="cx-go">취소 요청</button></div></div>`);
+  $('#cx-x').onclick = closeSheet;
+  $('#cx-go').onclick = async () => {
+    const b = $('#cx-go'); b.disabled = true; b.textContent = '보내는 중…';
+    try { const j = await post('api/cxreq', { 표: TOKEN, id: r.id, 사유: $('#cx-why').value.trim() }); closeSheet(); await loadMe(j); toast('취소 요청을 보냈어요'); }
+    catch (e) { toast(e.message, true); b.disabled = false; b.textContent = '취소 요청'; }
+  };
+}
+function cxNoSheet(r) {   // 취소 요청이 거절됐을 때
+  const label = r.구분 === '시간차감' ? `${r.시간}시간` : r.구분;
+  const date = r.끝 && r.끝 !== r.시작 ? `${md(r.시작)} ~ ${md(r.끝)}` : md(r.시작);
+  openSheet(`<div class="rjs"><div class="ic">↩️</div><h4>취소 요청이 거절됐어요</h4><div class="wh">${date} ${badge(r.구분, label)}</div>
+    <div class="why"><small>거절 사유</small><p>${r.취소거절사유 && r.취소거절사유 !== '(사유 없음)' ? esc(r.취소거절사유) : '사유를 적지 않았어요. 궁금하면 관리자에게 물어봐 주세요.'}</p></div>
+    <div class="bt2"><button id="cn-x">확인</button></div></div>`);
+  rjMark(r.id + 'c');
+  $('#cn-x').onclick = closeSheet;
+}
 function rjAuto() {   // 아직 못 본 반려(최근 1개월)가 있으면 바로 띄움
   if ($('#v-home').classList.contains('hidden') || document.body.classList.contains('ksh')) return;
   const cut = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10), seen = rjSeen();
   const r = (ME.신청 || []).find(r => r.상태 === '반려' && (r.처리시각 || '').slice(0, 10) >= cut && !seen.includes(r.id));
-  if (r) rjSheet(r);
+  if (r) return rjSheet(r);
+  const c = (ME.신청 || []).find(r => r.상태 === '승인' && r.취소거절사유 && (r.처리시각 || '').slice(0, 10) >= cut && !seen.includes(r.id + 'c'));
+  if (c) cxNoSheet(c);
 }
 
 // ---------- 승인·반려 알림 (웹 푸시) ----------

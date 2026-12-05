@@ -207,7 +207,6 @@
   .fcal-g .tdy span { box-shadow: inset 0 0 0 1.5px #2fbf8f; }
   .fcal-g .inr:before, .fcal-g .rs:before, .fcal-g .re:before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 0; right: 0; background: #e3f2fd; }
   .fcal-g .rs:before { left: 50%; } .fcal-g .re:before { right: 50%; } .fcal-g .rs.re:before { display: none; }
-  .fcal-g .rs .busy, .fcal-g .re .busy { display: none; }
   .fcal-g .rs span, .fcal-g .re span { background: linear-gradient(135deg, #2fbf8f, #1f9fb5); color: #fff; box-shadow: 0 4px 10px -3px rgba(31,159,181,.6); }
   .fcal-g .hol:after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #d05a5a; }
   .fcal-g button.off { opacity: .32; cursor: default; } .fcal-g button.off:active span { transform: none; }
@@ -327,27 +326,15 @@
   .nlist .nr .dt { font-size: 12.5px; color: #6b7280; font-weight: 600; min-width: 112px; }
   .ek { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 99px; font-size: 11.5px; font-weight: 800; background: #dfeafd; color: #2f6db3; flex: none; } .ek.off { background: #ffe9d6; color: #c2621a; }
   .gtxt { font-size: 14px; color: #374151; line-height: 1.75; padding: 6px 4px 4px; } .gtxt b { color: #13294a; } .gtxt ol { margin: 6px 0 0; padding-left: 20px; }
-  /* 공지 · 연차 안내 */
+  /* 공지 */
   .hnote { display: flex; align-items: center; gap: 9px; width: 100%; background: #fff8ec; border: 1px solid #ffe2b8; border-radius: 14px; padding: 11px 13px; margin-bottom: 14px; font-size: 13.5px; font-weight: 700; color: #9a5b12; text-align: left; animation: fadeUp .4s both; }
   .hnote span { flex: 1; } .hnote em { font-style: normal; font-size: 17px; color: #d9a35f; }
-  .hexp { background: linear-gradient(135deg, #fff7ee, #fff); border: 1px solid #ffe2c4; }
-  .hexp .t { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; color: #b4531a; } .hexp p { font-size: 13px; color: #6b4a2f; line-height: 1.6; margin: 8px 0 10px; } .hexp p b { color: #b4531a; }
-  .hexp .dbar { height: 7px; border-radius: 7px; background: #f6e3d2; overflow: hidden; } .hexp .dbar i { display: block; height: 100%; border-radius: 7px; background: linear-gradient(90deg, #ffb547, #ff7a45); }
-  .hexp small { display: flex; justify-content: space-between; font-size: 10.5px; color: #b08a6c; margin-top: 4px; }
-  .hexp .go2 { display: block; width: 100%; height: 46px; margin-top: 12px; border-radius: 13px; background: linear-gradient(135deg, #ffb547, #ff7a45); color: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 8px 18px -8px rgba(255,122,69,.7); }
   .tbl tr.rjrow { cursor: pointer; } .tbl tr.rjrow td:last-child .st:after { content: " ›"; }
   /* 달력: 회사 일정 · 부서 · 겹침 */
   .kev { display: block; margin: 2px 2px 0; border-radius: 5px; font-size: 9.5px; font-weight: 800; line-height: 15px; height: 15px; overflow: hidden; white-space: nowrap; background: #dfeafd; color: #2f6db3; } .kev.off { background: #ffe9d6; color: #c2621a; }
   .kd.cof .n { color: #c2621a; }
-  .kdep { display: flex; gap: 6px; overflow-x: auto; margin-top: 12px; scrollbar-width: none; } .kdep::-webkit-scrollbar { display: none; }
-  .kdep button { flex: none; height: 30px; padding: 0 13px; border-radius: 99px; font-size: 12.5px; font-weight: 700; background: rgba(255,255,255,.1); color: #cfe0f5 !important; border: 1px solid rgba(255,255,255,.16); transition: .2s; }
-  .kdep button.on { background: #fff; color: #13294a !important; border-color: #fff; }
   .kevr { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid #f0f2f6; font-size: 14.5px; font-weight: 700; color: #13294a; }
-  .fcal-g .busy { font-style: normal; position: absolute; left: 0; right: 0; bottom: 1px; display: flex; justify-content: center; gap: 2px; z-index: 2; } .fcal-g .busy i { width: 4px; height: 4px; border-radius: 50%; background: #ff9a3c; }
   .fcal-g .cof { color: #c2621a; }
-  .fover { margin-top: 10px; background: #fff7ec; border: 1px solid #ffe0b5; border-radius: 12px; padding: 11px 12px; font-size: 12.5px; color: #8a5a1a; animation: fadeUp .35s both; }
-  .fover b { display: block; font-size: 13.5px; color: #b4531a; margin-bottom: 2px; } .fover .ppl { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
-  .fover .ppl span { background: #fff; border-radius: 99px; padding: 3px 9px; font-size: 12px; font-weight: 700; color: #9a5b12; }
 </style></head><body>
 
 <div id="inst" class="inst hidden"><img src="icon-192.png?v=3" alt=""><div id="inst-t"></div><button class="go hidden" id="inst-go">설치</button><button class="x" id="inst-x">×</button></div>
@@ -387,7 +374,7 @@
   </div>
   <div class="hsc">
     <button class="cta2" id="h-new">+ 신청</button>
-    <div id="h-note"></div><div id="h-exp"></div>
+    <div id="h-note"></div>
     <div class="card"><div class="ttl">신청 내역<span class="cnt">최근 3건</span></div><div id="h-req"></div></div>
     <div class="card acard" id="h-acc"><button class="acc" id="h-acc-h"><span id="h-ytl">사용내역</span><small id="h-ucnt"></small><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
       <div class="abd"><div><div id="h-used"></div></div></div></div>
@@ -396,8 +383,7 @@
 
 <div id="v-cal" class="hidden">
   <div class="khero"><div class="ktop"><span class="tt">휴가 달력</span><div class="kseg"><button data-kv="c" class="on">달력</button><button data-kv="l">목록</button></div></div>
-    <div class="kmon"><button data-km="-1" aria-label="지난달">‹</button><b id="k-ym"></b><button data-km="1" aria-label="다음 달">›</button></div>
-    <div class="kdep hidden" id="k-dep"></div></div>
+    <div class="kmon"><button data-km="-1" aria-label="지난달">‹</button><b id="k-ym"></b><button data-km="1" aria-label="다음 달">›</button></div></div>
   <div class="kbody" id="k-body"></div>
 </div>
 <div id="v-me" class="hidden">
@@ -423,7 +409,7 @@
         <p class="fcal-tip" id="f-ctip"></p></div>
       <div id="f-hwrap" class="hidden"><p class="fl">시간 <span style="font-weight:600;color:#9aa3b2">· 30분 단위</span></p><input type="hidden" id="f-h" value="0.5">
         <div class="fhrs"><button data-hs="-0.5" aria-label="30분 줄이기">−</button><div><b id="f-hv"></b><small id="f-hd"></small></div><button data-hs="0.5" aria-label="30분 늘리기">+</button></div></div>
-      <div class="fsum" id="f-hint"></div><div id="f-over"></div>
+      <div class="fsum" id="f-hint"></div>
       <div id="f-pwrap"><p class="fl">증빙 (통지서·청첩장 등)</p>
         <label class="ffile" id="f-pbox"><span>📎</span><b id="f-pname">사진 첨부하기</b><input type="file" id="f-file" accept="image/*,.pdf" hidden></label></div></div>
     <div class="fpane hidden" id="f-p2"><p class="fl">신청 내용</p><div class="fcard" id="f-sum"></div>
@@ -456,7 +442,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-const APP_VER = '2026-12-05m';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-05n';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -652,7 +638,7 @@ function drawHome() {
     <div class="tots"><span class="t0">사용일수<b>${dd(u)}</b></span>${l == null ? '' : `<span class="t1">잔여일수<b>${dd(l)}</b></span>`}</div>`
     : '<div class="empty">올해 사용한 휴가가 없어요</div>';
   document.querySelectorAll('[data-rjv]').forEach(tr => tr.onclick = () => rjSheet((ME.신청 || []).find(r => r.id === tr.dataset.rjv)));
-  drawNote(); drawExp();
+  drawNote();
   document.querySelectorAll('[data-cx]').forEach(b => b.onclick = async () => {
     if (!confirm('이 신청을 취소할까요?')) return;
     try { await loadMe(await post('api/cancel', { 표: TOKEN, id: b.dataset.cx })); toast('신청을 취소했어요'); } catch (e) { toast(e.message, true); }
@@ -674,17 +660,6 @@ function noticeSheet() {
   const list = upcoming();
   openSheet(`<div class="sh"><b>회사 일정·공지</b></div><div class="nlist">${list.length ? list.map((x, i) => `<div class="nr" style="animation-delay:${i * 40}ms"><span class="dt">${esc(evLabel(x))}</span><span class="ek ${x.종류 === '휴무' ? 'off' : ''}">${esc(x.종류)}</span><span>${esc(x.제목)}</span></div>`).join('')
     : '<div class="kempty" style="padding:24px 0">다가오는 회사 일정이 없어요</div>'}</div>`);
-}
-function drawExp() {   // 11월부터: 올해 남은 연차 안내
-  const t = new Date(), p = ME.나 || {}, y = +(ME.연도 || t.getFullYear());
-  const left = p.남음 == null ? 0 : p.남음 - pendingDays();
-  if (t.getMonth() < 10 || t.getFullYear() !== y || !(left > 0)) { $('#h-exp').innerHTML = ''; return; }
-  const tm = new Date(t); tm.setDate(tm.getDate() + 1);
-  const n = iso(tm) <= `${y}-12-31` ? workDays(iso(tm), `${y}-12-31`) : 0;
-  const pct = Math.round((t - new Date(y, 0, 1)) / (new Date(y + 1, 0, 1) - new Date(y, 0, 1)) * 100);
-  $('#h-exp').innerHTML = `<div class="card hexp"><div class="t"><span>⏳</span>올해 남은 연차 ${fd(left)}</div><p>올해 연차는 <b>12월 31일</b>까지 쓸 수 있어요.<br>${n ? `남은 평일 <b>${n}일</b> 중에서 골라 신청해 보세요.` : '올해 남은 평일이 없어요.'}</p>
-    <div class="dbar"><i style="width:${pct}%"></i></div><small><span>1월 1일</span><span>12월 31일</span></small>${n ? '<button class="go2" id="h-expgo">남은 연차 신청하기</button>' : ''}</div>`;
-  $('#h-expgo')?.addEventListener('click', () => openForm());
 }
 const RJK = 'huga_rjseen';
 const rjSeen = () => { try { return JSON.parse(localStorage.getItem(RJK) || '[]'); } catch (e) { return []; } };
@@ -816,7 +791,7 @@ const fd = n => {   // 신청 화면 일수: 3.5 → 3.5일, 3.3125 → 3일 2�
 const hl = h => `${Math.floor(h) ? Math.floor(h) + '시간' : ''}${h % 1 ? (Math.floor(h) ? ' ' : '') + '30분' : ''}`;
 function drawCal() {
   const { y, m } = CAL, first = new Date(y, m, 1), last = new Date(y, m + 1, 0).getDate(), hs = holidays(y), today = iso(new Date());
-  const map = kDays(true), me = ME?.나?.이름, cof = coff();
+  const cof = coff();
   const s = $('#f-s').value, e = ONE() ? s : $('#f-e').value;
   $('#f-cym').textContent = `${y}년 ${m + 1}월`;
   let h = '<i></i>'.repeat(first.getDay());
@@ -827,8 +802,7 @@ function drawCal() {
     if (v === s) c.push('rs'); if (v === e) c.push('re'); if (s && e && v > s && v < e) c.push('inr');
     if (cof.has(v)) c.push('cof');
     const off = w === 0 || w === 6 || hs.has(v) || cof.has(v); if (off) c.push('off');   // 주말·공휴일·회사 휴무는 고를 수 없음
-    const others = off ? 0 : (map[v] || []).filter(x => x[0] !== me).length;            // 주황 점 = 그날 휴가인 사람 수
-    h += `<button class="${c.join(' ')}" data-d="${v}"${off ? ' disabled' : ''}><span>${d}</span>${others ? `<em class="busy">${'<i></i>'.repeat(Math.min(3, others))}</em>` : ''}</button>`;
+    h += `<button class="${c.join(' ')}" data-d="${v}"${off ? ' disabled' : ''}><span>${d}</span></button>`;
   }
   $('#f-cal').innerHTML = h;
   $('#f-ctip').classList.toggle('hidden', ONE()); $('#f-ctip').textContent = PK === 's' ? '시작일을 눌러 주세요' : '종료일을 눌러 주세요';
@@ -882,7 +856,7 @@ function drawForm() {
   $('#f-hwrap').classList.toggle('hidden', F.t !== '시간차감');
   $('#f-pwrap').classList.toggle('hidden', !['예비군', '민방위', '경조휴가'].includes(F.t));
   if (!one && $('#f-e').value < $('#f-s').value) $('#f-e').value = $('#f-s').value;
-  drawCal(); drawOver(); if (F.t === '시간차감') drawHrs();
+  drawCal(); if (F.t === '시간차감') drawHrs();
   const fmt = v => { if (!v) return '고르기'; const m = md(v); return m.replace(/ \((.)\)$/, ' <span>($1)</span>'); };
   $('#f-sv').innerHTML = fmt($('#f-s').value); $('#f-ev').innerHTML = fmt($('#f-e').value);
   const n = calcDays(), h = $('#f-hint');
@@ -892,16 +866,6 @@ function drawForm() {
   const after = afterLeft(n);
   h.innerHTML = `📅 <b>${F.t === '시간차감' ? hl(n * 8) : fd(n)}</b> 사용` + (after == null ? '' : `<span class="pill">신청 후 잔여 ${fd(after)}${after < 0 ? ' (초과)' : ''}</span>`);
   if (after < 0) h.classList.add('warn');
-}
-function drawOver() {   // 같은 날 겹침 안내 (막지는 않음)
-  const s = $('#f-s').value, e = ONE() ? s : ($('#f-e').value || s), el = $('#f-over');
-  if (!s) { el.innerHTML = ''; return; }
-  const map = kDays(true), me = ME?.나?.이름, hit = [];
-  Object.keys(map).sort().forEach(v => { if (v >= s && v <= e) map[v].forEach(x => { if (x[0] !== me) hit.push([v, ...x]); }); });
-  if (!hit.length) { el.innerHTML = ''; return; }
-  const n = new Set(hit.map(x => x[1])).size, sd = v => { const d = new Date(v + 'T00:00'); return `${d.getMonth() + 1}.${d.getDate()}`; };
-  el.innerHTML = `<div class="fover"><b>⚠ ${s === e ? `이날 이미 ${n}명이 휴가예요` : `이 기간에 ${n}명이 휴가예요`}</b>그래도 신청할 수 있어요
-    <div class="ppl">${hit.slice(0, 10).map(x => `<span>${s === e ? '' : sd(x[0]) + ' '}${esc(x[1])} ${esc(x[3])}</span>`).join('')}${hit.length > 10 ? `<span>+${hit.length - 10}</span>` : ''}</div></div>`;
 }
 function drawSum() {
   const n = calcDays() || 0, one = ONE(), [b, c] = LCOL[F.t], after = afterLeft(n);
@@ -1000,12 +964,10 @@ function holidayName(v) {   // 달력에 작게 보일 공휴일 이름
   if ((L.기타 || []).includes(md)) return '공휴일';
   return '대체공휴일';
 }
-let KM = null, KV = 'c', KSEL = '', KDEP = '';
-const grp = v => String(v || '').split('(')[0].trim();   // 부서 '물류(건기식)' → '물류'
-function kDays(all) {   // ME.달력 [이름, 구분, 일자, 일수, 부서] → { 'YYYY-MM-DD': [[이름, 구분, 표시], ...] }  (여러 날 연차는 평일마다 펼침)
+let KM = null, KV = 'c', KSEL = '';
+function kDays() {   // ME.달력 [이름, 구분, 일자, 일수] → { 'YYYY-MM-DD': [[이름, 구분, 표시], ...] }  (여러 날 연차는 평일마다 펼침)
   const map = {};
-  (ME?.달력 || []).forEach(([n, t, d, k, dp]) => {
-    if (!all && KDEP && grp(dp) !== KDEP) return;
+  (ME?.달력 || []).forEach(([n, t, d, k]) => {
     const lab = t === '시간차감' ? `시간차감 ${hl(Math.round(k * 16) / 2)}` : t;
     let left = t === '연차' && k > 1 ? Math.round(k) : 1;
     const x = new Date(d + 'T00:00');
@@ -1023,9 +985,6 @@ function drawCalView(dir) {
   if (!KM) { const t = new Date(); KM = { y: t.getFullYear(), m: t.getMonth() }; }
   const { y, m } = KM, map = kDays(), hs = holidays(y), today = iso(new Date()), first = new Date(y, m, 1), last = new Date(y, m + 1, 0).getDate();
   $('#k-ym').textContent = `${y}년 ${m + 1}월`;
-  const deps = [...new Set((ME?.달력 || []).map(x => grp(x[4])).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-  $('#k-dep').classList.toggle('hidden', deps.length < 2);
-  $('#k-dep').innerHTML = ['', ...deps].map(d => `<button data-kdep="${esc(d)}" class="${d === KDEP ? 'on' : ''}">${esc(d || '전체')}</button>`).join('');
   const cof = coff(), evc = x => `<span class="kev ${x.종류 === '휴무' ? 'off' : ''}">${esc(x.제목)}</span>`;
   document.querySelectorAll('[data-kv]').forEach(b => b.classList.toggle('on', b.dataset.kv === KV));
   let h = '';
@@ -1067,7 +1026,6 @@ $('#k-tab').addEventListener('click', e => {
 $('#v-cal').addEventListener('click', e => {
   const km = e.target.closest('[data-km]'); if (km) { kMove(+km.dataset.km); return; }
   const kv = e.target.closest('[data-kv]'); if (kv && kv.dataset.kv !== KV) { KV = kv.dataset.kv; drawCalView(0); return; }
-  const kp = e.target.closest('[data-kdep]'); if (kp) { KDEP = kp.dataset.kdep; drawCalView(0); return; }
   const kd = e.target.closest('[data-kd]'); if (kd) { document.querySelectorAll('.kd.sel').forEach(x => x.classList.remove('sel')); kd.classList.add('sel'); kSheet(kd.dataset.kd); }
 });
 $('#k-dim').onclick = closeSheet;

@@ -221,6 +221,8 @@
   .fsum { display: flex; align-items: center; gap: 8px; margin-top: 12px; background: linear-gradient(135deg, #e7f8f1, #e6f3fb); border-radius: 12px; padding: 12px; font-size: 13px; color: #1f6e4a; animation: fadeUp .4s .1s both; }
   .fsum b { font-size: 16.5px; color: #13294a; }
   .fsum .pill { margin-left: auto; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 99px; font-size: 12px; font-weight: 700; background: #fff; color: #2f8a63; white-space: nowrap; }
+  .fsum.info { justify-content: center; font-weight: 700; animation: fblink 1.6s ease-in-out infinite; }
+  @keyframes fblink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
   .fsum.warn { background: #fdf0f0; color: #b55454; } .fsum.warn .pill { color: #b55454; }
   .ffile { display: flex; align-items: center; justify-content: center; gap: 6px; height: 50px; border-radius: 14px; border: 1.5px dashed #b9c4d6; background: #fff; font-size: 13.5px; color: #4b5563; cursor: pointer; padding: 0 12px; }
   .ffile b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ffile.ok { border-style: solid; border-color: #2fbf8f; background: #eefaf5; color: #1f6e4a; }
@@ -332,7 +334,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-const APP_VER = '2026-12-05f';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-05g';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -597,9 +599,9 @@ function drawForm() {
   const fmt = v => { if (!v) return '고르기'; const m = md(v); return m.replace(/ \((.)\)$/, ' <span>($1)</span>'); };
   $('#f-sv').innerHTML = fmt($('#f-s').value); $('#f-ev').innerHTML = fmt($('#f-e').value);
   const n = calcDays(), h = $('#f-hint');
-  h.classList.remove('warn');
+  h.classList.remove('warn', 'info');
   if (n === null) { h.textContent = '날짜를 골라 주세요'; h.classList.add('warn'); return; }
-  if (!n) { const off = DEDUCT.includes(F.t); h.textContent = off ? (F.t === '연차' ? '고른 날이 모두 주말·공휴일이에요' : '주말·공휴일은 신청할 수 없어요') : '연차에서 빠지지 않아요'; if (off) h.classList.add('warn'); return; }
+  if (!n) { const off = DEDUCT.includes(F.t); h.textContent = off ? (F.t === '연차' ? '고른 날이 모두 주말·공휴일이에요' : '주말·공휴일은 신청할 수 없어요') : '연차에서 빠지지 않아요'; h.classList.add(off ? 'warn' : 'info'); return; }
   const after = afterLeft(n);
   h.innerHTML = `📅 <b>${F.t === '시간차감' ? hl(n * 8) : fd(n)}</b> 사용` + (after == null ? '' : `<span class="pill">신청 후 잔여 ${fd(after)}${after < 0 ? ' (초과)' : ''}</span>`);
   if (after < 0) h.classList.add('warn');

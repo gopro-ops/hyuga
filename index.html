@@ -245,6 +245,50 @@
   .fdone svg { width: 40px; height: 40px; } .fdone path { stroke-dasharray: 40; stroke-dashoffset: 40; transition: stroke-dashoffset .5s .3s; }
   .fdone.show path { stroke-dashoffset: 0; }
   .fdone b { font-size: 21px; } .fdone small { color: #a9c2e0; font-size: 13px; }
+
+  /* ===== 아래 탭 ===== */
+  .ktab { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; background: rgba(255,255,255,.97); border-top: 1px solid #e8ecf2; padding-bottom: env(safe-area-inset-bottom); backdrop-filter: blur(8px); }
+  .ktab button { flex: 1; height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 700; color: #9aa3b2; transition: color .2s; }
+  .ktab button.on { color: #1f9f86; } .ktab svg { width: 23px; height: 23px; } .ktab button:active svg { transform: scale(.9); }
+  body.tabbed .hsc { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  /* ===== 휴가 달력 ===== */
+  #v-cal { min-height: 100%; background: #f4f6fa; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .khero { color: #fff; padding: calc(22px + env(safe-area-inset-top)) 16px 40px; background: radial-gradient(110% 80% at 90% 0%, #2f5d9a 0%, transparent 60%), radial-gradient(80% 70% at 0% 100%, rgba(31,111,90,.8) 0%, transparent 65%), linear-gradient(160deg, #1a3a66, #0f2444); }
+  .khero > * { max-width: 520px; margin-left: auto; margin-right: auto; }
+  .ktop { display: flex; align-items: center; } .ktop .tt { font-size: 13.5px; font-weight: 700; color: #a9c2e0; }
+  .kseg { margin-left: auto; display: flex; background: rgba(255,255,255,.1); border-radius: 11px; padding: 3px; }
+  .kseg button { height: 30px; padding: 0 14px; border-radius: 9px; font-size: 13px; font-weight: 700; color: #a9c2e0 !important; transition: .2s; } .kseg button.on { background: #fff; color: #13294a !important; }
+  .kmon { display: flex; align-items: center; gap: 10px; margin-top: 10px; } .kmon b { flex: 1; text-align: center; font-size: 22px; font-weight: 800; }
+  .kmon button { width: 38px; height: 38px; border-radius: 11px; background: rgba(255,255,255,.12); color: #fff !important; font-size: 21px; font-weight: 700; transition: transform .1s; } .kmon button:active { transform: scale(.9); }
+  .kbody { margin-top: -22px; position: relative; z-index: 1; max-width: 520px; margin-left: auto; margin-right: auto; touch-action: pan-y; }
+  .kbody.in { animation: fIn .35s cubic-bezier(.2,.9,.3,1) both; } .kbody.bk { animation: fBk .35s cubic-bezier(.2,.9,.3,1) both; }
+  .kcal { background: #fff; border-radius: 22px 22px 0 0; padding: 10px 6px 14px; min-height: 60vh; }
+  .kwk, .kgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; }
+  .kwk i { font-style: normal; font-size: 11px; font-weight: 700; color: #9aa3b2; padding-bottom: 5px; } .kwk i:first-child { color: #d05a5a; } .kwk i:last-child { color: #4a6fb5; }
+  .kgrid { border-top: 1px solid #f0f2f6; }
+  .kd { min-height: 74px; border-bottom: 1px solid #f0f2f6; padding: 3px 1px; cursor: pointer; transition: background .15s; position: relative; overflow: hidden; }
+  .kd:active, .kd.sel { background: #f1f6ff; } .kd.off { background: #fafbfc; } .kd.blank { cursor: default; background: none; }
+  .kd .n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12.5px; font-weight: 700; color: #1f2937; }
+  .kd.sun .n, .kd.hol .n { color: #d05a5a; } .kd.sat .n { color: #4a6fb5; }
+  .kd.tdy .n { background: linear-gradient(135deg, #2fbf8f, #1f9fb5); color: #fff; box-shadow: 0 3px 8px -2px rgba(31,159,181,.6); }
+  .kd .hn { display: block; font-size: 8.5px; color: #d05a5a; font-weight: 600; margin-top: -1px; white-space: nowrap; overflow: hidden; }
+  .kchip { display: block; margin: 2px 2px 0; border-radius: 5px; font-size: 10px; font-weight: 700; line-height: 16px; height: 16px; overflow: hidden; white-space: nowrap; animation: kpop .35s both; }
+  .kmore { display: block; font-size: 9.5px; color: #8b93a1; font-weight: 700; margin-top: 1px; }
+  @keyframes kpop { from { opacity: 0; transform: scale(.8); } }
+  .klist { padding: 4px 12px 10px; min-height: 60vh; background: #f4f6fa; border-radius: 22px 22px 0 0; }
+  .kdc { display: flex; gap: 8px; background: #fff; border-radius: 12px; padding: 3px 6px; margin-top: 6px; box-shadow: 0 1px 2px rgba(19,41,74,.05), 0 6px 14px -8px rgba(19,41,74,.18); animation: fadeUp .4s both; }
+  .kdc .dd { width: 56px; flex: none; align-self: stretch; min-height: 28px; margin: 2px 0; border-radius: 8px; background: #f1f4f9; display: flex; align-items: center; justify-content: center; gap: 3px; }
+  .kdc .dd b { font-size: 15px; line-height: 15px; height: 15px; color: #13294a; } .kdc .dd small { font-size: 9.5px; line-height: 15px; height: 15px; color: #8b93a1; font-weight: 700; }
+  .kdc.tdy .dd { background: linear-gradient(135deg, #2fbf8f, #1f9fb5); } .kdc.tdy .dd b, .kdc.tdy .dd small { color: #fff; }
+  .kdc .rows { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .krw { display: grid; grid-template-columns: 1fr 1fr; align-items: center; text-align: center; padding: 2px 0; font-size: 14px; font-weight: 700; min-height: 32px; } .krw + .krw { border-top: 1px solid #f0f2f6; }
+  .kempty { text-align: center; color: #9aa3b2; font-size: 13.5px; padding: 40px 0; }
+  .kdim { position: fixed; inset: 0; z-index: 30; background: rgba(10,20,40,.4); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .ksheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; max-width: 520px; margin: 0 auto; background: #fff; border-radius: 24px 24px 0 0; padding: 8px 18px calc(24px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform .38s cubic-bezier(.2,.9,.3,1); box-shadow: 0 -10px 30px rgba(0,0,0,.2); max-height: 70vh; overflow-y: auto; }
+  body.ksh .kdim { opacity: 1; pointer-events: auto; } body.ksh .ksheet { transform: none; }
+  .ksheet .grab { width: 40px; height: 5px; border-radius: 5px; background: #d6dde8; margin: 0 auto 12px; }
+  .ksheet .sh { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-bottom: 4px; } .ksheet .sh b { font-size: 19px; font-weight: 800; color: #13294a; } .ksheet .sh span { font-size: 13px; color: #8b93a1; font-weight: 600; }
+  .kwho { display: grid; grid-template-columns: 1fr 1fr; align-items: center; text-align: center; padding: 12px 0; border-bottom: 1px solid #f0f2f6; font-size: 15px; font-weight: 700; animation: fadeUp .35s both; } .kwho:last-child { border: 0; }
 </style></head><body>
 
 <div id="inst" class="inst hidden"><img src="icon-192.png?v=3" alt=""><div id="inst-t"></div><button class="go hidden" id="inst-go">설치</button><button class="x" id="inst-x">×</button></div>
@@ -288,6 +332,14 @@
       <div class="abd"><div><div id="h-used"></div></div></div></div>
   </div>
 </div>
+
+<div id="v-cal" class="hidden">
+  <div class="khero"><div class="ktop"><span class="tt">휴가 달력</span><div class="kseg"><button data-kv="c" class="on">달력</button><button data-kv="l">목록</button></div></div>
+    <div class="kmon"><button data-km="-1" aria-label="지난달">‹</button><b id="k-ym"></b><button data-km="1" aria-label="다음 달">›</button></div></div>
+  <div class="kbody" id="k-body"></div>
+</div>
+<div class="kdim" id="k-dim"></div><div class="ksheet" id="k-sheet"></div>
+<nav class="ktab hidden" id="k-tab"><button data-tab="v-home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>내 휴가</button><button data-tab="v-cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>휴가 달력</button></nav>
 
 <div id="v-form" class="hidden">
   <div class="fhero"><div class="fbar"><button class="fback" id="f-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>이전</button><span class="fstep" id="f-step">1 / 3</span><div class="fleft">잔여일수<b id="f-left">-</b></div></div>
@@ -335,7 +387,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-const APP_VER = '2026-12-05j';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-05k';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -359,7 +411,9 @@ async function post(path, body) {
   return j;
 }
 function show(id) { if (id === 'v-home' && $('#v-home').classList.contains('hidden')) $('#h-acc').classList.remove('open');   // 내 휴가로 돌아올 때마다 사용내역은 접힌 채로
-  ['v-pin', 'v-home', 'v-form'].forEach(v => $('#' + v).classList.toggle('hidden', v !== id)); window.scrollTo(0, 0); }
+  ['v-pin', 'v-home', 'v-form', 'v-cal'].forEach(v => $('#' + v).classList.toggle('hidden', v !== id)); window.scrollTo(0, 0);
+  const tab = id === 'v-home' || id === 'v-cal'; $('#k-tab').classList.toggle('hidden', !tab); document.body.classList.toggle('tabbed', tab);
+  $('#k-tab').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === id)); document.body.classList.remove('ksh'); }
 function logout() { TOKEN = ''; ME = null; SS.removeItem('huga_token'); SS.removeItem('huga_me'); startPin(); }
 
 // ---------- PIN ----------
@@ -691,6 +745,91 @@ $('#f-go').onclick = async () => {
   catch (e) { toast(e.message, true); }
   finally { b.disabled = false; b.textContent = '신청하기'; }
 };
+
+
+// ---------- 휴가 달력 (모든 직원의 승인된 휴가) ----------
+function holidayName(v) {   // 달력에 작게 보일 공휴일 이름
+  const y = +v.slice(0, 4), md = v.slice(5);
+  if (!holidays(y).has(v)) return '';
+  const F = { '01-01': '신정', '03-01': '삼일절', '05-05': '어린이날', '06-06': '현충일', '08-15': '광복절', '10-03': '개천절', '10-09': '한글날', '12-25': '성탄절' };
+  if (F[md]) return F[md];
+  const L = LUNAR[y] || {}, near = (s0, n) => { if (!s0) return false; const d = new Date(`${y}-${s0}T00:00`); return [-1, 0, 1].some(k => { const x = new Date(d); x.setDate(x.getDate() + k); return iso(x) === v; }); };
+  if (near(L.설)) return '설날'; if (near(L.추석)) return '추석'; if (L.부처 === md) return '부처님오신날';
+  if ((L.기타 || []).includes(md)) return '공휴일';
+  return '대체공휴일';
+}
+let KM = null, KV = 'c', KSEL = '';
+function kDays() {   // ME.달력 [이름, 구분, 일자, 일수] → { 'YYYY-MM-DD': [[이름, 구분, 표시], ...] }  (여러 날 연차는 평일마다 펼침)
+  const map = {};
+  (ME?.달력 || []).forEach(([n, t, d, k]) => {
+    const lab = t === '시간차감' ? `시간차감 ${hl(Math.round(k * 16) / 2)}` : t;
+    let left = t === '연차' && k > 1 ? Math.round(k) : 1;
+    const x = new Date(d + 'T00:00');
+    for (let guard = 0; left > 0 && guard < 60; guard++) {
+      const v = iso(x);
+      if (left === 1 && guard === 0 || workDays(v, v)) { (map[v] = map[v] || []).push([n, t, lab]); left--; }
+      x.setDate(x.getDate() + 1);
+    }
+  });
+  Object.values(map).forEach(a => a.sort((p, q) => p[0].localeCompare(q[0])));
+  return map;
+}
+const kb = (t, lab) => { const [b, c] = LCOL[t] || ['#eef1f6', '#4b5563']; return `<span class="lk" style="background:${b};color:${c}">${esc(lab)}</span>`; };
+function drawCalView(dir) {
+  if (!KM) { const t = new Date(); KM = { y: t.getFullYear(), m: t.getMonth() }; }
+  const { y, m } = KM, map = kDays(), hs = holidays(y), today = iso(new Date()), first = new Date(y, m, 1), last = new Date(y, m + 1, 0).getDate();
+  $('#k-ym').textContent = `${y}년 ${m + 1}월`;
+  document.querySelectorAll('[data-kv]').forEach(b => b.classList.toggle('on', b.dataset.kv === KV));
+  let h = '';
+  if (KV === 'c') {
+    h = `<div class="kcal"><div class="kwk">${[...W].map(x => `<i>${x}</i>`).join('')}</div><div class="kgrid">` + '<div class="kd blank"></div>'.repeat(first.getDay());
+    for (let d = 1; d <= last; d++) {
+      const v = `${y}-${p2(m + 1)}-${p2(d)}`, w = (first.getDay() + d - 1) % 7, c = ['kd'], ps = map[v] || [];
+      if (w === 0) c.push('sun'); if (w === 6) c.push('sat'); if (hs.has(v)) c.push('hol'); if (w % 6 === 0 || hs.has(v)) c.push('off'); if (v === today) c.push('tdy');
+      const hn = typeof holidayName === 'function' ? holidayName(v) : '';
+      h += `<div class="${c.join(' ')}" data-kd="${v}"><span class="n">${d}</span>${hn ? `<span class="hn">${esc(hn)}</span>` : ''}` +
+        ps.slice(0, 2).map((x, i) => { const [b, cc] = LCOL[x[1]] || ['#eef1f6', '#4b5563']; return `<span class="kchip" style="background:${b};color:${cc};animation-delay:${Math.min(d * 10, 300)}ms">${esc(x[0])}</span>`; }).join('') +
+        (ps.length > 2 ? `<span class="kmore">+${ps.length - 2}명</span>` : '') + '</div>';
+    }
+    h += '</div></div>';
+  } else {
+    const days = Object.keys(map).filter(v => v.startsWith(`${y}-${p2(m + 1)}-`)).sort();
+    h = `<div class="klist">` + (days.length ? days.map((v, i) => { const dt = new Date(v + 'T00:00');
+      return `<div class="kdc${v === today ? ' tdy' : ''}" style="animation-delay:${Math.min(i * 35, 400)}ms"><div class="dd"><b>${dt.getDate()}</b><small>${W[dt.getDay()]}</small></div><div class="rows">${map[v].map(x => `<div class="krw"><span>${esc(x[0])}</span><span>${kb(x[1], x[2])}</span></div>`).join('')}</div></div>`; }).join('')
+      : '<div class="kempty">이달에는 휴가가 없어요</div>') + '</div>';
+  }
+  const b = $('#k-body'); b.innerHTML = h; b.classList.remove('in', 'bk'); void b.offsetWidth; if (dir) b.classList.add(dir > 0 ? 'in' : 'bk');
+}
+function kMove(n) { KM.m += n; if (KM.m < 0) { KM.m = 11; KM.y--; } if (KM.m > 11) { KM.m = 0; KM.y++; } drawCalView(n); }
+function kSheet(v) {
+  const ps = kDays()[v] || [], dt = new Date(v + 'T00:00'), hn = typeof holidayName === 'function' ? holidayName(v) : '';
+  $('#k-sheet').innerHTML = `<div class="grab"></div><div class="sh"><b>${dt.getMonth() + 1}월 ${dt.getDate()}일 (${W[dt.getDay()]})</b><span>${ps.length ? ps.length + '명 휴가' : ''}</span></div>` +
+    (ps.length ? ps.map((x, i) => `<div class="kwho" style="animation-delay:${i * 50}ms"><span>${esc(x[0])}</span><span>${kb(x[1], x[2])}</span></div>`).join('')
+      : `<div class="kempty" style="padding:24px 0">${hn ? esc(hn) + ' · 쉬는 날이에요' : dt.getDay() % 6 === 0 ? '주말이에요' : '이날은 휴가인 사람이 없어요'}</div>`);
+  document.body.classList.add('ksh');
+}
+$('#k-tab').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'); if (!b || b.classList.contains('on')) return;
+  if (b.dataset.tab === 'v-cal') { KM = null; drawCalView(0); show('v-cal'); history.pushState({ c: 1 }, ''); }
+  else history.back();
+});
+$('#v-cal').addEventListener('click', e => {
+  const km = e.target.closest('[data-km]'); if (km) { kMove(+km.dataset.km); return; }
+  const kv = e.target.closest('[data-kv]'); if (kv && kv.dataset.kv !== KV) { KV = kv.dataset.kv; drawCalView(0); return; }
+  const kd = e.target.closest('[data-kd]'); if (kd) { document.querySelectorAll('.kd.sel').forEach(x => x.classList.remove('sel')); kd.classList.add('sel'); kSheet(kd.dataset.kd); }
+});
+$('#k-dim').onclick = () => document.body.classList.remove('ksh');
+window.addEventListener('popstate', () => {
+  if ($('#v-cal').classList.contains('hidden')) return;
+  if (document.body.classList.contains('ksh')) { document.body.classList.remove('ksh'); history.pushState({ c: 1 }, ''); return; }
+  show('v-home');
+});
+(() => {   // 달력에서 손으로 밀면 지난달·다음 달
+  let x0 = null, y0 = 0; const el = $('#k-body');
+  el.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+  el.addEventListener('touchend', e => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) kMove(dx < 0 ? 1 : -1); }, { passive: true });
+})();
 
 if (TOKEN) {
   const c = SS.getItem('huga_me');

@@ -323,12 +323,12 @@
   .rjs .why { margin: 16px 0 4px; background: #f6f7fa; border-radius: 14px; padding: 12px 14px; text-align: left; } .rjs .why small { display: block; font-size: 11.5px; color: #9aa3b2; font-weight: 700; } .rjs .why p { font-size: 14px; color: #13294a; margin: 4px 0 0; line-height: 1.5; }
   .rjs .bt2 { margin-top: 16px; }
   .nlist .nr { display: flex; align-items: center; gap: 10px; padding: 12px 2px; border-bottom: 1px solid #f0f2f6; font-size: 14.5px; font-weight: 700; color: #13294a; animation: fadeUp .35s both; } .nlist .nr:last-child { border: 0; }
-  .nlist .nr .dt { font-size: 12.5px; color: #6b7280; font-weight: 600; min-width: 112px; }
-  .ek { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 99px; font-size: 11.5px; font-weight: 800; background: #dfeafd; color: #2f6db3; flex: none; } .ek.off { background: #ffe9d6; color: #c2621a; }
+  .nlist .nr .dt { font-size: 12.5px; color: #6b7280; font-weight: 600; min-width: 112px; } .nlist .nr > span:last-child { flex: 1; min-width: 0; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .ek { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 99px; font-size: 11.5px; font-weight: 800; background: #dfeafd; color: #2f6db3; flex: none; } .ek.off { background: #ffe9d6; color: #c2621a; } .ek.sh { background: #dcf3e6; color: #1f7a4a; } .ek.etc { background: #eceef2; color: #5b6472; }
   .gtxt { font-size: 14px; color: #374151; line-height: 1.75; padding: 6px 4px 4px; } .gtxt b { color: #13294a; } .gtxt ol { margin: 6px 0 0; padding-left: 20px; }
   /* 공지 */
   .hnote { display: flex; align-items: center; gap: 9px; width: 100%; background: #fff8ec; border: 1px solid #ffe2b8; border-radius: 14px; padding: 11px 13px; margin-bottom: 14px; font-size: 13.5px; font-weight: 700; color: #9a5b12; text-align: left; animation: fadeUp .4s both; }
-  .hnote span { flex: 1; } .hnote em { font-style: normal; font-size: 17px; color: #d9a35f; }
+  .hnote span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .hnote em { font-style: normal; font-size: 17px; color: #d9a35f; }
   .tbl .cxx { width: 22px; height: 22px; border-radius: 50%; background: #fdecec; color: #d64545; font-size: 10px; font-weight: 900; line-height: 22px; text-align: center; padding: 0; vertical-align: middle; }
   .tbl .cxx:active { transform: scale(.88); background: #f9d4d4; }
   .cxin { margin-top: 16px; text-align: left; } .cxin small { display: block; font-size: 11.5px; color: #9aa3b2; font-weight: 700; margin-bottom: 5px; }
@@ -337,7 +337,7 @@
   .rjs .bt2 button.cxgo { background: linear-gradient(135deg, #ff9a4c, #ff7a45); }
   .tbl tr.rjrow { cursor: pointer; } .tbl tr.rjrow td:last-child .st:after { content: " ›"; }
   /* 달력: 회사 일정 · 부서 · 겹침 */
-  .kev { display: block; margin: 2px 2px 0; border-radius: 5px; font-size: 9.5px; font-weight: 800; line-height: 15px; height: 15px; overflow: hidden; white-space: nowrap; background: #dfeafd; color: #2f6db3; } .kev.off { background: #ffe9d6; color: #c2621a; }
+  .kev { display: block; margin: 2px 2px 0; border-radius: 5px; font-size: 9.5px; font-weight: 800; line-height: 15px; height: 15px; overflow: hidden; white-space: nowrap; background: #dfeafd; color: #2f6db3; } .kev.off { background: #ffe9d6; color: #c2621a; } .kev.sh { background: #dcf3e6; color: #1f7a4a; } .kev.etc { background: #eceef2; color: #5b6472; }
   .kd.cof .n { color: #c2621a; }
   .kevr { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid #f0f2f6; font-size: 14.5px; font-weight: 700; color: #13294a; }
   .fcal-g .cof { color: #c2621a; }
@@ -448,7 +448,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});   // 열 때마다 새 알림 설정 받기
-const APP_VER = '2026-12-05p';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-05q';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -660,6 +660,7 @@ $('#h-new').onclick = () => openForm();
 
 // ---------- 회사 일정·공지 · 연차 안내 · 반려 창 ----------
 const evLabel = x => { const f = v => { const d = new Date(v + 'T00:00'); return `${d.getMonth() + 1}월 ${d.getDate()}일(${W[d.getDay()]})`; }; return x.끝 && x.끝 !== x.시작 ? `${f(x.시작)} ~ ${f(x.끝)}` : f(x.시작); };
+const ekc = x => ({ 휴무: 'off', 단축근무: 'sh', 기타: 'etc' })[x.종류] || '';   // 회사 일정 종류별 색
 function upcoming() { const t = iso(new Date()); return (ME?.일정 || []).filter(x => (x.끝 || x.시작) >= t).sort((a, b) => a.시작.localeCompare(b.시작)); }
 function drawNote() {   // 2주 안에 다가오는 회사 일정 한 줄
   const lim = new Date(); lim.setDate(lim.getDate() + 14);
@@ -669,7 +670,7 @@ function drawNote() {   // 2주 안에 다가오는 회사 일정 한 줄
 }
 function noticeSheet() {
   const list = upcoming();
-  openSheet(`<div class="sh"><b>회사 일정·공지</b></div><div class="nlist">${list.length ? list.map((x, i) => `<div class="nr" style="animation-delay:${i * 40}ms"><span class="dt">${esc(evLabel(x))}</span><span class="ek ${x.종류 === '휴무' ? 'off' : ''}">${esc(x.종류)}</span><span>${esc(x.제목)}</span></div>`).join('')
+  openSheet(`<div class="sh"><b>회사 일정·공지</b></div><div class="nlist">${list.length ? list.map((x, i) => `<div class="nr" style="animation-delay:${i * 40}ms"><span class="dt">${esc(evLabel(x))}</span><span class="ek ${ekc(x)}">${esc(x.종류)}</span><span>${esc(x.제목)}</span></div>`).join('')
     : '<div class="kempty" style="padding:24px 0">다가오는 회사 일정이 없어요</div>'}</div>`);
 }
 const RJK = 'huga_rjseen';
@@ -1022,7 +1023,7 @@ function drawCalView(dir) {
   if (!KM) { const t = new Date(); KM = { y: t.getFullYear(), m: t.getMonth() }; }
   const { y, m } = KM, map = kDays(), hs = holidays(y), today = iso(new Date()), first = new Date(y, m, 1), last = new Date(y, m + 1, 0).getDate();
   $('#k-ym').textContent = `${y}년 ${m + 1}월`;
-  const cof = coff(), evc = x => `<span class="kev ${x.종류 === '휴무' ? 'off' : ''}">${esc(x.제목)}</span>`;
+  const cof = coff(), evc = x => `<span class="kev ${ekc(x)}">${esc(x.제목)}</span>`;
   document.querySelectorAll('[data-kv]').forEach(b => b.classList.toggle('on', b.dataset.kv === KV));
   let h = '';
   if (KV === 'c') {
@@ -1039,7 +1040,7 @@ function drawCalView(dir) {
   } else {
     const pre = `${y}-${p2(m + 1)}-`, days = [...new Set([...Object.keys(map).filter(v => v.startsWith(pre)), ...[...Array(last)].map((_, i) => pre + p2(i + 1)).filter(v => evOn(v).length)])].sort();
     h = `<div class="klist">` + (days.length ? days.map((v, i) => { const dt = new Date(v + 'T00:00');
-      return `<div class="kdc${v === today ? ' tdy' : ''}" style="animation-delay:${Math.min(i * 35, 400)}ms"><div class="dd"><b>${dt.getDate()}</b><small>${W[dt.getDay()]}</small></div><div class="rows">${evOn(v).map(x => `<div class="krw"><span>${esc(x.제목)}</span><span><span class="ek ${x.종류 === '휴무' ? 'off' : ''}">${esc(x.종류)}</span></span></div>`).join('')}${(map[v] || []).map(x => `<div class="krw"><span>${esc(x[0])}</span><span>${kb(x[1], x[2])}</span></div>`).join('')}</div></div>`; }).join('')
+      return `<div class="kdc${v === today ? ' tdy' : ''}" style="animation-delay:${Math.min(i * 35, 400)}ms"><div class="dd"><b>${dt.getDate()}</b><small>${W[dt.getDay()]}</small></div><div class="rows">${evOn(v).map(x => `<div class="krw"><span>${esc(x.제목)}</span><span><span class="ek ${ekc(x)}">${esc(x.종류)}</span></span></div>`).join('')}${(map[v] || []).map(x => `<div class="krw"><span>${esc(x[0])}</span><span>${kb(x[1], x[2])}</span></div>`).join('')}</div></div>`; }).join('')
       : '<div class="kempty">이달에는 휴가가 없어요</div>') + '</div>';
   }
   const b = $('#k-body'); b.innerHTML = h; b.classList.remove('in', 'bk'); void b.offsetWidth; if (dir) b.classList.add(dir > 0 ? 'in' : 'bk');
@@ -1049,7 +1050,7 @@ function kSheet(v) {
   const ps = kDays()[v] || [], dt = new Date(v + 'T00:00'), hn = typeof holidayName === 'function' ? holidayName(v) : '';
   const evs = evOn(v);
   openSheet(`<div class="sh"><b>${dt.getMonth() + 1}월 ${dt.getDate()}일 (${W[dt.getDay()]})</b><span>${ps.length ? ps.length + '명 휴가' : ''}</span></div>` +
-    evs.map(x => `<div class="kevr"><span class="ek ${x.종류 === '휴무' ? 'off' : ''}">${esc(x.종류)}</span>${esc(x.제목)}</div>`).join('') +
+    evs.map(x => `<div class="kevr"><span class="ek ${ekc(x)}">${esc(x.종류)}</span>${esc(x.제목)}</div>`).join('') +
     (ps.length ? ps.map((x, i) => `<div class="kwho" style="animation-delay:${i * 50}ms"><span>${esc(x[0])}</span><span>${kb(x[1], x[2])}</span></div>`).join('')
       : evs.length ? '' : `<div class="kempty" style="padding:24px 0">${hn ? esc(hn) + ' · 쉬는 날이에요' : dt.getDay() % 6 === 0 ? '주말이에요' : '이날은 휴가인 사람이 없어요'}</div>`));
 }

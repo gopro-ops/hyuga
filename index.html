@@ -342,7 +342,10 @@
   .ndb b { font-size: 18px; font-weight: 800; } .ndb small { font-size: 10.5px; font-weight: 700; }
   .ndb.off { background: #fff3e8; color: #c2621a; } .ndb.sh { background: #e6f6ed; color: #1f7a4a; } .ndb.etc { background: #f0f1f4; color: #5b6472; }
   .nt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; } .nh { display: flex; align-items: center; gap: 6px; } .nh .ek { height: 20px; font-size: 11px; padding: 0 8px; }
-  .np { font-size: 15px; font-weight: 700; color: #13294a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .nt small { font-size: 12px; color: #8b93a1; font-weight: 600; }
+  .np { font-size: 15px; font-weight: 700; color: #13294a; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; white-space: pre-wrap; } .nt small { font-size: 12px; color: #8b93a1; font-weight: 600; }
+  .nwh { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; font-size: 15px; font-weight: 700; color: #374151; line-height: 24px; }
+  .nwh .ek { display: inline-block; height: 24px; line-height: 24px; padding: 0 10px; font-size: 12px; }
+  .kev.ntc { background: #efe5fd; color: #7a3fd1; text-align: center; }
   .nfull p { font-size: 16px !important; font-weight: 700; line-height: 1.6 !important; word-break: keep-all; overflow-wrap: anywhere; white-space: pre-wrap; } .hnote em { font-style: normal; font-size: 17px; color: #d9a35f; }
   .tbl .cxx { width: 22px; height: 22px; border-radius: 50%; background: #fdecec; color: #d64545; font-size: 10px; font-weight: 900; line-height: 22px; text-align: center; padding: 0; vertical-align: middle; }
   .tbl .cxx:active { transform: scale(.88); background: #f9d4d4; }
@@ -467,7 +470,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});   // 열 때마다 새 알림 설정 받기
-const APP_VER = '2026-12-05r';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-05s';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -700,13 +703,14 @@ function drawNtc() {   // 공지 탭: 다가오는 일정 → 지난 일정(흐�
       <span class="nt"><span class="nh"><span class="ek ${ekc(x)}">${esc(x.종류)}</span>${!old && !sn.includes(x.id) ? '<b class="nnew">NEW</b>' : ''}</span><span class="np">${esc(x.제목)}</span><small>${esc(evLabel(x))}</small></span><em>›</em></button>`; };
   $('#n-body').innerHTML = (up.length ? `<div class="nsec">다가오는 일정</div><div class="ncard">${up.map((x, i) => item(x, i)).join('')}</div>` : '<div class="ncard"><div class="kempty">다가오는 회사 일정이 없어요</div></div>')
     + (past.length ? `<div class="nsec">지난 일정</div><div class="ncard">${past.map((x, i) => item(x, i + up.length, 1)).join('')}</div>` : '');
-  document.querySelectorAll('[data-ni]').forEach(b => b.onclick = () => ntcSheet(all.find(x => x.id === b.dataset.ni)));
-  localStorage.setItem(NSK, JSON.stringify([...new Set([...up.map(x => x.id), ...sn])].slice(0, 100)));   // 공지 탭을 열면 본 것으로
-  $('#t-dot')?.classList.add('hidden');
+  document.querySelectorAll('[data-ni]').forEach(b => b.onclick = () => {   // 누른 공지는 본 것으로 → NEW 사라짐
+    const id = b.dataset.ni, a = ntcSeen().filter(v => v !== id); a.unshift(id); localStorage.setItem(NSK, JSON.stringify(a.slice(0, 100)));
+    b.querySelector('.nnew')?.remove(); drawNote(); ntcSheet(all.find(x => x.id === id));
+  });
 }
 function ntcSheet(x) {   // 공지 전체 내용
   if (!x) return;
-  openSheet(`<div class="rjs"><div class="ic" style="background:#fff3e0">📢</div><div class="wh" style="margin-top:12px"><span class="ek ${ekc(x)}">${esc(x.종류)}</span>${esc(evLabel(x))}</div>
+  openSheet(`<div class="rjs"><div class="ic" style="background:#fff3e0">📢</div><div class="nwh"><span class="ek ${ekc(x)}">${esc(x.종류)}</span><span>${esc(evLabel(x))}</span></div>
     <div class="why nfull"><p>${esc(x.제목)}</p></div><div class="bt2"><button id="nt-x">확인</button></div></div>`);
   $('#nt-x').onclick = closeSheet;
 }
@@ -1058,7 +1062,7 @@ function drawCalView(dir) {
   if (!KM) { const t = new Date(); KM = { y: t.getFullYear(), m: t.getMonth() }; }
   const { y, m } = KM, map = kDays(), hs = holidays(y), today = iso(new Date()), first = new Date(y, m, 1), last = new Date(y, m + 1, 0).getDate();
   $('#k-ym').textContent = `${y}년 ${m + 1}월`;
-  const cof = coff(), evc = x => `<span class="kev ${ekc(x)}">${esc(x.제목)}</span>`;
+  const cof = coff(), evc = () => '<span class="kev ntc">공지</span>';
   document.querySelectorAll('[data-kv]').forEach(b => b.classList.toggle('on', b.dataset.kv === KV));
   let h = '';
   if (KV === 'c') {

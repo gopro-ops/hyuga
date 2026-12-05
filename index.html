@@ -15,7 +15,7 @@
 <style>
   @font-face { font-family: 'Pretendard'; font-weight: 45 920; font-display: swap; src: url('PretendardVariable.woff2') format('woff2-variations'), url('PretendardVariable.woff2') format('woff2'); }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; height: 100%; }
+  html, body { margin: 0; height: 100%; overflow-x: hidden; overflow-x: clip; }   /* 화면 효과로 잠깐 넓어져도 옆으로 밀리지 않게 */
   body { background: #f5f7fa; font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #1f2937; font-size: 15px; }
   button, input, select, textarea { font: inherit; color: inherit; }
   button { cursor: pointer; border: 0; background: none; }
@@ -45,7 +45,7 @@
   .lk, .st, .tots span { display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 10px; font-size: 12px; font-weight: 700; line-height: 1; border-radius: 99px; white-space: nowrap; vertical-align: middle; }
   .st { margin-left: auto; }
   /* ===== 내 휴가 (A안: 남색 머리 + 원형 게이지) ===== */
-  #v-home { min-height: 100%; background: #f4f6fa; }
+  #v-home { min-height: 100%; background: #f4f6fa; overflow: hidden; }
   #v-home.enter { animation: homeIn .6s ease both; }
   @keyframes homeIn { from { opacity: 0; transform: scale(1.04); } }
   .hero { color: #fff; padding: calc(30px + env(safe-area-inset-top)) 20px 64px; position: relative; overflow: hidden;
@@ -247,6 +247,8 @@
   .fdone b { font-size: 21px; } .fdone small { color: #a9c2e0; font-size: 13px; }
 
   /* ===== 아래 탭 ===== */
+  .ktab:not(.hidden) { animation: tabUp .45s .15s cubic-bezier(.2,.9,.3,1) both; }
+  @keyframes tabUp { from { transform: translateY(100%); } }
   .ktab { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; background: rgba(255,255,255,.97); border-top: 1px solid #e8ecf2; padding-bottom: env(safe-area-inset-bottom); backdrop-filter: blur(8px); }
   .ktab button { flex: 1; height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 700; color: #9aa3b2; transition: color .2s; }
   .ktab button.on { color: #1f9f86; } .ktab svg { width: 23px; height: 23px; } .ktab button:active svg { transform: scale(.9); }
@@ -387,7 +389,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-const APP_VER = '2026-12-05k';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-05l';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {

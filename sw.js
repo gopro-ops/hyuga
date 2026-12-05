@@ -1,5 +1,6 @@
 // 휴대폰에 '앱'으로 설치되게 하는 최소 서비스워커 (저장해 두는 것 없이 늘 서버에서 새로 받음)
 // 화면(html)은 휴대폰이 기억해 둔 옛 화면을 쓰지 않고 매번 새로 받아 옴
+// v2: 알림 아이콘 정리
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
@@ -13,7 +14,7 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { t: '휴가 신청', b: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.t || '휴가 신청', {
-    body: d.b || '', icon: 'icon-192.png?v=3', badge: 'badge-96.png', tag: d.id || 'huga', data: { id: d.id || '' },
+    body: d.b || '', badge: 'badge-96.png?v=2',   // 오른쪽 큰 아이콘은 안 씀 (왼쪽 앱 아이콘과 겹쳐서) tag: d.id || 'huga', data: { id: d.id || '' },
   }));
 });
 self.addEventListener('notificationclick', e => {

@@ -208,6 +208,7 @@
   .fcal-g .rs:before { left: 50%; } .fcal-g .re:before { right: 50%; } .fcal-g .rs.re:before { display: none; }
   .fcal-g .rs span, .fcal-g .re span { background: linear-gradient(135deg, #2fbf8f, #1f9fb5); color: #fff; box-shadow: 0 4px 10px -3px rgba(31,159,181,.6); }
   .fcal-g .hol:after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #d05a5a; }
+  .fcal-g button.off { opacity: .32; cursor: default; } .fcal-g button.off:active span { transform: none; }
   .fcal-tip { font-size: 12px; color: #4a6fb5; font-weight: 600; text-align: center; margin: 6px 0 2px; }
   .fhrs { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 8px; box-shadow: 0 1px 2px rgba(19,41,74,.05), 0 6px 14px -8px rgba(19,41,74,.18); }
   .fhrs button { width: 50px; height: 50px; border-radius: 13px; background: #f0e8fb; color: #8058b5; font-size: 26px; font-weight: 700; line-height: 1; transition: transform .1s; }
@@ -331,7 +332,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-const APP_VER = '2026-12-05d';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-05e';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -537,7 +538,8 @@ function drawCal() {
     if (w === 0) c.push('sun'); if (w === 6) c.push('sat'); if (hs.has(v)) c.push('hol');
     if (v < today) c.push('past'); if (v === today) c.push('tdy');
     if (v === s) c.push('rs'); if (v === e) c.push('re'); if (s && e && v > s && v < e) c.push('inr');
-    h += `<button class="${c.join(' ')}" data-d="${v}"><span>${d}</span></button>`;
+    const off = w === 0 || w === 6 || hs.has(v); if (off) c.push('off');   // 주말·공휴일은 고를 수 없음
+    h += `<button class="${c.join(' ')}" data-d="${v}"${off ? ' disabled' : ''}><span>${d}</span></button>`;
   }
   $('#f-cal').innerHTML = h;
   $('#f-ctip').classList.toggle('hidden', ONE()); $('#f-ctip').textContent = PK === 's' ? '시작일을 눌러 주세요' : '종료일을 눌러 주세요';
@@ -564,6 +566,7 @@ $('#v-form').addEventListener('click', e => {
 function openForm() {
   F = { t: '연차', file: null }; FS = 0;
   const t = new Date(); t.setDate(t.getDate() + 1);
+  while (!workDays(iso(t), iso(t))) t.setDate(t.getDate() + 1);   // 기본 날짜: 내일부터 첫 평일
   $('#f-s').value = $('#f-e').value = iso(t);
   $('#f-memo').value = ''; $('#f-file').value = ''; $('#f-pname').textContent = '사진 첨부하기'; $('#f-pbox').classList.remove('ok');
   $('#f-h').value = 0.5; PK = 's'; calHome();

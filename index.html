@@ -208,15 +208,12 @@
   .fcal-g .rs:before { left: 50%; } .fcal-g .re:before { right: 50%; } .fcal-g .rs.re:before { display: none; }
   .fcal-g .rs span, .fcal-g .re span { background: linear-gradient(135deg, #2fbf8f, #1f9fb5); color: #fff; box-shadow: 0 4px 10px -3px rgba(31,159,181,.6); }
   .fcal-g .hol:after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #d05a5a; }
-  .fcal-tip { font-size: 11.5px; color: #8b93a1; text-align: center; margin: 6px 0 2px; }
   .fhrs { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 8px; box-shadow: 0 1px 2px rgba(19,41,74,.05), 0 6px 14px -8px rgba(19,41,74,.18); }
   .fhrs button { width: 50px; height: 50px; border-radius: 13px; background: #f0e8fb; color: #8058b5; font-size: 26px; font-weight: 700; line-height: 1; transition: transform .1s; }
   .fhrs button:active { transform: scale(.9); } .fhrs button:disabled { opacity: .3; }
   .fhrs div { flex: 1; text-align: center; } .fhrs b { display: block; font-size: 20px; color: #13294a; } .fhrs small { font-size: 11.5px; color: #8b93a1; }
-  .fhq { display: flex; gap: 6px; margin-top: 8px; } .fhq button { flex: 1; height: 36px; border-radius: 10px; background: #fff; font-size: 12.5px; font-weight: 700; color: #4b5563; box-shadow: 0 1px 2px rgba(19,41,74,.06); }
-  .fhq button.on { background: #8058b5; color: #fff; }
-  .fdates .dt small { display: block; font-size: 11px; color: #8b93a1; font-weight: 700; } .fdates .dt b { display: block; font-size: 16.5px; margin-top: 3px; color: #13294a; }
-  .fdates .dt b span { font-size: 12px; color: #6b7280; font-weight: 600; }
+  .fdates .dt small { display: block; font-size: 11px; color: #8b93a1; font-weight: 700; } .fdates .dt b { display: flex; align-items: center; justify-content: center; gap: 3px; font-size: 16.5px; line-height: 1.2; margin-top: 3px; color: #13294a; }
+  .fdates .dt b span { font-size: 12px; line-height: 1; color: #6b7280; font-weight: 600; }
   .fdates .arrow { text-align: center; color: #b0b8c6; }
   #v-form select.inp.x { border: 0; border-radius: 14px; height: 50px; padding: 0 14px; margin: 0; font-weight: 700; color: #8058b5; background: #f0e8fb; box-shadow: inset 0 0 0 2px #8058b5; }
   .fsum { display: flex; align-items: center; gap: 8px; margin-top: 12px; background: linear-gradient(135deg, #e7f8f1, #e6f3fb); border-radius: 12px; padding: 12px; font-size: 13px; color: #1f6e4a; animation: fadeUp .4s .1s both; }
@@ -296,11 +293,9 @@
       <div class="fdates" id="f-dates"><button class="dt" data-pk="s"><small id="f-slab">시작</small><b id="f-sv"></b></button><span class="arrow" id="f-arr">→</span><button class="dt" id="f-ew" data-pk="e"><small>끝</small><b id="f-ev"></b></button></div>
       <input type="hidden" id="f-s"><input type="hidden" id="f-e">
       <div class="fcal"><div class="fcal-h"><button data-mv="-1" aria-label="이전 달">‹</button><b id="f-cym"></b><button data-mv="1" aria-label="다음 달">›</button></div>
-        <div class="fcal-w"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i></div><div class="fcal-g" id="f-cal"></div>
-        <p class="fcal-tip" id="f-ctip"></p></div>
-      <div id="f-hwrap" class="hidden"><p class="fl">시간 <span style="font-weight:600;color:#9aa3b2">· 30분 단위</span></p><input type="hidden" id="f-h" value="1">
-        <div class="fhrs"><button data-hs="-0.5" aria-label="30분 줄이기">−</button><div><b id="f-hv"></b><small id="f-hd"></small></div><button data-hs="0.5" aria-label="30분 늘리기">+</button></div>
-        <div class="fhq" id="f-hq"></div></div>
+        <div class="fcal-w"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i></div><div class="fcal-g" id="f-cal"></div></div>
+      <div id="f-hwrap" class="hidden"><p class="fl">시간 <span style="font-weight:600;color:#9aa3b2">· 30분 단위</span></p><input type="hidden" id="f-h" value="0.5">
+        <div class="fhrs"><button data-hs="-0.5" aria-label="30분 줄이기">−</button><div><b id="f-hv"></b><small id="f-hd"></small></div><button data-hs="0.5" aria-label="30분 늘리기">+</button></div></div>
       <div class="fsum" id="f-hint"></div>
       <div id="f-pwrap"><p class="fl">증빙 (통지서·청첩장 등)</p>
         <label class="ffile" id="f-pbox"><span>📎</span><b id="f-pname">사진 첨부하기</b><input type="file" id="f-file" accept="image/*,.pdf" hidden></label></div></div>
@@ -502,10 +497,11 @@ function calcDays() {
   const s = $('#f-s').value, e = $('#f-e').value || s;
   if (!s) return null;
   if (F.t === '연차') return e < s ? null : workDays(s, e);
-  if (F.t === '오전반차' || F.t === '오후반차') return 0.5;
-  if (F.t === '시간차감') return +$('#f-h').value / 8;
+  if (F.t === '오전반차' || F.t === '오후반차') return workDays(s, s) ? 0.5 : 0;
+  if (F.t === '시간차감') return workDays(s, s) ? +$('#f-h').value / 8 : 0;
   return 0;
 }
+const DEDUCT = ['연차', '오전반차', '오후반차', '시간차감'];
 const ONE = () => ['오전반차', '오후반차', '시간차감'].includes(F.t);
 const FT = ['어떤 휴가인가요?', '언제 쉬나요?', '이대로 신청할까요?'];
 let FS = 0, PK = 's', CAL = { y: 2026, m: 0 };
@@ -528,14 +524,12 @@ function drawCal() {
     h += `<button class="${c.join(' ')}" data-d="${v}"><span>${d}</span></button>`;
   }
   $('#f-cal').innerHTML = h;
-  $('#f-ctip').textContent = ONE() ? '쉬는 날을 눌러 주세요' : PK === 's' ? '시작일을 눌러 주세요' : '끝나는 날을 눌러 주세요 (하루면 같은 날 한 번 더)';
   $('#f-dates').querySelectorAll('.dt').forEach(x => x.classList.toggle('pk', !ONE() && x.dataset.pk === PK));
 }
 function drawHrs() {
   const h = +$('#f-h').value;
   $('#f-hv').textContent = hl(h); $('#f-hd').textContent = '8시간 = 연차 1일';
   const [mn, pl] = $('#f-hwrap').querySelectorAll('.fhrs button'); mn.disabled = h <= 0.5; pl.disabled = h >= 7.5;
-  $('#f-hq').innerHTML = [0.5, 1, 2, 3, 4].map(q => `<button data-hq="${q}" class="${q === h ? 'on' : ''}">${hl(q)}</button>`).join('');
 }
 $('#f-cal').addEventListener('click', e => {
   const d = e.target.closest('[data-d]')?.dataset.d; if (!d) return;
@@ -548,14 +542,13 @@ $('#v-form').addEventListener('click', e => {
   const mv = e.target.closest('[data-mv]'); if (mv) { CAL.m += +mv.dataset.mv; if (CAL.m < 0) { CAL.m = 11; CAL.y--; } if (CAL.m > 11) { CAL.m = 0; CAL.y++; } drawCal(); return; }
   const pk = e.target.closest('[data-pk]'); if (pk && !ONE()) { PK = pk.dataset.pk; const v = $('#f-' + PK).value; if (v) CAL = { y: +v.slice(0, 4), m: +v.slice(5, 7) - 1 }; drawCal(); return; }
   const hs = e.target.closest('[data-hs]'); if (hs) { $('#f-h').value = Math.min(7.5, Math.max(0.5, +$('#f-h').value + +hs.dataset.hs)); drawForm(); return; }
-  const hq = e.target.closest('[data-hq]'); if (hq) { $('#f-h').value = hq.dataset.hq; drawForm(); }
 });
 function openForm() {
   F = { t: '연차', file: null }; FS = 0;
   const t = new Date(); t.setDate(t.getDate() + 1);
   $('#f-s').value = $('#f-e').value = iso(t);
   $('#f-memo').value = ''; $('#f-file').value = ''; $('#f-pname').textContent = '사진 첨부하기'; $('#f-pbox').classList.remove('ok');
-  $('#f-h').value = 1; PK = 's'; CAL = { y: t.getFullYear(), m: t.getMonth() };
+  $('#f-h').value = 0.5; PK = 's'; CAL = { y: t.getFullYear(), m: t.getMonth() };
   $('#f-types').innerHTML = TYPES.map(t => { const [b, c] = LCOL[t]; return `<button class="ty${t === F.t ? ' on' : ''}" style="--b:${b};--c:${c}" data-t="${t}"><span class="bd">${t}</span><i class="ck">✓</i></button>`; }).join('');
   const left = ME?.나?.남음; $('#f-left').textContent = left == null ? '-' : fd(+left);
   drawForm(); drawStep(0); show('v-form');
@@ -585,7 +578,7 @@ function drawForm() {
   const n = calcDays(), h = $('#f-hint');
   h.classList.remove('warn');
   if (n === null) { h.textContent = '날짜를 골라 주세요'; h.classList.add('warn'); return; }
-  if (!n) { h.textContent = F.t === '연차' ? '고른 날이 모두 주말·공휴일이에요' : '연차에서 빠지지 않아요'; if (F.t === '연차') h.classList.add('warn'); return; }
+  if (!n) { const off = DEDUCT.includes(F.t); h.textContent = off ? (F.t === '연차' ? '고른 날이 모두 주말·공휴일이에요' : '주말·공휴일은 신청할 수 없어요') : '연차에서 빠지지 않아요'; if (off) h.classList.add('warn'); return; }
   const after = afterLeft(n);
   h.innerHTML = `📅 <b>${F.t === '시간차감' ? hl(n * 8) : fd(n)}</b> 사용` + (after == null ? '' : `<span class="pill">신청 후 잔여 ${fd(after)}${after < 0 ? ' (초과)' : ''}</span>`);
   if (after < 0) h.classList.add('warn');
@@ -595,7 +588,7 @@ function drawSum() {
   const lab = F.t === '시간차감' ? `시간차감 ${hl(+$('#f-h').value)}` : F.t;
   $('#f-sum').innerHTML = `<div>구분 <span class="lk" style="background:${b};color:${c}">${lab}</span></div>
     <div>날짜 <b>${one || $('#f-e').value === $('#f-s').value ? md($('#f-s').value) : md($('#f-s').value) + ' ~ ' + md($('#f-e').value)}</b></div>
-    <div>사용 <b>${n ? (F.t === '시간차감' ? hl(n * 8) : fd(n)) : '-'}</b></div>` + (after == null ? '' : `<div>신청 후 잔여 <b style="color:${after < 0 ? '#c62828' : '#2f8a63'}">${fd(after)}</b></div>`) +
+    <div>사용 <b>${n ? (F.t === '시간차감' ? hl(n * 8) : fd(n)) : '-'}</b></div>` + (after == null ? '' : `<div>신청 후 잔여일수 <b style="color:${after < 0 ? '#c62828' : '#2f8a63'}">${fd(after)}</b></div>`) +
     (F.file ? `<div>증빙 <b>📎 첨부함</b></div>` : '');
 }
 $('#f-types').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; F.t = b.dataset.t; $('#f-types').querySelectorAll('.ty').forEach(x => x.classList.toggle('on', x === b)); drawForm(); });
@@ -630,7 +623,7 @@ $('#f-go').onclick = async () => {
   const n = calcDays();
   if (FS === 0) { FS = 1; drawStep(1); return; }
   if (n === null) return toast('날짜를 골라 주세요', true);
-  if (F.t === '연차' && !n) return toast('고른 날이 모두 쉬는 날이에요', true);
+  if (DEDUCT.includes(F.t) && !n) return toast('주말·공휴일은 신청할 수 없어요', true);
   if (FS === 1) { FS = 2; drawStep(1); return; }
   const one = ONE();
   const it = { 구분: F.t, 시작: $('#f-s').value, 끝: one ? $('#f-s').value : $('#f-e').value, 시간: F.t === '시간차감' ? +$('#f-h').value : 0, 일수: n, 메모: $('#f-memo').value.trim(), 증빙: F.file };

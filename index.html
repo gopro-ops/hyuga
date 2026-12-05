@@ -208,6 +208,7 @@
   .fcal-g .rs:before { left: 50%; } .fcal-g .re:before { right: 50%; } .fcal-g .rs.re:before { display: none; }
   .fcal-g .rs span, .fcal-g .re span { background: linear-gradient(135deg, #2fbf8f, #1f9fb5); color: #fff; box-shadow: 0 4px 10px -3px rgba(31,159,181,.6); }
   .fcal-g .hol:after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #d05a5a; }
+  .fcal-tip { font-size: 12px; color: #4a6fb5; font-weight: 600; text-align: center; margin: 6px 0 2px; }
   .fhrs { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 8px; box-shadow: 0 1px 2px rgba(19,41,74,.05), 0 6px 14px -8px rgba(19,41,74,.18); }
   .fhrs button { width: 50px; height: 50px; border-radius: 13px; background: #f0e8fb; color: #8058b5; font-size: 26px; font-weight: 700; line-height: 1; transition: transform .1s; }
   .fhrs button:active { transform: scale(.9); } .fhrs button:disabled { opacity: .3; }
@@ -290,10 +291,11 @@
   <div class="fsheet">
     <div class="fpane" id="f-p0"><p class="fl">구분</p><div class="types" id="f-types"></div></div>
     <div class="fpane hidden" id="f-p1"><p class="fl">날짜</p>
-      <div class="fdates" id="f-dates"><button class="dt" data-pk="s"><small id="f-slab">시작</small><b id="f-sv"></b></button><span class="arrow" id="f-arr">→</span><button class="dt" id="f-ew" data-pk="e"><small>끝</small><b id="f-ev"></b></button></div>
+      <div class="fdates" id="f-dates"><button class="dt" data-pk="s"><small id="f-slab">시작</small><b id="f-sv"></b></button><span class="arrow" id="f-arr">→</span><button class="dt" id="f-ew" data-pk="e"><small>종료</small><b id="f-ev"></b></button></div>
       <input type="hidden" id="f-s"><input type="hidden" id="f-e">
       <div class="fcal"><div class="fcal-h"><button data-mv="-1" aria-label="이전 달">‹</button><b id="f-cym"></b><button data-mv="1" aria-label="다음 달">›</button></div>
-        <div class="fcal-w"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i></div><div class="fcal-g" id="f-cal"></div></div>
+        <div class="fcal-w"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i></div><div class="fcal-g" id="f-cal"></div>
+        <p class="fcal-tip" id="f-ctip"></p></div>
       <div id="f-hwrap" class="hidden"><p class="fl">시간 <span style="font-weight:600;color:#9aa3b2">· 30분 단위</span></p><input type="hidden" id="f-h" value="0.5">
         <div class="fhrs"><button data-hs="-0.5" aria-label="30분 줄이기">−</button><div><b id="f-hv"></b><small id="f-hd"></small></div><button data-hs="0.5" aria-label="30분 늘리기">+</button></div></div>
       <div class="fsum" id="f-hint"></div>
@@ -505,6 +507,10 @@ const DEDUCT = ['연차', '오전반차', '오후반차', '시간차감'];
 const ONE = () => ['오전반차', '오후반차', '시간차감'].includes(F.t);
 const FT = ['어떤 휴가인가요?', '언제 쉬나요?', '이대로 신청할까요?'];
 let FS = 0, PK = 's', CAL = { y: 2026, m: 0 };
+function calHome() {   // 달력은 신청하는 날의 달로 (날짜를 직접 고른 뒤에는 고른 날의 달)
+  const v = F.picked && $('#f-s').value, d = v ? new Date(v + 'T00:00') : new Date();
+  CAL = { y: d.getFullYear(), m: d.getMonth() };
+}
 const fd = n => {   // 신청 화면 일수: 3.5 → 3.5일, 3.3125 → 3일 2시간 30분
   n = Math.round((+n || 0) * 10000) / 10000; if (Math.abs(n * 2 - Math.round(n * 2)) < 1e-6) return `${n}일`;
   const neg = n < 0, a = Math.abs(n), day = Math.floor(a + 1e-9), h = Math.round((a - day) * 16) / 2;
@@ -524,6 +530,7 @@ function drawCal() {
     h += `<button class="${c.join(' ')}" data-d="${v}"><span>${d}</span></button>`;
   }
   $('#f-cal').innerHTML = h;
+  $('#f-ctip').classList.toggle('hidden', ONE()); $('#f-ctip').textContent = PK === 's' ? '시작일을 눌러 주세요' : '종료일을 눌러 주세요';
   $('#f-dates').querySelectorAll('.dt').forEach(x => x.classList.toggle('pk', !ONE() && x.dataset.pk === PK));
 }
 function drawHrs() {
@@ -533,6 +540,7 @@ function drawHrs() {
 }
 $('#f-cal').addEventListener('click', e => {
   const d = e.target.closest('[data-d]')?.dataset.d; if (!d) return;
+  F.picked = true;
   if (ONE()) { $('#f-s').value = $('#f-e').value = d; }
   else if (PK === 's' || d < $('#f-s').value) { $('#f-s').value = $('#f-e').value = d; PK = 'e'; }
   else { $('#f-e').value = d; PK = 's'; }
@@ -548,7 +556,7 @@ function openForm() {
   const t = new Date(); t.setDate(t.getDate() + 1);
   $('#f-s').value = $('#f-e').value = iso(t);
   $('#f-memo').value = ''; $('#f-file').value = ''; $('#f-pname').textContent = '사진 첨부하기'; $('#f-pbox').classList.remove('ok');
-  $('#f-h').value = 0.5; PK = 's'; CAL = { y: t.getFullYear(), m: t.getMonth() };
+  $('#f-h').value = 0.5; PK = 's'; calHome();
   $('#f-types').innerHTML = TYPES.map(t => { const [b, c] = LCOL[t]; return `<button class="ty${t === F.t ? ' on' : ''}" style="--b:${b};--c:${c}" data-t="${t}"><span class="bd">${t}</span><i class="ck">✓</i></button>`; }).join('');
   const left = ME?.나?.남음; $('#f-left').textContent = left == null ? '-' : fd(+left);
   drawForm(); drawStep(0); show('v-form');
@@ -594,6 +602,17 @@ function drawSum() {
 $('#f-types').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; F.t = b.dataset.t; $('#f-types').querySelectorAll('.ty').forEach(x => x.classList.toggle('on', x === b)); drawForm(); });
 function stepBack() { if (FS > 0) { FS--; drawStep(-1); return true; } return false; }
 $('#f-back').onclick = () => { if (!stepBack()) history.back(); };
+(() => {   // 손으로 화면 넘기기: 왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전
+  let x0 = null, y0 = 0;
+  const el = $('#v-form .fsheet');
+  el.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+  el.addEventListener('touchend', e => {
+    if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) { if (FS < 2) $('#f-go').click(); }
+    else $('#f-back').click();
+  }, { passive: true });
+})();
 window.addEventListener('popstate', () => {
   if ($('#v-form').classList.contains('hidden')) return;
   if (stepBack()) history.pushState({ f: 1 }, ''); else show('v-home');
@@ -621,7 +640,7 @@ $('#f-file').addEventListener('change', e => {
 });
 $('#f-go').onclick = async () => {
   const n = calcDays();
-  if (FS === 0) { FS = 1; drawStep(1); return; }
+  if (FS === 0) { FS = 1; calHome(); drawForm(); drawStep(1); return; }
   if (n === null) return toast('날짜를 골라 주세요', true);
   if (DEDUCT.includes(F.t) && !n) return toast('주말·공휴일은 신청할 수 없어요', true);
   if (FS === 1) { FS = 2; drawStep(1); return; }

@@ -356,6 +356,14 @@
   @keyframes nshine { from { background-position: 120% 0; } to { background-position: -120% 0; } }
   @keyframes npulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,200,40,.55); transform: scale(1); } 50% { box-shadow: 0 0 0 4px rgba(255,200,40,0); transform: scale(1.08); } }
   .ktab .tic { position: relative; display: inline-flex; } .tdot { position: absolute; top: -1px; right: -3px; width: 8px; height: 8px; border-radius: 50%; background: #ffc107; border: 1.5px solid #fff; animation: npulse 1.6s ease-in-out infinite; }
+  #v-adm { min-height: 100%; background: #f4f6fa; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .alist { background: #fff; border-radius: 18px; padding: 6px 14px 8px; box-shadow: 0 1px 2px rgba(19,41,74,.05), 0 8px 18px -10px rgba(19,41,74,.25); }
+  .arow { display: grid; grid-template-columns: minmax(0,1.35fr) repeat(3, minmax(0,1fr)) 14px; align-items: center; text-align: center; padding: 11px 0 10px; border-top: 1px solid #f0f2f6; width: 100%; font-size: 14px; background: none; }
+  .arow.h { border: 0; font-size: 11.5px; font-weight: 700; color: #8b93a1; padding: 10px 0 8px; } .arow.h .n { color: inherit; font-weight: 700; } button.arow:active { background: #f7f9fc; }
+  .arow .n { font-weight: 800; color: #13294a; text-align: left; padding-left: 4px; } .arow .g { color: #6b7280; font-weight: 600; } .arow .u { color: #4a6fb5; font-weight: 700; }
+  .arow .l { font-weight: 800; color: #1f7a5c; } .arow .l.low { color: #c9772b; } .arow .l.neg { color: #d14343; } .arow em { font-style: normal; color: #c3cad6; font-size: 16px; }
+  .abar { grid-column: 1/-1; height: 4px; border-radius: 4px; background: #eef1f6; margin: 8px 4px 0; overflow: hidden; } .abar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #2fbf8f, #1f9fb5); }
+  .a3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; } .a3 div { background: #f4f6fa; border-radius: 12px; text-align: center; padding: 9px 4px; font-size: 11.5px; color: #6b7280; font-weight: 600; } .a3 b { display: block; font-size: 17px; color: #13294a; margin-top: 2px; } .a3 .l b { color: #1f7a5c; }
   #v-ntc { min-height: 100%; background: #f4f6fa; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   .nsec { font-size: 12.5px; font-weight: 800; color: #8b93a1; margin: 16px 6px 8px; } .nsec:first-child { margin-top: 0; }
   .ncard { background: #fff; border-radius: 18px; padding: 2px 14px; box-shadow: 0 1px 2px rgba(19,41,74,.04), 0 8px 20px -12px rgba(19,41,74,.18); animation: fadeUp .4s both; }
@@ -438,6 +446,10 @@
     <div class="kmon"><button data-km="-1" aria-label="지난달">‹</button><b id="k-ym"></b><button data-km="1" aria-label="다음 달">›</button></div></div>
   <div class="kbody" id="k-body"></div>
 </div>
+<div id="v-adm" class="hidden">
+  <div class="mhero nhero"><b>연차 현황</b><small id="a-sub"></small></div>
+  <div class="mbody" id="a-body"></div>
+</div>
 <div id="v-ntc" class="hidden">
   <div class="mhero nhero"><b>공지</b><small>회사 일정 · 휴무 · 단축근무 안내</small></div>
   <div class="mbody" id="n-body"></div>
@@ -450,7 +462,7 @@
 <div class="nask hidden" id="n-ask"><div><span class="ic">🔔</span><b>승인되면 알려 드릴까요?</b><p>휴가가 승인되거나 반려되면<br>휴대폰 알림으로 바로 알려 드려요</p>
   <div class="bt2"><button id="n-no">나중에</button><button class="y" id="n-yes">알림 받기</button></div></div></div>
 <div class="kdim" id="k-dim"></div><div class="ksheet" id="k-sheet"></div>
-<nav class="ktab hidden" id="k-tab"><button data-tab="v-home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>내 휴가</button><button data-tab="v-cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>휴가 달력</button><button data-tab="v-ntc"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l9 5V5L6 10H3z"/><path d="M18.5 8.5a5 5 0 0 1 0 7"/></svg><i class="tdot hidden" id="t-dot"></i></span>공지</button><button data-tab="v-me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>내 정보</button></nav>
+<nav class="ktab hidden" id="k-tab"><button data-tab="v-home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>내 휴가</button><button data-tab="v-cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>휴가 달력</button><button data-tab="v-adm" class="hidden" id="k-adm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.8-3.6 3.2-5.4 6.5-5.4s5.7 1.8 6.5 5.4"/><path d="M16 5.2a3.3 3.3 0 0 1 0 6M18 15.2c1.9.7 3 2.3 3.5 4.8"/></svg>연차 현황</button><button data-tab="v-ntc"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l9 5V5L6 10H3z"/><path d="M18.5 8.5a5 5 0 0 1 0 7"/></svg><i class="tdot hidden" id="t-dot"></i></span>공지</button><button data-tab="v-me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>내 정보</button></nav>
 
 <div id="v-form" class="hidden">
   <div class="fhero"><div class="fbar"><button class="fback" id="f-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>이전</button><span class="fstep" id="f-step">1 / 3</span><div class="fleft">잔여일수<b id="f-left">-</b></div></div>
@@ -497,7 +509,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});   // 열 때마다 새 알림 설정 받기
-const APP_VER = '2026-12-10c';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-10d';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -521,8 +533,8 @@ async function post(path, body) {
   return j;
 }
 function show(id) { if (id === 'v-home' && $('#v-home').classList.contains('hidden')) $('#h-acc').classList.remove('open');   // 내 휴가로 돌아올 때마다 사용내역은 접힌 채로
-  ['v-pin', 'v-home', 'v-form', 'v-cal', 'v-ntc', 'v-me'].forEach(v => $('#' + v).classList.toggle('hidden', v !== id)); window.scrollTo(0, 0);
-  const tab = ['v-home', 'v-cal', 'v-ntc', 'v-me'].includes(id); $('#k-tab').classList.toggle('hidden', !tab); document.body.classList.toggle('tabbed', tab);
+  ['v-pin', 'v-home', 'v-form', 'v-cal', 'v-adm', 'v-ntc', 'v-me'].forEach(v => $('#' + v).classList.toggle('hidden', v !== id)); window.scrollTo(0, 0);
+  const tab = ['v-home', 'v-cal', 'v-adm', 'v-ntc', 'v-me'].includes(id); $('#k-tab').classList.toggle('hidden', !tab); document.body.classList.toggle('tabbed', tab);
   $('#k-tab').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === id)); document.body.classList.remove('ksh'); }
 // 아래에서 올라오는 창 (뒤로 가기 ◁ 로 닫힘)
 function openSheet(html) { $('#k-sheet').innerHTML = '<div class="grab"></div>' + html; $('#k-sheet').scrollTop = 0; if (!document.body.classList.contains('ksh')) history.pushState({ s: 1 }, ''); document.body.classList.add('ksh'); }
@@ -659,8 +671,24 @@ async function loadMe(j) {
   if (first) setTimeout(pushInit, 1200);
 }
 function pendingDays() { return (ME.신청 || []).filter(r => r.상태 === '대기').reduce((a, r) => a + (+r.일수 || 0), 0); }
+// ---------- 연차 현황 (관리자만: 구글이 관리자에게만 자료를 보냄) ----------
+const aDay = v => v == null ? '-' : `${Math.round((+v || 0) * 100) / 100}일`;
+const aRest = s => s.남음 == null ? '' : s.남음 < 0 ? 'neg' : s.남음 <= 1 ? 'low' : '';
+function drawAdm() {
+  const L = ME.현황 || [];
+  $('#a-sub').textContent = `${ME.연도 || new Date().getFullYear()}년 · 재직 ${L.length}명`;
+  $('#a-body').innerHTML = `<div class="alist"><div class="arow h"><span class="n">성명</span><span>부여일수</span><span>사용일수</span><span>잔여일수</span><span></span></div>${L.map((s, i) =>
+    `<button class="arow" data-am="${i}"><span class="n">${esc(s.이름)}</span><span class="g">${aDay(s.부여)}</span><span class="u">${aDay(s.사용)}</span><span class="l ${aRest(s)}">${aDay(s.남음)}</span><em>›</em><span class="abar"><i style="width:${s.부여 ? Math.max(0, Math.min(100, s.사용 / s.부여 * 100)) : 0}%"></i></span></button>`).join('')}</div>`;
+}
+$('#a-body').addEventListener('click', e => {
+  const b = e.target.closest('[data-am]'), s = b && (ME.현황 || [])[+b.dataset.am]; if (!s) return;
+  const L = (s.내역 || []).slice().sort((a, c) => (c.일자 || '').localeCompare(a.일자 || ''));
+  openSheet(`<div class="sh"><b>${esc(s.이름)}</b><span>${ME.연도 || ''}년</span></div><div class="a3"><div>부여일수<b>${aDay(s.부여)}</b></div><div>사용일수<b>${aDay(s.사용)}</b></div><div class="l">잔여일수<b>${aDay(s.남음)}</b></div></div>`
+    + (L.length ? `<table class="tbl"><tr><th>일자</th><th>구분</th><th>일수</th></tr>${L.map(x => `<tr><td>${x.일자 ? md(x.일자) : '-'}</td><td>${badge(x.구분)}</td><td>${+x.일수 ? dh(x.일수) : '-'}</td></tr>`).join('')}</table>` : '<div class="empty">올해 사용한 휴가가 없어요</div>'));
+});
 function drawHome() {
   const p = ME.나 || {};
+  $('#k-adm').classList.toggle('hidden', !ME.현황);
   const y = ME.연도 || new Date().getFullYear();
   $('#h-name').innerHTML = `${esc(p.이름 || '')}<span>님</span>`;
   const g = p.부여, u = p.사용 || 0, l = p.남음;
@@ -1146,7 +1174,7 @@ $('#k-tab').addEventListener('click', e => {
   const b = e.target.closest('[data-tab]'); if (!b || b.classList.contains('on')) return;
   const t = b.dataset.tab, fromHome = !$('#v-home').classList.contains('hidden');
   if (t === 'v-home') { history.back(); return; }                 // 내 휴가로: 뒤로 가기와 같음
-  if (t === 'v-cal') { KM = null; drawCalView(0); } else if (t === 'v-ntc') drawNtc(); else drawMe();
+  if (t === 'v-cal') { KM = null; drawCalView(0); } else if (t === 'v-adm') drawAdm(); else if (t === 'v-ntc') drawNtc(); else drawMe();
   show(t); if (fromHome) history.pushState({ c: 1 }, '');           // 달력 ↔ 내 정보는 같은 자리에서 바꿈
 });
 $('#v-cal').addEventListener('click', e => {
@@ -1156,7 +1184,7 @@ $('#v-cal').addEventListener('click', e => {
 });
 $('#k-dim').onclick = closeSheet;
 window.addEventListener('popstate', () => {
-  if (!$('#v-cal').classList.contains('hidden') || !$('#v-ntc').classList.contains('hidden') || !$('#v-me').classList.contains('hidden')) { show('v-home'); drawNote(); }
+  if (!$('#v-cal').classList.contains('hidden') || !$('#v-adm').classList.contains('hidden') || !$('#v-ntc').classList.contains('hidden') || !$('#v-me').classList.contains('hidden')) { show('v-home'); drawNote(); }
 });
 (() => {   // 달력에서 손으로 밀면 지난달·다음 달
   let x0 = null, y0 = 0; const el = $('#k-body');

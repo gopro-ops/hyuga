@@ -306,7 +306,7 @@
   .kdc .dd b { font-size: 15px; line-height: 15px; height: 15px; color: #13294a; } .kdc .dd small { font-size: 9.5px; line-height: 15px; height: 15px; color: #8b93a1; font-weight: 700; }
   .kdc.tdy .dd { background: linear-gradient(135deg, #2fbf8f, #1f9fb5); } .kdc.tdy .dd b, .kdc.tdy .dd small { color: #fff; }
   .kdc .rows { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-  .krw { display: grid; grid-template-columns: 1fr 1fr; align-items: center; text-align: center; padding: 2px 0; font-size: 14px; font-weight: 700; min-height: 32px; } .krw + .krw { border-top: 1px solid #f0f2f6; }
+  .krw { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; text-align: center; padding: 2px 0; font-size: 14px; font-weight: 700; min-height: 32px; } .krw + .krw { border-top: 1px solid #f0f2f6; }
   .kempty { text-align: center; color: #9aa3b2; font-size: 13.5px; padding: 40px 0; }
   .kdim { position: fixed; inset: 0; z-index: 30; background: rgba(10,20,40,.4); opacity: 0; pointer-events: none; transition: opacity .3s; }
   .ksheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; max-width: 520px; margin: 0 auto; background: #fff; border-radius: 24px 24px 0 0; padding: 8px 18px calc(24px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform .38s cubic-bezier(.2,.9,.3,1); box-shadow: 0 -10px 30px rgba(0,0,0,.2); max-height: 70vh; overflow-y: auto; }
@@ -511,7 +511,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});   // 열 때마다 새 알림 설정 받기
-const APP_VER = '2026-12-10j';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-10k';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -1136,10 +1136,10 @@ function holidayName(v) {   // 달력에 작게 보일 공휴일 이름
   return '대체공휴일';
 }
 let KM = null, KV = 'c', KSEL = '';
-function kDays() {   // ME.달력 [이름, 구분, 일자, 일수] → { 'YYYY-MM-DD': [[이름, 구분, 표시], ...] }  (여러 날 연차는 평일마다 펼침)
+function kDays() {   // ME.달력 [이름, 구분, 일자, 일수, 시간] → { 'YYYY-MM-DD': [[이름, 구분, 표시], ...] }  (여러 날 연차는 평일마다 펼침)
   const map = {};
-  (ME?.달력 || []).forEach(([n, t, d, k]) => {
-    const lab = t === '시간차감' ? `시간차감 ${hl(Math.round(k * 16) / 2)}` : t;
+  (ME?.달력 || []).forEach(([n, t, d, k, h]) => {
+    const lab = t === '시간차감' ? `시간차감 ${h ? h.replace('~', ' ~ ') : hl(Math.round(k * 16) / 2)}` : t;
     let left = t === '연차' && k > 1 ? Math.round(k) : 1;
     const x = new Date(d + 'T00:00');
     for (let guard = 0; left > 0 && guard < 60; guard++) {

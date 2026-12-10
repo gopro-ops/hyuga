@@ -510,12 +510,12 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});   // 열 때마다 새 알림 설정 받기
-const APP_VER = '2026-12-10h';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-10i';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
     const m = t.match(/const APP_VER = '([^']+)'/);
-    if (m && m[1] !== APP_VER && SS.getItem('huga_rv') !== m[1] && $('#v-form').classList.contains('hidden')) { SS.setItem('huga_rv', m[1]); location.reload(); }
+    if (m && m[1] !== APP_VER && SS.getItem('huga_rv') !== m[1] && !PIN && !BUSY && !document.body.classList.contains('ksh') && (VIS('v-pin') || VIS('v-home'))) { SS.setItem('huga_rv', m[1]); location.reload(); }
   }).catch(() => {});
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVer(); });
@@ -547,6 +547,7 @@ function logout() { TOKEN = ''; ME = null; SS.removeItem('huga_token'); SS.remov
 // ---------- PIN ----------
 async function startPin() {
   show('v-pin'); $('#p-done').classList.add('hidden'); setMode('login');
+  fetch(API, { method: 'POST', body: '{"act":"warm"}' }).catch(() => {});   // 이름·PIN 을 쓰는 동안 구글을 미리 깨워 둠
   OUT = true;
   $('#p-nm').value = localStorage.getItem('huga_nm') || '';
 }
@@ -657,13 +658,23 @@ $('#p-keys').addEventListener('click', async e => {
 });
 
 // ---------- 내 휴가 ----------
+const VIS = id => !$('#' + id).classList.contains('hidden');
 async function loadMe(j) {
+  const bg = !j && !!ME, tok = TOKEN;   // bg = 화면은 이미 떠 있고 뒤에서 새로 받는 중
   try { j = j || await post('api/me', { 표: TOKEN }); } catch (e) { if (TOKEN) toast(e.message, true); return; }
-  const first = $('#v-home').classList.contains('hidden');
-  const key = JSON.stringify(j);
+  if (bg && (tok !== TOKEN || !ME)) return;   // 그사이 로그아웃함
+  const first = !VIS('v-home');
+  const { 표: _t, id: _i, 고친시각: _g, ...cmp } = j, key = JSON.stringify(cmp);
+  if (bg && first) {   // 받는 동안 다른 탭·신청 화면으로 옮겨 갔으면 그 화면 그대로 두고 내용만 바꿈 (내 휴가로 튕기지 않게)
+    if (key === SS.getItem('huga_me')) return;
+    try { SS.setItem('huga_me', key); } catch (e) { }
+    ME = j; drawHome(); $('#h-fg').style.strokeDashoffset = $('#h-fg').dataset.off;
+    if (VIS('v-cal')) drawCalView(0); else if (VIS('v-ntc')) drawNtc(); else if (VIS('v-adm') && ME.현황) drawAdm(); else if (VIS('v-adm')) show('v-home');
+    return;
+  }
   if (!first && key === SS.getItem('huga_me')) return;   // 바뀐 게 없으면 다시 그리지 않음 (깜빡임 없음)
   try { SS.setItem('huga_me', key); } catch (e) { }
-  ME = j; drawHome(); show('v-home');
+  ME = j; drawHome(); if (first || !bg) show('v-home');
   if (first) {            // 부드럽게 겹치기: 내 휴가가 살짝 다가오며 나타남 + 게이지 차오름
     const h = $('#v-home'); h.classList.remove('enter'); void h.offsetWidth; h.classList.add('enter');
   }

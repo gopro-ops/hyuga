@@ -358,10 +358,11 @@
   .ktab .tic { position: relative; display: inline-flex; } .tdot { position: absolute; top: -1px; right: -3px; width: 8px; height: 8px; border-radius: 50%; background: #ffc107; border: 1.5px solid #fff; animation: npulse 1.6s ease-in-out infinite; }
   #v-adm { min-height: 100%; background: #f4f6fa; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   .alist { background: #fff; border-radius: 18px; padding: 6px 14px 8px; box-shadow: 0 1px 2px rgba(19,41,74,.05), 0 8px 18px -10px rgba(19,41,74,.25); }
-  .arow { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.95fr) minmax(0,1.75fr) minmax(0,1.75fr) 10px; align-items: center; text-align: center; padding: 11px 0 10px; border-top: 1px solid #f0f2f6; width: 100%; font-size: 14px; background: none; }
+  .arow { display: grid; position: relative; grid-template-columns: minmax(0,.9fr) minmax(0,.85fr) minmax(0,1.12fr) minmax(0,1.12fr); align-items: center; text-align: center; padding: 11px 0 10px; border-top: 1px solid #f0f2f6; width: 100%; font-size: 14px; background: none; }
   .arow.h { border: 0; font-size: 11.5px; font-weight: 700; color: #8b93a1; padding: 10px 0 8px; } .arow.h .n { color: inherit; font-weight: 700; } button.arow:active { background: #f7f9fc; }
-  .arow .n { font-weight: 800; color: #13294a; text-align: left; padding-left: 4px; } .arow .g { color: #6b7280; font-weight: 600; } .arow .u { color: #4a6fb5; font-weight: 700; }
-  .arow .l { font-weight: 800; color: #1f7a5c; } .arow .l.low { color: #c9772b; } .arow .l.neg { color: #d14343; } .arow .l.zero { color: #9aa3b2; font-weight: 600; } .arow .g, .arow .u, .arow .l { font-size: 12.5px; white-space: nowrap; letter-spacing: -.3px; } button.arow .n { white-space: nowrap; font-size: 13.5px; } .arow em { font-style: normal; color: #c3cad6; font-size: 16px; }
+  .arow .n { font-weight: 800; color: #13294a; } .arow .g { color: #6b7280; font-weight: 600; } .arow .u { color: #4a6fb5; font-weight: 700; }
+  .arow .l { font-weight: 800; color: #1f7a5c; } .arow .l.low { color: #c9772b; } .arow .l.neg { color: #d14343; } .arow .l.zero { color: #9aa3b2; font-weight: 600; } .arow .g, .arow .u, .arow .l { font-size: 13px; white-space: nowrap; letter-spacing: -.3px; } button.arow .n { white-space: nowrap; font-size: 13.5px; } .arow em { position: absolute; right: -9px; top: 10px; font-style: normal; color: #c3cad6; font-size: 16px; }
+  button.arow .xl { font-size: 12px; letter-spacing: -.45px; }
   .abar { grid-column: 1/-1; height: 4px; border-radius: 4px; background: #eef1f6; margin: 8px 4px 0; overflow: hidden; } .abar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #2fbf8f, #1f9fb5); }
   .tbl.t3 { table-layout: fixed; } .tbl.t3 th, .tbl.t3 td { width: 33.33%; text-align: center; }
   .a3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; } .a3 div { background: #f4f6fa; border-radius: 12px; text-align: center; padding: 10px 2px; font-size: 11.5px; color: #6b7280; font-weight: 600; } .a3 b { display: block; font-size: 17px; color: #13294a; margin-top: 2px; } .a3 b { white-space: nowrap; font-size: 17px; line-height: 22px; letter-spacing: -.2px; margin-top: 3px; } .a3 b.s1 { font-size: 15px; } .a3 b.s2 { font-size: 12.5px; letter-spacing: -.3px; } .a3 .l b { color: #1f7a5c; } .a3 .l.low b { color: #c9772b; } .a3 .l.neg b { color: #d14343; } .a3 .l.zero b { color: #9aa3b2; }
@@ -510,7 +511,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});   // 열 때마다 새 알림 설정 받기
-const APP_VER = '2026-12-10i';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-10j';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -693,8 +694,8 @@ const aRest = s => !Math.round((s.남음 || 0) * 480) ? 'zero' : s.남음 < 0 ? 
 function drawAdm() {
   const L = ME.현황 || [];
   $('#a-sub').textContent = `${ME.연도 || new Date().getFullYear()}년 · 재직 ${L.length}명`;
-  $('#a-body').innerHTML = `<div class="alist"><div class="arow h"><span class="n">성명</span><span>부여일수</span><span>사용일수</span><span>잔여일수</span><span></span></div>${L.map((s, i) =>
-    `<button class="arow" data-am="${i}"><span class="n">${esc(s.이름)}</span><span class="g">${aDay(s.부여)}</span><span class="u">${aDay(s.사용)}</span><span class="l ${aRest(s)}">${aDay(s.남음)}</span><em>›</em><span class="abar"><i style="width:${s.부여 ? Math.max(0, Math.min(100, s.사용 / s.부여 * 100)) : 0}%"></i></span></button>`).join('')}</div>`;
+  $('#a-body').innerHTML = `<div class="alist"><div class="arow h"><span class="n">성명</span><span>부여일수</span><span>사용일수</span><span>잔여일수</span></div>${L.map((s, i) =>
+    `<button class="arow" data-am="${i}"><span class="n">${esc(s.이름)}</span><span class="g">${aDay(s.부여)}</span><span class="u${aDay(s.사용).length > 8 ? ' xl' : ''}">${aDay(s.사용)}</span><span class="l ${aRest(s)}${aDay(s.남음).length > 8 ? ' xl' : ''}">${aDay(s.남음)}</span><em>›</em><span class="abar"><i style="width:${s.부여 ? Math.max(0, Math.min(100, s.사용 / s.부여 * 100)) : 0}%"></i></span></button>`).join('')}</div>`;
 }
 $('#a-body').addEventListener('click', e => {
   const b = e.target.closest('[data-am]'), s = b && (ME.현황 || [])[+b.dataset.am]; if (!s) return;

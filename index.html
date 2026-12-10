@@ -228,14 +228,20 @@
   .fcal-g .hol:after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #d05a5a; }
   .fcal-g button.off { opacity: .32; cursor: default; } .fcal-g button.off:active span { transform: none; }
   .fcal-tip { font-size: 12px; color: #4a6fb5; font-weight: 600; text-align: center; margin: 6px 0 2px; }
-  .fhrs { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 8px; box-shadow: 0 1px 2px rgba(19,41,74,.05), 0 6px 14px -8px rgba(19,41,74,.18); }
-  .fhrs button { width: 50px; height: 50px; border-radius: 13px; background: #f0e8fb; color: #8058b5; font-size: 26px; font-weight: 700; line-height: 1; transition: transform .1s; }
-  .fhrs button:active { transform: scale(.9); } .fhrs button:disabled { opacity: .3; }
-  .fhrs div { flex: 1; text-align: center; } .fhrs b { display: block; font-size: 20px; color: #13294a; } .fhrs small { font-size: 11.5px; color: #8b93a1; }
   .fdates .dt small { display: block; font-size: 11px; color: #8b93a1; font-weight: 700; } .fdates .dt b { display: flex; align-items: center; justify-content: center; gap: 3px; font-size: 16.5px; line-height: 1.2; margin-top: 3px; color: #13294a; }
   .fdates .dt b span { font-size: 12px; line-height: 1; color: #6b7280; font-weight: 600; }
   .fdates .arrow { text-align: center; color: #b0b8c6; }
   #v-form select.inp.x { border: 0; border-radius: 14px; height: 50px; padding: 0 14px; margin: 0; font-weight: 700; color: #8058b5; background: #f0e8fb; box-shadow: inset 0 0 0 2px #8058b5; }
+  .tcard { background: #fff; border-radius: 16px; padding: 11px 12px 12px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(19,41,74,.05), 0 6px 14px -8px rgba(19,41,74,.18); }
+  .thead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; } .thead small { font-size: 12px; color: #8b93a1; font-weight: 600; }
+  .tgrid { display: grid; gap: 6px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tgrid button { height: 42px; padding: 0; min-width: 0; border-radius: 12px; background: #f4f6fa; font-size: 13.5px; font-weight: 600; color: #1f2937; transition: background .15s, transform .1s; }
+  .tgrid button:active { transform: scale(.93); }
+  .tgrid button.in { background: #dcf3ec; color: #1f6e4a; } .tgrid button.dm { opacity: .35; }
+  .tgrid button.ed { background: linear-gradient(135deg, #2fbf8f, #1f9fb5); color: #fff; font-weight: 700; box-shadow: 0 4px 10px -3px rgba(31,159,181,.6); }
+  .ttip { font-size: 12px; color: #4a6fb5; font-weight: 600; text-align: center; margin: 10px 0 0; }
+  .fsum .tv { display: flex; flex-direction: column; gap: 2px; } .fsum .tv em { font-style: normal; font-size: 12px; color: #1f6e4a; }
+  .tbl .tmr { display: block; font-size: 11.5px; font-weight: 600; color: #8058b5; margin-top: 1px; }
   .fsum { display: flex; align-items: center; gap: 8px; margin-top: 12px; background: linear-gradient(135deg, #e7f8f1, #e6f3fb); border-radius: 12px; padding: 12px; font-size: 13px; color: #1f6e4a; animation: fadeUp .4s .1s both; }
   .fsum b { font-size: 16.5px; color: #13294a; }
   .fsum .pill { margin-left: auto; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 99px; font-size: 12px; font-weight: 700; background: #fff; color: #2f8a63; white-space: nowrap; }
@@ -457,13 +463,12 @@
       <div class="fcal"><div class="fcal-h"><button data-mv="-1" aria-label="이전 달">‹</button><b id="f-cym"></b><button data-mv="1" aria-label="다음 달">›</button></div>
         <div class="fcal-w"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i></div><div class="fcal-g" id="f-cal"></div>
         <p class="fcal-tip" id="f-ctip"></p></div>
-      <div id="f-hwrap" class="hidden"><p class="fl">시간 <span style="font-weight:600;color:#9aa3b2">· 30분 단위</span></p><input type="hidden" id="f-h" value="0.5">
-        <div class="fhrs"><button data-hs="-0.5" aria-label="30분 줄이기">−</button><div><b id="f-hv"></b><small id="f-hd"></small></div><button data-hs="0.5" aria-label="30분 늘리기">+</button></div></div>
+      <div id="f-hwrap" class="hidden"><p class="fl">시간</p><input type="hidden" id="f-h" value="0"><div id="f-tt"></div></div>
       <div class="fsum" id="f-hint"></div>
       <div id="f-pwrap"><p class="fl">증빙 (통지서·청첩장 등)</p>
         <label class="ffile" id="f-pbox"><span>📎</span><b id="f-pname">사진 첨부하기</b><input type="file" id="f-file" accept="image/*,.pdf" hidden></label></div></div>
     <div class="fpane hidden" id="f-p2"><p class="fl">신청 내용</p><div class="fcard" id="f-sum"></div>
-      <p class="fl">메모</p><textarea class="inp" id="f-memo" maxlength="200" placeholder="예: 가족 행사"></textarea></div>
+      <p class="fl">메모</p><textarea class="inp" id="f-memo" maxlength="180" placeholder="예: 가족 행사"></textarea></div>
   </div>
   <div class="fbottom"><div class="fdots" id="f-dots"><i class="on"></i><i></i><i></i></div><button class="fgo" id="f-go">다음</button></div>
   <div class="fdone" id="f-done"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>신청했어요</b><small>관리자가 확인한 뒤 승인돼요</small></div>
@@ -492,7 +497,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});   // 열 때마다 새 알림 설정 받기
-const APP_VER = '2026-12-10b';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-10c';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -680,7 +685,7 @@ function drawHome() {
   $('#h-req').innerHTML = rq.length ? `<table class="tbl"><colgroup><col style="width:33%"><col style="width:31%"><col style="width:26%"><col style="width:10%"></colgroup><tr><th>일자</th><th>구분</th><th>상태</th><th></th></tr>${rq.map(r => {
     const label = r.구분 === '시간차감' ? `${r.시간}시간` : r.구분;
     const date = r.끝 && r.끝 !== r.시작 ? `${sd(r.시작)} ~ ${sd(r.끝)}` : md(r.시작);
-    return `<tr${r.상태 === '반려' ? ` class="rjrow" data-rjv="${esc(r.id)}"` : ''}><td>${date}</td><td>${badge(r.구분, label)}</td><td><span class="st ${esc((STL[r.상태] || [])[1] || r.상태)}" style="margin:0">${esc((STL[r.상태] || [])[0] || r.상태)}</span></td><td>${r.상태 === '대기' ? `<button class="cxx" data-cx="${esc(r.id)}" aria-label="신청 취소">✕</button>` : canCx(r) ? `<button class="cxx" data-cxr="${esc(r.id)}" aria-label="취소 요청">✕</button>` : ''}</td></tr>`;
+    return `<tr${r.상태 === '반려' ? ` class="rjrow" data-rjv="${esc(r.id)}"` : ''}><td>${date}${tmOf(r) ? `<span class="tmr">${tmOf(r)}</span>` : ''}</td><td>${badge(r.구분, label)}</td><td><span class="st ${esc((STL[r.상태] || [])[1] || r.상태)}" style="margin:0">${esc((STL[r.상태] || [])[0] || r.상태)}</span></td><td>${r.상태 === '대기' ? `<button class="cxx" data-cx="${esc(r.id)}" aria-label="신청 취소">✕</button>` : canCx(r) ? `<button class="cxx" data-cxr="${esc(r.id)}" aria-label="취소 요청">✕</button>` : ''}</td></tr>`;
   }).join('')}</table><div class="rule">신청한 내역은 1개월 뒤 자동으로 사라져요</div>` : '<div class="empty">최근 신청한 휴가가 없어요</div>';
   // 사용내역 (접힘·펼침) + 합계 뱃지
   const used = (p.내역 || []).slice().sort((a, b) => (b.일자 || '').localeCompare(a.일자 || ''));
@@ -742,7 +747,7 @@ function rjSheet(r) {   // 반려 사유 창 (알림을 누르고 들어와도, 
   if (!r) return;
   const label = r.구분 === '시간차감' ? `${r.시간}시간` : r.구분;
   const date = r.끝 && r.끝 !== r.시작 ? `${md(r.시작)} ~ ${md(r.끝)}` : md(r.시작);
-  openSheet(`<div class="rjs"><div class="ic">↩️</div><h4>신청이 반려됐어요</h4><div class="wh">${date} ${badge(r.구분, label)}</div>
+  openSheet(`<div class="rjs"><div class="ic">↩️</div><h4>신청이 반려됐어요</h4><div class="wh">${date}${tmOf(r) ? ` ${tmOf(r)}` : ''} ${badge(r.구분, label)}</div>
     <div class="why"><small>반려 사유</small><p>${r.반려사유 ? esc(r.반려사유) : '사유를 적지 않았어요. 궁금하면 관리자에게 물어봐 주세요.'}</p></div>
     <div class="bt2"><button id="rj-x">닫기</button><button class="y" id="rj-go">다른 날로 신청</button></div></div>`);
   rjMark(r.id);
@@ -753,7 +758,7 @@ function cxSheet(r) {   // 승인된 휴가 취소 요청
   if (!r) return;
   const n = +(r.승인일수 ?? r.일수) || 0, label = r.구분 === '시간차감' ? `${r.시간}시간` : r.구분;
   const date = r.끝 && r.끝 !== r.시작 ? `${md(r.시작)} ~ ${md(r.끝)}` : md(r.시작);
-  openSheet(`<div class="rjs"><div class="ic" style="background:#fff1dc">🗓️</div><h4>승인된 휴가를 취소할까요?</h4><div class="wh">${date} ${badge(r.구분, label)}</div>
+  openSheet(`<div class="rjs"><div class="ic" style="background:#fff1dc">🗓️</div><h4>승인된 휴가를 취소할까요?</h4><div class="wh">${date}${tmOf(r) ? ` ${tmOf(r)}` : ''} ${badge(r.구분, label)}</div>
     <div class="cxin"><small>취소 사유 (선택)</small><input id="cx-why" maxlength="100" placeholder="예: 일정이 바뀌었어요"></div>
     <div class="cxsay">관리자가 확인하면 사용내역에서 빠지고${n ? `<br>잔여일수가 <b>${fd(n)}</b> 돌아와요` : '요'}</div>
     <div class="bt2"><button id="cx-x">닫기</button><button class="y cxgo" id="cx-go">취소 요청</button></div></div>`);
@@ -767,7 +772,7 @@ function cxSheet(r) {   // 승인된 휴가 취소 요청
 function cxNoSheet(r) {   // 취소 요청이 거절됐을 때
   const label = r.구분 === '시간차감' ? `${r.시간}시간` : r.구분;
   const date = r.끝 && r.끝 !== r.시작 ? `${md(r.시작)} ~ ${md(r.끝)}` : md(r.시작);
-  openSheet(`<div class="rjs"><div class="ic">↩️</div><h4>취소 요청이 거절됐어요</h4><div class="wh">${date} ${badge(r.구분, label)}</div>
+  openSheet(`<div class="rjs"><div class="ic">↩️</div><h4>취소 요청이 거절됐어요</h4><div class="wh">${date}${tmOf(r) ? ` ${tmOf(r)}` : ''} ${badge(r.구분, label)}</div>
     <div class="why"><small>거절 사유</small><p>${r.취소거절사유 && r.취소거절사유 !== '(사유 없음)' ? esc(r.취소거절사유) : '사유를 적지 않았어요. 궁금하면 관리자에게 물어봐 주세요.'}</p></div>
     <div class="bt2"><button id="cn-x">확인</button></div></div>`);
   rjMark(r.id + 'c');
@@ -870,6 +875,7 @@ function calcDays() {
   if (!s) return null;
   if (F.t === '연차') return e < s ? null : workDays(s, e);
   if (F.t === '오전반차' || F.t === '오후반차') return workDays(s, s) ? 0.5 : 0;
+  if (F.t === '시간차감') { $('#f-h').value = tDone() ? tUsed(F.ts, F.te) / 2 : 0; }
   if (F.t === '시간차감') return workDays(s, s) ? +$('#f-h').value / 8 : 0;
   return 0;
 }
@@ -906,11 +912,32 @@ function drawCal() {
   $('#f-ctip').classList.toggle('hidden', ONE()); $('#f-ctip').textContent = PK === 's' ? '시작일을 눌러 주세요' : '종료일을 눌러 주세요';
   $('#f-dates').querySelectorAll('.dt').forEach(x => x.classList.toggle('pk', !ONE() && x.dataset.pk === PK));
 }
+// 시간차감 시간표: 출근 9:30 ~ 퇴근 18:30, 점심 12:30 ~ 13:30 은 빼고 셈. 칸 번호 0 = 9:30, 30분씩 (6 = 12:30, 8 = 13:30, 18 = 18:30)
+const tm = i => { const m = 570 + i * 30; return `${Math.floor(m / 60)}:${p2(m % 60)}`; };
+const tUsed = (s, e) => e - s - Math.max(0, Math.min(e, 8) - Math.max(s, 6));   // 쓰는 칸 수 (한 칸 30분)
+const tDone = () => F.ts != null && F.te != null;
+const tTxt = (g = ' ~ ') => `${tm(F.ts)}${g}${tm(F.te)}`;
+const tmOf = r => { const m = /^\[(\d{1,2}:\d{2})~(\d{1,2}:\d{2})\]/.exec(r.메모 || ''); return r.구분 === '시간차감' && m ? `${m[1]} ~ ${m[2]}` : ''; };   // 시간은 메모 맨 앞 [16:00~18:30] 로 저장
 function drawHrs() {
-  const h = +$('#f-h').value;
-  $('#f-hv').textContent = hl(h); $('#f-hd').textContent = '8시간 = 연차 1일';
-  const [mn, pl] = $('#f-hwrap').querySelectorAll('.fhrs button'); mn.disabled = h <= 0.5; pl.disabled = h >= 7.5;
+  const cell = i => { const c = i === F.ts || i === F.te ? 'ed' : tDone() && i > F.ts && i < F.te ? 'in' : F.ts != null && F.te == null && i < F.ts ? 'dm' : ''; return `<button data-ti="${i}" class="${c}">${tm(i)}</button>`; };
+  const card = (t, k, r, L, x) => `<div class="tcard"><div class="thead">${badge(k, t)}<small>${r}</small></div><div class="tgrid">${L.map(cell).join('')}</div>${x}</div>`;
+  $('#f-tt').innerHTML = card('오전', '오전반차', '9:30 ~ 12:30', [0, 1, 2, 3, 4, 5, 6], '')
+    + card('오후', '오후반차', '13:30 ~ 18:30', [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], `<p class="ttip">${F.ts != null && F.te == null ? '종료시간을 눌러 주세요' : '시작시간과 종료시간을 눌러 주세요'}</p>`);
 }
+$('#f-tt').addEventListener('click', e => {
+  const b = e.target.closest('[data-ti]'); if (!b) return;
+  let i = +b.dataset.ti;
+  if (F.ts != null && F.te == null && i > F.ts) {   // 종료시간
+    if (i === 8) i = 6;   // 13:30 까지 = 점심 전까지
+    const u = tUsed(F.ts, i);
+    if (u <= 0) return toast('점심시간이에요. 종료시간을 다시 눌러 주세요', true);
+    if (u >= 16) return toast('하루 전체는 연차로 신청해 주세요', true);
+    F.te = i;
+  } else if (F.ts === i && F.te == null) F.ts = null;   // 시작시간을 다시 누르면 취소
+  else if (i === 6 || i === 18) return toast(`${tm(i)}은 종료시간으로만 고를 수 있어요`, true);
+  else { F.ts = i; F.te = null; }
+  drawForm();
+});
 $('#f-cal').addEventListener('click', e => {
   const d = e.target.closest('[data-d]')?.dataset.d; if (!d) return;
   F.picked = true;
@@ -922,7 +949,6 @@ $('#f-cal').addEventListener('click', e => {
 $('#v-form').addEventListener('click', e => {
   const mv = e.target.closest('[data-mv]'); if (mv) { CAL.m += +mv.dataset.mv; if (CAL.m < 0) { CAL.m = 11; CAL.y--; } if (CAL.m > 11) { CAL.m = 0; CAL.y++; } drawCal(); return; }
   const pk = e.target.closest('[data-pk]'); if (pk && !ONE()) { PK = pk.dataset.pk; const v = $('#f-' + PK).value; if (v) CAL = { y: +v.slice(0, 4), m: +v.slice(5, 7) - 1 }; drawCal(); return; }
-  const hs = e.target.closest('[data-hs]'); if (hs) { $('#f-h').value = Math.min(7.5, Math.max(0.5, +$('#f-h').value + +hs.dataset.hs)); drawForm(); return; }
 });
 function openForm(t0, replace) {
   F = { t: TYPES.includes(t0) ? t0 : '연차', file: null }; FS = 0;
@@ -930,7 +956,7 @@ function openForm(t0, replace) {
   while (!workDays(iso(t), iso(t))) t.setDate(t.getDate() + 1);   // 기본 날짜: 내일부터 첫 평일
   $('#f-s').value = $('#f-e').value = iso(t);
   $('#f-memo').value = ''; $('#f-file').value = ''; $('#f-pname').textContent = '사진 첨부하기'; $('#f-pbox').classList.remove('ok');
-  $('#f-h').value = 0.5; PK = 's'; calHome();
+  $('#f-h').value = 0; PK = 's'; calHome();
   $('#f-types').innerHTML = TYPES.map(t => { const [b, c] = LCOL[t]; return `<button class="ty${t === F.t ? ' on' : ''}" style="--b:${b};--c:${c}" data-t="${t}"><span class="bd">${t}</span><i class="ck">✓</i></button>`; }).join('');
   const left = ME?.나?.남음; $('#f-left').textContent = left == null ? '-' : fd(+left);
   drawForm(); drawStep(0); show('v-form');
@@ -960,9 +986,10 @@ function drawForm() {
   const n = calcDays(), h = $('#f-hint');
   h.classList.remove('warn', 'info');
   if (n === null) { h.textContent = '날짜를 골라 주세요'; h.classList.add('warn'); return; }
+  if (F.t === '시간차감' && !tDone() && workDays($('#f-s').value, $('#f-s').value)) { h.textContent = F.ts == null ? '시작시간을 눌러 주세요' : `${tm(F.ts)}부터 · 종료시간을 눌러 주세요`; h.classList.add('info'); return; }
   if (!n) { const off = DEDUCT.includes(F.t); h.textContent = off ? (F.t === '연차' ? '고른 날이 모두 주말·공휴일이에요' : '주말·공휴일은 신청할 수 없어요') : '연차에서 빠지지 않아요'; h.classList.add(off ? 'warn' : 'info'); return; }
   const after = afterLeft(n);
-  h.innerHTML = `📅 <b>${F.t === '시간차감' ? hl(n * 8) : fd(n)}</b> 사용` + (after == null ? '' : `<span class="pill">신청 후 잔여 ${fd(after)}${after < 0 ? ' (초과)' : ''}</span>`);
+  h.innerHTML = (F.t === '시간차감' ? `<span class="tv"><b>${tTxt()}</b><em>${hl(n * 8)} 사용</em></span>` : `📅 <b>${fd(n)}</b> 사용`) + (after == null ? '' : `<span class="pill">신청 후 잔여 ${fd(after)}${after < 0 ? ' (초과)' : ''}</span>`);
   if (after < 0) h.classList.add('warn');
 }
 function drawSum() {
@@ -970,7 +997,7 @@ function drawSum() {
   const lab = F.t === '시간차감' ? `시간차감 ${hl(+$('#f-h').value)}` : F.t;
   $('#f-sum').innerHTML = `<div>구분 <span class="lk" style="background:${b};color:${c}">${lab}</span></div>
     <div>날짜 <b>${one || $('#f-e').value === $('#f-s').value ? md($('#f-s').value) : md($('#f-s').value) + ' ~ ' + md($('#f-e').value)}</b></div>
-    <div>사용 <b>${n ? (F.t === '시간차감' ? hl(n * 8) : fd(n)) : '-'}</b></div>` + (after == null ? '' : `<div>신청 후 잔여일수 <b style="color:${after < 0 ? '#c62828' : '#2f8a63'}">${fd(after)}</b></div>`) +
+    ${F.t === '시간차감' && tDone() ? `<div>시간 <b>${tTxt()}</b></div>` : ''}<div>사용 <b>${n ? (F.t === '시간차감' ? hl(n * 8) : fd(n)) : '-'}</b></div>` + (after == null ? '' : `<div>신청 후 잔여일수 <b style="color:${after < 0 ? '#c62828' : '#2f8a63'}">${fd(after)}</b></div>`) +
     (F.file ? `<div>증빙 <b>📎 첨부함</b></div>` : '');
 }
 $('#f-types').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; F.t = b.dataset.t; $('#f-types').querySelectorAll('.ty').forEach(x => x.classList.toggle('on', x === b)); drawForm(); });
@@ -1034,10 +1061,11 @@ $('#f-go').onclick = async () => {
   const n = calcDays();
   if (FS === 0) { FS = 1; calHome(); drawForm(); drawStep(1); return; }
   if (n === null) return toast('날짜를 골라 주세요', true);
+  if (F.t === '시간차감' && !tDone() && workDays($('#f-s').value, $('#f-s').value)) return toast(F.ts == null ? '시작시간을 눌러 주세요' : '종료시간을 눌러 주세요', true);
   if (DEDUCT.includes(F.t) && !n) return toast('주말·공휴일은 신청할 수 없어요', true);
   if (FS === 1) { FS = 2; drawStep(1); return; }
   const one = ONE();
-  const it = { 구분: F.t, 시작: $('#f-s').value, 끝: one ? $('#f-s').value : $('#f-e').value, 시간: F.t === '시간차감' ? +$('#f-h').value : 0, 일수: n, 메모: $('#f-memo').value.trim(), 증빙: F.file };
+  const it = { 구분: F.t, 시작: $('#f-s').value, 끝: one ? $('#f-s').value : $('#f-e').value, 시간: F.t === '시간차감' ? +$('#f-h').value : 0, 일수: n, 메모: (F.t === '시간차감' ? `[${tTxt('~')}] ` : '') + $('#f-memo').value.trim(), 증빙: F.file };
   const b = $('#f-go'); b.disabled = true; b.textContent = '보내는 중…';
   try {
     const j = await post('api/request', { 표: TOKEN, 신청: it });

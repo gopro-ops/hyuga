@@ -358,13 +358,13 @@
   .ktab .tic { position: relative; display: inline-flex; } .tdot { position: absolute; top: -1px; right: -3px; width: 8px; height: 8px; border-radius: 50%; background: #ffc107; border: 1.5px solid #fff; animation: npulse 1.6s ease-in-out infinite; }
   #v-adm { min-height: 100%; background: #f4f6fa; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   .alist { background: #fff; border-radius: 18px; padding: 6px 14px 8px; box-shadow: 0 1px 2px rgba(19,41,74,.05), 0 8px 18px -10px rgba(19,41,74,.25); }
-  .arow { display: grid; grid-template-columns: minmax(0,1.35fr) repeat(3, minmax(0,1fr)) 14px; align-items: center; text-align: center; padding: 11px 0 10px; border-top: 1px solid #f0f2f6; width: 100%; font-size: 14px; background: none; }
+  .arow { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.95fr) minmax(0,1.75fr) minmax(0,1.75fr) 10px; align-items: center; text-align: center; padding: 11px 0 10px; border-top: 1px solid #f0f2f6; width: 100%; font-size: 14px; background: none; }
   .arow.h { border: 0; font-size: 11.5px; font-weight: 700; color: #8b93a1; padding: 10px 0 8px; } .arow.h .n { color: inherit; font-weight: 700; } button.arow:active { background: #f7f9fc; }
   .arow .n { font-weight: 800; color: #13294a; text-align: left; padding-left: 4px; } .arow .g { color: #6b7280; font-weight: 600; } .arow .u { color: #4a6fb5; font-weight: 700; }
-  .arow .l { font-weight: 800; color: #1f7a5c; } .arow .l.low { color: #c9772b; } .arow .l.neg { color: #d14343; } .arow .l.zero { color: #9aa3b2; font-weight: 600; } .arow .g, .arow .u, .arow .l { font-size: 13px; line-height: 1.35; word-break: keep-all; letter-spacing: -.2px; } .arow em { font-style: normal; color: #c3cad6; font-size: 16px; }
+  .arow .l { font-weight: 800; color: #1f7a5c; } .arow .l.low { color: #c9772b; } .arow .l.neg { color: #d14343; } .arow .l.zero { color: #9aa3b2; font-weight: 600; } .arow .g, .arow .u, .arow .l { font-size: 12.5px; white-space: nowrap; letter-spacing: -.3px; } button.arow .n { white-space: nowrap; font-size: 13.5px; } .arow em { font-style: normal; color: #c3cad6; font-size: 16px; }
   .abar { grid-column: 1/-1; height: 4px; border-radius: 4px; background: #eef1f6; margin: 8px 4px 0; overflow: hidden; } .abar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #2fbf8f, #1f9fb5); }
   .tbl.t3 { table-layout: fixed; } .tbl.t3 th, .tbl.t3 td { width: 33.33%; text-align: center; }
-  .a3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; } .a3 div { background: #f4f6fa; border-radius: 12px; text-align: center; padding: 9px 4px; font-size: 11.5px; color: #6b7280; font-weight: 600; } .a3 b { display: block; font-size: 17px; color: #13294a; margin-top: 2px; } .a3 b { word-break: keep-all; } .a3 .l b { color: #1f7a5c; } .a3 .l.low b { color: #c9772b; } .a3 .l.neg b { color: #d14343; } .a3 .l.zero b { color: #9aa3b2; }
+  .a3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; } .a3 div { background: #f4f6fa; border-radius: 12px; text-align: center; padding: 10px 2px; font-size: 11.5px; color: #6b7280; font-weight: 600; } .a3 b { display: block; font-size: 17px; color: #13294a; margin-top: 2px; } .a3 b { white-space: nowrap; font-size: 14px; letter-spacing: -.4px; margin-top: 4px; } .a3 .l b { color: #1f7a5c; } .a3 .l.low b { color: #c9772b; } .a3 .l.neg b { color: #d14343; } .a3 .l.zero b { color: #9aa3b2; }
   #v-ntc { min-height: 100%; background: #f4f6fa; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   .nsec { font-size: 12.5px; font-weight: 800; color: #8b93a1; margin: 16px 6px 8px; } .nsec:first-child { margin-top: 0; }
   .ncard { background: #fff; border-radius: 18px; padding: 2px 14px; box-shadow: 0 1px 2px rgba(19,41,74,.04), 0 8px 20px -12px rgba(19,41,74,.18); animation: fadeUp .4s both; }
@@ -510,7 +510,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});   // 열 때마다 새 알림 설정 받기
-const APP_VER = '2026-12-10f';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-10g';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {

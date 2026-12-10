@@ -12,7 +12,23 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <script src="holiday.js"></script>
 <link rel="preload" href="PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// 휴대폰 폭에 맞춰 화면 전체 비율을 자동으로 조정 (기준 폭 375 — 좁으면 작게, 넓으면 크게)
+(function () {
+  var lastW = 0, de = document.documentElement;
+  function fit() {
+    var w = window.innerWidth;
+    if (!w || w === lastW) return;   // 글자판이 올라와 높이만 바뀔 때는 그대로
+    lastW = w;
+    var z = Math.round(Math.max(.82, Math.min(1.12, w / 375)) * 1000) / 1000;
+    de.style.zoom = z; de.style.setProperty('--z', z);
+    de.classList.toggle('short', window.innerHeight / z < 690);   // 화면이 짧은 휴대폰: PIN 화면을 촘촘하게
+  }
+  fit(); window.addEventListener('resize', fit); window.addEventListener('orientationchange', function () { setTimeout(fit, 250); });
+})();
+</script>
 <style>
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   @font-face { font-family: 'Pretendard'; font-weight: 45 920; font-display: swap; src: url('PretendardVariable.woff2') format('woff2-variations'), url('PretendardVariable.woff2') format('woff2'); }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; overflow-x: hidden; overflow-x: clip; }   /* 화면 효과로 잠깐 넓어져도 옆으로 밀리지 않게 */
@@ -198,9 +214,9 @@
   .fcal-h { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 6px; }
   .fcal-h b { font-size: 15px; color: #13294a; } .fcal-h button { width: 34px; height: 34px; border-radius: 10px; background: #f1f4f9; font-size: 20px; font-weight: 700; color: #1e3a5f; line-height: 1; }
   .fcal-h button:active { transform: scale(.92); }
-  .fcal-w, .fcal-g { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+  .fcal-w, .fcal-g { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; }
   .fcal-w i { font-style: normal; font-size: 11px; font-weight: 700; color: #9aa3b2; padding: 4px 0; } .fcal-w i:first-child { color: #d05a5a; } .fcal-w i:last-child { color: #4a6fb5; }
-  .fcal-g button { position: relative; height: 40px; font-size: 14px; font-weight: 600; color: #1f2937; }
+  .fcal-g button { position: relative; padding: 0; height: 40px; font-size: 14px; font-weight: 600; color: #1f2937; }
   .fcal-g button span { position: relative; z-index: 1; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; transition: background .15s, color .15s, transform .15s; }
   .fcal-g button:active span { transform: scale(.88); }
   .fcal-g .sun, .fcal-g .hol { color: #d05a5a; } .fcal-g .sat { color: #4a6fb5; } .fcal-g .past { opacity: .35; }
@@ -359,6 +375,11 @@
   .kd.cof .n { color: #c2621a; }
   .kevr { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid #f0f2f6; font-size: 14.5px; font-weight: 700; color: #13294a; }
   .fcal-g .cof { color: #c2621a; }
+  /* 비율 자동 조정 보충 */
+  .inp, .pin .nmin, .pin select { font-size: max(16px, calc(16px / var(--z, 1))); }   /* 16px 보다 작아지면 아이폰이 화면을 확대해 버림 */
+  body:not(.ksh) .ksheet { box-shadow: none; }
+  .short .ptop { padding: calc(18px + env(safe-area-inset-top)) 20px 42px; } .short .ptop .logo { width: 46px; height: 46px; border-radius: 14px; } .short .ptop h2 { margin-top: 8px; }
+  .short .psheet { padding-top: 18px; } .short .dots { margin-top: 12px; } .short .keys button { height: 50px; }
 </style></head><body>
 
 <div id="inst" class="inst hidden"><img src="icon-192.png?v=3" alt=""><div id="inst-t"></div><button class="go hidden" id="inst-go">설치</button><button class="x" id="inst-x">×</button></div>
@@ -470,7 +491,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});   // 열 때마다 새 알림 설정 받기
-const APP_VER = '2026-12-05s';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-10a';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {

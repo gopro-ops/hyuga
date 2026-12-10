@@ -361,10 +361,10 @@
   .arow { display: grid; grid-template-columns: minmax(0,1.35fr) repeat(3, minmax(0,1fr)) 14px; align-items: center; text-align: center; padding: 11px 0 10px; border-top: 1px solid #f0f2f6; width: 100%; font-size: 14px; background: none; }
   .arow.h { border: 0; font-size: 11.5px; font-weight: 700; color: #8b93a1; padding: 10px 0 8px; } .arow.h .n { color: inherit; font-weight: 700; } button.arow:active { background: #f7f9fc; }
   .arow .n { font-weight: 800; color: #13294a; text-align: left; padding-left: 4px; } .arow .g { color: #6b7280; font-weight: 600; } .arow .u { color: #4a6fb5; font-weight: 700; }
-  .arow .l { font-weight: 800; color: #1f7a5c; } .arow .l.low { color: #c9772b; } .arow .l.neg { color: #d14343; } .arow em { font-style: normal; color: #c3cad6; font-size: 16px; }
+  .arow .l { font-weight: 800; color: #1f7a5c; } .arow .l.low { color: #c9772b; } .arow .l.neg { color: #d14343; } .arow .l.zero { color: #9aa3b2; font-weight: 600; } .arow .g, .arow .u, .arow .l { font-size: 13px; line-height: 1.35; word-break: keep-all; letter-spacing: -.2px; } .arow em { font-style: normal; color: #c3cad6; font-size: 16px; }
   .abar { grid-column: 1/-1; height: 4px; border-radius: 4px; background: #eef1f6; margin: 8px 4px 0; overflow: hidden; } .abar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #2fbf8f, #1f9fb5); }
   .tbl.t3 { table-layout: fixed; } .tbl.t3 th, .tbl.t3 td { width: 33.33%; text-align: center; }
-  .a3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; } .a3 div { background: #f4f6fa; border-radius: 12px; text-align: center; padding: 9px 4px; font-size: 11.5px; color: #6b7280; font-weight: 600; } .a3 b { display: block; font-size: 17px; color: #13294a; margin-top: 2px; } .a3 .l b { color: #1f7a5c; }
+  .a3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; } .a3 div { background: #f4f6fa; border-radius: 12px; text-align: center; padding: 9px 4px; font-size: 11.5px; color: #6b7280; font-weight: 600; } .a3 b { display: block; font-size: 17px; color: #13294a; margin-top: 2px; } .a3 b { word-break: keep-all; } .a3 .l b { color: #1f7a5c; } .a3 .l.low b { color: #c9772b; } .a3 .l.neg b { color: #d14343; } .a3 .l.zero b { color: #9aa3b2; }
   #v-ntc { min-height: 100%; background: #f4f6fa; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   .nsec { font-size: 12.5px; font-weight: 800; color: #8b93a1; margin: 16px 6px 8px; } .nsec:first-child { margin-top: 0; }
   .ncard { background: #fff; border-radius: 18px; padding: 2px 14px; box-shadow: 0 1px 2px rgba(19,41,74,.04), 0 8px 20px -12px rgba(19,41,74,.18); animation: fadeUp .4s both; }
@@ -510,7 +510,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});   // 열 때마다 새 알림 설정 받기
-const APP_VER = '2026-12-10e';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-10f';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -673,8 +673,11 @@ async function loadMe(j) {
 }
 function pendingDays() { return (ME.신청 || []).filter(r => r.상태 === '대기').reduce((a, r) => a + (+r.일수 || 0), 0); }
 // ---------- 연차 현황 (관리자만: 구글이 관리자에게만 자료를 보냄) ----------
-const aDay = v => v == null ? '-' : `${Math.round((+v || 0) * 100) / 100}일`;
-const aRest = s => s.남음 == null ? '' : s.남음 < 0 ? 'neg' : s.남음 <= 1 ? 'low' : '';
+const aDay = v => {   // 사원관리와 같은 표시: 8.0625 → 8일 30분, 0 → -
+  const t = Math.round(Math.abs(+v || 0) * 480); if (!t) return '-';
+  return (v < 0 ? '-' : '') + [[Math.floor(t / 480), '일'], [Math.floor(t % 480 / 60), '시간'], [t % 60, '분']].filter(x => x[0]).map(x => x[0] + x[1]).join(' ');
+};
+const aRest = s => !Math.round((s.남음 || 0) * 480) ? 'zero' : s.남음 < 0 ? 'neg' : s.남음 <= 1 ? 'low' : '';
 function drawAdm() {
   const L = ME.현황 || [];
   $('#a-sub').textContent = `${ME.연도 || new Date().getFullYear()}년 · 재직 ${L.length}명`;
@@ -684,8 +687,8 @@ function drawAdm() {
 $('#a-body').addEventListener('click', e => {
   const b = e.target.closest('[data-am]'), s = b && (ME.현황 || [])[+b.dataset.am]; if (!s) return;
   const L = (s.내역 || []).slice().sort((a, c) => (c.일자 || '').localeCompare(a.일자 || ''));
-  openSheet(`<div class="sh"><b>${esc(s.이름)}</b><span>${ME.연도 || ''}년</span></div><div class="a3"><div>부여일수<b>${aDay(s.부여)}</b></div><div>사용일수<b>${aDay(s.사용)}</b></div><div class="l">잔여일수<b>${aDay(s.남음)}</b></div></div>`
-    + (L.length ? `<table class="tbl t3"><tr><th>일자</th><th>구분</th><th>일수</th></tr>${L.map(x => `<tr><td>${x.일자 ? md(x.일자) : '-'}</td><td>${badge(x.구분)}</td><td>${+x.일수 ? dh(x.일수) : '-'}</td></tr>`).join('')}</table>` : '<div class="empty">올해 사용한 휴가가 없어요</div>'));
+  openSheet(`<div class="sh"><b>${esc(s.이름)}</b><span>${ME.연도 || ''}년</span></div><div class="a3"><div>부여일수<b>${aDay(s.부여)}</b></div><div>사용일수<b>${aDay(s.사용)}</b></div><div class="l ${aRest(s)}">잔여일수<b>${aDay(s.남음)}</b></div></div>`
+    + (L.length ? `<table class="tbl t3"><tr><th>일자</th><th>구분</th><th>일수</th></tr>${L.map(x => `<tr><td>${x.일자 ? md(x.일자) : '-'}</td><td>${badge(x.구분)}</td><td>${aDay(x.일수)}</td></tr>`).join('')}</table>` : '<div class="empty">올해 사용한 휴가가 없어요</div>'));
 });
 function drawHome() {
   const p = ME.나 || {};

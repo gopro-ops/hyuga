@@ -513,7 +513,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});   // 열 때마다 새 알림 설정 받기
-const APP_VER = '2026-12-16b';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-16c';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -861,8 +861,10 @@ async function pushNow() {
   try { const { sub } = await Promise.race([curSub(), wait(3000).then(() => ({}))]); return sub && Notification.permission === 'granted' && localStorage.getItem('huga_push') !== '0' ? 'on' : 'off'; } catch (e) { return 'off'; }
 }
 // 2026-12-16 PIN 처음 등록하고 들어왔을 때 아직 날짜가 안 지난 공지가 있으면 한 번 알려 줌 (?pop=ntc 로 열면 시험으로 띄움)
-var NTC_POP = false, NTC_TEST = new URLSearchParams(location.search).get('pop') === 'ntc', NTC_WAIT = null, NTC_DONE = null;
+var NTC_POP = false, NTC_TEST = /[?&#]pop=ntc/.test(location.search + location.hash) || localStorage.getItem('huga_ntctest') === '1', NTC_WAIT = null, NTC_DONE = null;
+if (NTC_TEST) localStorage.setItem('huga_ntctest', '1');   // 크롬으로 넘어가거나 다시 열려도 시험 팝업이 뜨게
 function ntcPop(force) {
+  localStorage.removeItem('huga_ntctest');
   if (!force && !upcoming().length) return;
   $('#n-ntc').classList.remove('hidden'); NTC_WAIT = new Promise(r => NTC_DONE = r);
 }
@@ -1246,7 +1248,7 @@ if (TOKEN) {
     say('<b>크롬에서 열면 앱으로 설치돼요</b><small>버튼을 누르면 크롬으로 열려요 → 크롬에서 \'설치\'</small>');
     $('#inst-go').textContent = '크롬으로'; $('#inst-go').classList.remove('hidden');
     const back = encodeURIComponent(`https://${location.host}/?stay=1`);   // 크롬이 없으면 여기로 돌아옴
-    const toChrome = () => { location.href = `intent://${location.host}/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${back};end`; };
+    const toChrome = () => { location.href = `intent://${location.host}/${location.search.replace(/[?&]stay=1/, '')}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${back};end`; };
     $('#inst-go').onclick = toChrome;
     if (!/[?&]stay=1/.test(location.search) && !sessionStorage.getItem('to_chrome')) {   // 처음 열었을 때 한 번은 저절로 크롬으로
       sessionStorage.setItem('to_chrome', '1');

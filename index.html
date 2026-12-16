@@ -463,6 +463,8 @@
 </div>
 <div class="nask hidden" id="n-ask"><div><span class="ic">🔔</span><b>승인되면 알려 드릴까요?</b><p>휴가가 승인되거나 반려되면<br>휴대폰 알림으로 바로 알려 드려요</p>
   <div class="bt2"><button id="n-no">나중에</button><button class="y" id="n-yes">알림 받기</button></div></div></div>
+<div class="nask hidden" id="n-ntc"><div><span class="ic">📢</span><b>이전 등록된 공지가 있어요</b><p>공지 탭에서 확인해 주세요</p>
+  <div class="bt2"><button id="nt-no">닫기</button><button class="y" id="nt-yes">공지 보기</button></div></div></div>
 <div class="kdim" id="k-dim"></div><div class="ksheet" id="k-sheet"></div>
 <nav class="ktab hidden" id="k-tab"><button data-tab="v-home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>내 휴가</button><button data-tab="v-cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>휴가 달력</button><button data-tab="v-adm" class="hidden" id="k-adm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.8-3.6 3.2-5.4 6.5-5.4s5.7 1.8 6.5 5.4"/><path d="M16 5.2a3.3 3.3 0 0 1 0 6M18 15.2c1.9.7 3 2.3 3.5 4.8"/></svg>연차 현황</button><button data-tab="v-ntc"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l9 5V5L6 10H3z"/><path d="M18.5 8.5a5 5 0 0 1 0 7"/></svg><i class="tdot hidden" id="t-dot"></i></span>공지</button><button data-tab="v-me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>내 정보</button></nav>
 
@@ -511,7 +513,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});   // 열 때마다 새 알림 설정 받기
-const APP_VER = '2026-12-16a';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-16b';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -636,7 +638,7 @@ async function full(nm) {
   let j;
   try { j = await post('api/setup', { 이름: nm, 생일: BIRTH, pin: NEWPIN }); }
   catch (err) { return fail(/생년월일/.test(err.message) ? 'birth' : 'login', err.message); }
-  saveLogin(j, nm);
+  saveLogin(j, nm); NTC_POP = true;   // 2026-12-16 처음 등록 → 첫 화면에서 '이전 등록된 공지' 팝업 한 번
   $('#p-done').classList.remove('hidden');          // 저장되었습니다 → 2초 뒤 내 휴가 (내 휴가 자료는 그동안 미리 받아 둠)
   const me = j.나 ? Promise.resolve(j) : post('api/me', { 표: TOKEN }).catch(() => null);
   await wait(2100);
@@ -683,6 +685,7 @@ async function loadMe(j) {
   }
   requestAnimationFrame(() => requestAnimationFrame(() => $('#h-fg').style.strokeDashoffset = $('#h-fg').dataset.off));
   rjAuto();
+  if (first && (NTC_POP || NTC_TEST)) { const f = NTC_TEST; NTC_POP = NTC_TEST = false; ntcPop(f); }
   if (first) setTimeout(pushInit, 1200);
 }
 function pendingDays() { return (ME.신청 || []).filter(r => r.상태 === '대기').reduce((a, r) => a + (+r.일수 || 0), 0); }
@@ -857,10 +860,20 @@ async function pushNow() {
   if (Notification.permission === 'denied') return 'denied';
   try { const { sub } = await Promise.race([curSub(), wait(3000).then(() => ({}))]); return sub && Notification.permission === 'granted' && localStorage.getItem('huga_push') !== '0' ? 'on' : 'off'; } catch (e) { return 'off'; }
 }
-let PERM_ASK = null;   // 로그인할 때 띄운 휴대폰 알림 허용 창 (답할 때까지 기다림)
+// 2026-12-16 PIN 처음 등록하고 들어왔을 때 아직 날짜가 안 지난 공지가 있으면 한 번 알려 줌 (?pop=ntc 로 열면 시험으로 띄움)
+var NTC_POP = false, NTC_TEST = new URLSearchParams(location.search).get('pop') === 'ntc', NTC_WAIT = null, NTC_DONE = null;
+function ntcPop(force) {
+  if (!force && !upcoming().length) return;
+  $('#n-ntc').classList.remove('hidden'); NTC_WAIT = new Promise(r => NTC_DONE = r);
+}
+const ntcClose = () => { $('#n-ntc').classList.add('hidden'); NTC_DONE?.(); NTC_WAIT = NTC_DONE = null; };
+$('#nt-no').onclick = ntcClose;
+$('#nt-yes').onclick = () => { ntcClose(); $('#k-tab [data-tab="v-ntc"]').click(); };
+var PERM_ASK = null;   // 로그인할 때 띄운 휴대폰 알림 허용 창 (답할 때까지 기다림)
 async function pushInit() {   // 로그인 뒤: 허용했으면 이 휴대폰을 조용히 등록, 허용 창을 그냥 닫았으면 앱 안에서 한 번 더 물어봄
   if (!PUSH_OK || !TOKEN) return;
   if (PERM_ASK) { await PERM_ASK; PERM_ASK = null; }
+  if (NTC_WAIT) await NTC_WAIT;   // 공지 팝업을 닫은 뒤에 알림 팝업
   if (Notification.permission === 'granted') { if (localStorage.getItem('huga_push') !== '0') pushOn().catch(() => {}); return; }
   if (Notification.permission === 'default' && !localStorage.getItem('huga_nask') && !document.body.classList.contains('ksh') && !$('#v-home').classList.contains('hidden')) $('#n-ask').classList.remove('hidden');
 }

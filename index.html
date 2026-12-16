@@ -511,7 +511,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});   // 열 때마다 새 알림 설정 받기
-const APP_VER = '2026-12-10k';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-16a';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -597,6 +597,8 @@ const weak = p => /^(\d)\1{5}$/.test(p) || '0123456789'.includes(p) || '98765432
 const saveLogin = (j, nm) => { TOKEN = j.표; SS.setItem('huga_token', TOKEN); localStorage.setItem('huga_id', j.id || ''); localStorage.setItem('huga_nm', nm); };
 async function full(nm) {
   const v = PIN;
+  // 2026-12-16: 처음 로그인 · PIN 등록 마지막 숫자를 누르는 순간 휴대폰 알림 허용 창을 바로 띄움 (누른 직후에만 띄울 수 있어서 여기서)
+  if ((MODE === 'login' || MODE === 'again') && PUSH_OK && Notification.permission === 'default' && !PERM_ASK) PERM_ASK = Notification.requestPermission().catch(() => {});
   if (MODE === 'login') {
     drawDots('wave'); $('#p-say').textContent = '확인 중…';
     let j;
@@ -855,8 +857,10 @@ async function pushNow() {
   if (Notification.permission === 'denied') return 'denied';
   try { const { sub } = await Promise.race([curSub(), wait(3000).then(() => ({}))]); return sub && Notification.permission === 'granted' && localStorage.getItem('huga_push') !== '0' ? 'on' : 'off'; } catch (e) { return 'off'; }
 }
-function pushInit() {   // 로그인 뒤: 이미 허용했으면 이 휴대폰을 조용히 다시 등록, 처음이면 한 번만 물어봄
+let PERM_ASK = null;   // 로그인할 때 띄운 휴대폰 알림 허용 창 (답할 때까지 기다림)
+async function pushInit() {   // 로그인 뒤: 허용했으면 이 휴대폰을 조용히 등록, 허용 창을 그냥 닫았으면 앱 안에서 한 번 더 물어봄
   if (!PUSH_OK || !TOKEN) return;
+  if (PERM_ASK) { await PERM_ASK; PERM_ASK = null; }
   if (Notification.permission === 'granted') { if (localStorage.getItem('huga_push') !== '0') pushOn().catch(() => {}); return; }
   if (Notification.permission === 'default' && !localStorage.getItem('huga_nask') && !document.body.classList.contains('ksh') && !$('#v-home').classList.contains('hidden')) $('#n-ask').classList.remove('hidden');
 }

@@ -378,6 +378,7 @@
   .np { font-size: 15px; font-weight: 700; color: #13294a; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; white-space: pre-wrap; } .nt small { font-size: 12px; color: #8b93a1; font-weight: 600; }
   .nwh { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; font-size: 15px; font-weight: 700; color: #374151; line-height: 24px; }
   .nwh .ek { display: inline-block; height: 24px; line-height: 24px; padding: 0 10px; font-size: 12px; }
+  .rjs .why.nfull, .nfull p, .nfull .nbd { text-align: center !important; }   /* 2026-12-16 공지 눌렀을 때 제목 · 내용 가운데 (사용자 지정) */
   .np.one { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* 2026-12-16 공지 탭은 제목 한 줄, 누르면 내용 전체 */
   .nfull .nbd { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e8ecf2; font-size: 15px; font-weight: 500; line-height: 1.65; color: #374151; text-align: left; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; max-height: 50vh; overflow-y: auto; }
   .kev.ntc { background: #efe5fd; color: #7a3fd1; text-align: center; }
@@ -515,7 +516,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});   // 열 때마다 새 알림 설정 받기
-const APP_VER = '2026-12-16d';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-16e';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {

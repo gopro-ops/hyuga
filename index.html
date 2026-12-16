@@ -378,6 +378,8 @@
   .np { font-size: 15px; font-weight: 700; color: #13294a; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; white-space: pre-wrap; } .nt small { font-size: 12px; color: #8b93a1; font-weight: 600; }
   .nwh { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; font-size: 15px; font-weight: 700; color: #374151; line-height: 24px; }
   .nwh .ek { display: inline-block; height: 24px; line-height: 24px; padding: 0 10px; font-size: 12px; }
+  .np.one { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* 2026-12-16 공지 탭은 제목 한 줄, 누르면 내용 전체 */
+  .nfull .nbd { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e8ecf2; font-size: 15px; font-weight: 500; line-height: 1.65; color: #374151; text-align: left; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; max-height: 50vh; overflow-y: auto; }
   .kev.ntc { background: #efe5fd; color: #7a3fd1; text-align: center; }
   .nfull p { font-size: 16px !important; font-weight: 700; line-height: 1.6 !important; word-break: keep-all; overflow-wrap: anywhere; white-space: pre-wrap; } .hnote em { font-style: normal; font-size: 17px; color: #d9a35f; }
   .tbl .cxx { width: 22px; height: 22px; border-radius: 50%; background: #fdecec; color: #d64545; font-size: 10px; font-weight: 900; line-height: 22px; text-align: center; padding: 0; vertical-align: middle; }
@@ -513,7 +515,7 @@ const SS = sessionStorage;   // 앱이 켜져 있는 동안만 기억 → 완전
 let ME = null, TOKEN = SS.getItem('huga_token') || '', F = { t: '연차', file: null }, PIN = '', OUT = false;
 const PLEN = 6;
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});   // 열 때마다 새 알림 설정 받기
-const APP_VER = '2026-12-16c';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
+const APP_VER = '2026-12-16d';   // 고칠 때마다 바꿈 → 앱을 다시 열면 새 화면으로 자동 새로고침
 function checkVer() {
   if (!/^https?:/.test(location.protocol) || !$('#v-form').classList.contains('hidden') || PIN) return;
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -776,7 +778,7 @@ function drawNtc() {   // 공지 탭: 다가오는 일정 → 지난 일정(흐�
   const sn = ntcSeen();
   const item = (x, i, old) => { const d = new Date(x.시작 + 'T00:00');
     return `<button class="ni ${old ? 'old' : ''}" data-ni="${esc(x.id)}" style="animation-delay:${Math.min(i, 10) * 40}ms"><span class="ndb ${ekc(x)}"><b>${d.getDate()}</b><small>${d.getMonth() + 1}월</small></span>
-      <span class="nt"><span class="nh"><span class="ek ${ekc(x)}">${esc(x.종류)}</span>${!old && !sn.includes(x.id) ? '<b class="nnew">NEW</b>' : ''}</span><span class="np">${esc(x.제목)}</span><small>${esc(evLabel(x))}</small></span><em>›</em></button>`; };
+      <span class="nt"><span class="nh"><span class="ek ${ekc(x)}">${esc(x.종류)}</span>${!old && !sn.includes(x.id) ? '<b class="nnew">NEW</b>' : ''}</span><span class="np one">${esc(x.제목)}</span><small>${esc(evLabel(x))}</small></span><em>›</em></button>`; };
   $('#n-body').innerHTML = (up.length ? `<div class="nsec">다가오는 일정</div><div class="ncard">${up.map((x, i) => item(x, i)).join('')}</div>` : '<div class="ncard"><div class="kempty">다가오는 회사 일정이 없어요</div></div>')
     + (past.length ? `<div class="nsec">지난 일정</div><div class="ncard">${past.map((x, i) => item(x, i + up.length, 1)).join('')}</div>` : '');
   document.querySelectorAll('[data-ni]').forEach(b => b.onclick = () => {   // 누른 공지는 본 것으로 → NEW 사라짐
@@ -787,7 +789,7 @@ function drawNtc() {   // 공지 탭: 다가오는 일정 → 지난 일정(흐�
 function ntcSheet(x) {   // 공지 전체 내용
   if (!x) return;
   openSheet(`<div class="rjs"><div class="ic" style="background:#fff3e0">📢</div><div class="nwh"><span class="ek ${ekc(x)}">${esc(x.종류)}</span><span>${esc(evLabel(x))}</span></div>
-    <div class="why nfull"><p>${esc(x.제목)}</p></div><div class="bt2"><button id="nt-x">확인</button></div></div>`);
+    <div class="why nfull"><p>${esc(x.제목)}</p>${x.내용 ? `<div class="nbd">${esc(x.내용)}</div>` : ''}</div><div class="bt2"><button id="nt-x">확인</button></div></div>`);
   $('#nt-x').onclick = closeSheet;
 }
 const RJK = 'huga_rjseen';
